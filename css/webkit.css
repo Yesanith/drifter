@@ -1,0 +1,430 @@
+/* Drifter · Signal - web pages inside the client (Steam-WebKit).
+   The store gets the Signal look; community and profile pages are left alone.
+   html.dr-store and the data-dr-* marks come from js/drifter.js; until it has
+   run, body.widestore (the store's own marker) stands in for the ground. */
+
+/* the label face, named directly: an @import would hold the whole sheet back */
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* label face for the store (the «Mono labels» switch resets these on :root) */
+:where(html) {
+  --dr-label-font: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --dr-label-case: uppercase;
+}
+
+/* ─── ground ─── */
+body.widestore,
+html.dr-store body {
+  background: var(--dr-bg, #0A0A0A) !important;
+  background-image: none !important;
+}
+html.dr-store :is(.home_page_body_ctn, .page_background_holder, .home_page_content, .page_content_ctn, #responsive_page_template_content, .responsive_page_content, .home_cluster_ctn) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html.dr-store .page_background_holder { display: none !important; }
+
+/* ─── Steam's colours, found by js/drifter.js ─── */
+html.dr-store [data-dr-bg=accent] {
+  background: var(--dr-accent, #C6F432) !important;
+  background-image: none !important;
+  color: var(--dr-accent-ink, #0A0A0A) !important;
+  border-radius: 0 !important;
+  text-shadow: none !important;
+}
+html.dr-store [data-dr-bg=accent] :is(span, div, a) { color: var(--dr-accent-ink, #0A0A0A) !important; }
+html.dr-store [data-dr-bg=accent] svg { fill: var(--dr-accent-ink, #0A0A0A) !important; }
+html.dr-store [data-dr-bg=panel] {
+  background: var(--dr-panel, #111111) !important;
+  background-image: none !important;
+  border-color: var(--dr-line, #262626) !important;
+}
+html.dr-store [data-dr-fg=accent] { color: var(--dr-accent, #C6F432) !important; }
+
+/* ─── square, hairline store ─── */
+html.dr-store :is(img, a, button, input, .store_capsule, .tab_item, .maincap, .info, .screenshots img) { border-radius: 0 !important; }
+html.dr-store input[type=text],
+html.dr-store input:not([type]) {
+  background: var(--dr-bg, #0A0A0A) !important;
+  border: 1px solid var(--dr-line-strong, #404040) !important;
+  color: var(--dr-text, #F2F2F2) !important;
+  font-family: var(--dr-label-font) !important;
+  font-size: 12px !important;
+}
+html.dr-store input:focus { border-color: var(--dr-accent, #C6F432) !important; outline: none !important; }
+
+/* the featured carousel's text panel */
+html.dr-store .maincap a.focus .info { background: var(--dr-panel, #111111) !important; border-left: 1px solid var(--dr-line, #262626); }
+html.dr-store .maincap .positive,
+html.dr-store .maincap .mixed { color: var(--dr-accent, #C6F432) !important; font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 12px !important; }
+html.dr-store .maincap .arrow { opacity: .6; }
+
+/* the classic store's own buttons and prices */
+.btn_green_steamui,
+.btn_addtocart > a,
+.btn_green_steamui:not(.btn_disabled) > span,
+.btn_blue_steamui,
+.btn_blue_steamui > span {
+  background: var(--dr-accent, #C6F432) !important;
+  background-image: none !important;
+  color: var(--dr-accent-ink, #0A0A0A) !important;
+  border-radius: 0 !important;
+  text-shadow: none !important;
+}
+.discount_pct,
+.discount_block .discount_pct {
+  background: var(--dr-accent, #C6F432) !important;
+  color: var(--dr-accent-ink, #0A0A0A) !important;
+  font-family: var(--dr-label-font);
+}
+.discount_block,
+.discount_prices { border-radius: 0 !important; }
+.store_capsule,
+.tab_item,
+.home_area_spotlight,
+.carousel_items .store_main_capsule { border-radius: 0 !important; }
+html.dr-store .tab_item { background: var(--dr-panel, #111111) !important; border-bottom: 1px solid var(--dr-row, #1C1C1C); }
+html.dr-store .tab_item:hover { background: var(--dr-raise, #1A1A1A) !important; }
+html.dr-store .home_tabs_row .tab { background: transparent !important; border: 1px solid var(--dr-line, #262626); font-family: var(--dr-label-font); text-transform: var(--dr-label-case); }
+html.dr-store .home_tabs_row .tab.active { background: var(--dr-accent, #C6F432) !important; color: #0A0A0A !important; }
+html.dr-store .home_page_content h2,
+html.dr-store .home_ctn h2 { font-family: var(--dr-label-font); font-size: 13px !important; letter-spacing: .02em; text-transform: var(--dr-label-case); color: var(--dr-muted, #A3A3A3) !important; }
+
+/* the same marks on pseudo-elements (js/drifter.js: data-dr-pb = ::before, data-dr-pa = ::after) */
+html.dr-store [data-dr-pb=panel]::before,
+html.dr-store [data-dr-pa=panel]::after {
+  background: var(--dr-panel, #111111) !important;
+  background-image: none !important;
+}
+html.dr-store [data-dr-pb=accent]::before,
+html.dr-store [data-dr-pa=accent]::after {
+  background: var(--dr-accent, #C6F432) !important;
+  background-image: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   More of the store
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Steam's see-through and pale blues (secondary buttons, labels): outlines */
+html.dr-store [data-dr-bg=tint] {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px var(--dr-line-strong, #404040) !important;
+  color: var(--dr-text, #F2F2F2) !important;
+  border-radius: 0 !important;
+  text-shadow: none !important;
+}
+html.dr-store [data-dr-bg=tint] :is(span, div) { color: inherit !important; background: transparent !important; background-image: none !important; }
+html.dr-store a[data-dr-bg=tint]:hover,
+html.dr-store button[data-dr-bg=tint]:hover { background: var(--dr-raise, #1A1A1A) !important; }
+
+/* pictures behind whole pages go: the page is black */
+html.dr-store [data-dr-bgimg] { background-image: none !important; }
+
+/* the store's own section headings */
+html.dr-store [data-dr-h] {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 13px !important;
+  letter-spacing: .02em;
+  color: var(--dr-muted, #A3A3A3) !important;
+}
+
+/* the store menu: a strip of label-face cells */
+html.dr-store [data-dr-menu] { border-bottom: 1px solid var(--dr-line, #262626); }
+html.dr-store [data-dr-menu] :is(button, a):not(:has(img)) {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 12px !important;
+}
+
+/* discounts and sale boxes */
+html.dr-store .StoreSaleDiscountBox,
+html.dr-store .discount_pct {
+  background: var(--dr-accent, #C6F432) !important;
+  color: var(--dr-accent-ink, #0A0A0A) !important;
+  font-family: var(--dr-label-font);
+}
+
+/* a game's store page (classic markup) */
+html.dr-store a.app_tag,
+html.dr-store .app_tag {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--dr-line-strong, #404040) !important;
+  color: var(--dr-soft, #C7C7C7) !important;
+  font-family: var(--dr-label-font);
+  text-transform: var(--dr-label-case);
+  font-size: 11px !important;
+}
+html.dr-store .block,
+html.dr-store .rightcol .block,
+html.dr-store .block.heading,
+html.dr-store .game_area_purchase_game,
+html.dr-store .review_create,
+html.dr-store .game_area_details_specs_ctn,
+html.dr-store .game_area_features_list_ctn a {
+  background: var(--dr-panel, #111111) !important;
+  background-image: none !important;
+  border: 1px solid var(--dr-line, #262626);
+}
+html.dr-store .gameDlcBlocks a,
+html.dr-store .gameDlcBlocks a.even,
+html.dr-store .gameDlcBlocks a.odd {
+  background: transparent !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--dr-row, #1C1C1C);
+}
+html.dr-store .gameDlcBlocks a:hover { background: var(--dr-raise, #1A1A1A) !important; }
+html.dr-store a.linkbar {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--dr-line, #262626) !important;
+  color: var(--dr-soft, #C7C7C7) !important;
+}
+
+/* the news window (megaphone, store news): links in the accent */
+html.dr-store .EventDetailsBody a,
+html.dr-store .eventbbcodeparser_Link,
+html.dr-store [class*=EventDetail] a { color: var(--dr-accent, #C6F432) !important; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   LAYOUT - Store game page board
+   path (mono, accent) and a 44 px name · media | details in one bordered
+   card · action row · IN LIBRARY bar · boxes with header rows
+   ═══════════════════════════════════════════════════════════════════ */
+html.dr-store .page_title_area,
+html.dr-store .apphub_HomeHeaderContent,
+html.dr-store .apphub_HeaderStandardTop { background: transparent !important; background-image: none !important; }
+html.dr-store .page_title_area .blockbg,
+html.dr-store .blockbg { background: transparent !important; }
+html.dr-store .breadcrumbs,
+html.dr-store .breadcrumbs a {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 11px !important;
+  color: var(--dr-accent, #C6F432) !important;
+}
+html.dr-store .apphub_AppName {
+  font-family: Inter, "Motiva Sans", sans-serif !important;
+  font-size: 44px !important;
+  line-height: 1.05 !important;
+  font-weight: 700 !important;
+  letter-spacing: -.03em;
+  color: var(--dr-text, #F2F2F2) !important;
+}
+html.dr-store .apphub_OtherSiteInfo a,
+html.dr-store .apphub_OtherSiteInfo .btnv6_blue_hoverfade {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--dr-line-strong, #404040) !important;
+  border-radius: 0 !important;
+}
+
+/* media and details: one bordered card in two columns */
+html.dr-store #game_highlights {
+  border: 1px solid var(--dr-line, #262626) !important;
+  background: transparent !important;
+  background-image: none !important;
+  padding: 12px !important;
+}
+html.dr-store #game_highlights .rightcol {
+  border-left: 1px solid var(--dr-line, #262626);
+  padding-left: 12px !important;
+  background: transparent !important;
+}
+html.dr-store .game_description_snippet { color: var(--dr-soft, #C7C7C7) !important; line-height: 1.5; }
+html.dr-store .user_reviews .subtitle,
+html.dr-store .release_date .subtitle,
+html.dr-store .dev_row .subtitle,
+html.dr-store .glance_tags_label {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 11px !important;
+  color: var(--dr-dim, #8A8A8A) !important;
+}
+html.dr-store .user_reviews .game_review_summary.positive,
+html.dr-store .game_review_summary.positive,
+html.dr-store .dev_row a { color: var(--dr-accent, #C6F432) !important; }
+html.dr-store .highlight_strip_item.focus,
+html.dr-store .highlight_selector { border-color: var(--dr-accent, #C6F432) !important; outline: 2px solid var(--dr-accent, #C6F432); outline-offset: -2px; }
+
+/* action row: outlined buttons */
+html.dr-store #queueActionsCtn :is(a, .btnv6_blue_hoverfade, .queue_btn_follow > div, .queue_btn_ignore_menu > div) {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px var(--dr-line-strong, #404040) !important;
+  color: var(--dr-text, #F2F2F2) !important;
+  border-radius: 0 !important;
+}
+html.dr-store #queueActionsCtn span { background: transparent !important; color: inherit !important; font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 12px; }
+
+/* IN LIBRARY: a lime bar */
+html.dr-store .game_area_already_owned {
+  background: var(--dr-accent, #C6F432) !important;
+  background-image: none !important;
+  color: var(--dr-accent-ink, #0A0A0A) !important;
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 12px !important;
+  font-weight: 700;
+  border-radius: 0 !important;
+}
+html.dr-store .game_area_already_owned * { color: var(--dr-accent-ink, #0A0A0A) !important; background: transparent !important; }
+html.dr-store .game_area_already_owned .already_in_library { box-shadow: inset 0 0 0 1px var(--dr-accent-ink, #0A0A0A); padding: 0 6px; }
+
+/* boxes with a header row: play/buy, DLC, review */
+html.dr-store .game_area_purchase_game,
+html.dr-store .game_area_dlc_section,
+html.dr-store #review_create,
+html.dr-store .review_create {
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid var(--dr-line, #262626) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+html.dr-store .game_area_purchase_game h1,
+html.dr-store .game_area_dlc_section h2,
+html.dr-store #review_create h1,
+html.dr-store .review_create h1 {
+  margin: 0 !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--dr-line, #262626);
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 12px !important;
+  color: var(--dr-muted, #A3A3A3) !important;
+  background: transparent !important;
+}
+html.dr-store .game_purchase_action { right: 16px !important; bottom: 14px !important; }
+html.dr-store .game_purchase_action_bg,
+html.dr-store .game_purchase_price { background: transparent !important; border-radius: 0 !important; }
+html.dr-store .game_purchase_price { font-family: var(--dr-label-font); }
+html.dr-store .review_create textarea { background: var(--dr-bg, #0A0A0A) !important; border: 1px solid var(--dr-line-strong, #404040) !important; border-radius: 0 !important; }
+
+/* right column: boxes, features as lime squares */
+html.dr-store .responsive_apppage_details_right .block,
+html.dr-store .rightcol .block {
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid var(--dr-line, #262626) !important;
+}
+html.dr-store .block_title,
+html.dr-store .responsive_apppage_details_right h2 {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 12px !important;
+  color: var(--dr-muted, #A3A3A3) !important;
+}
+html.dr-store .game_area_details_specs_ctn,
+html.dr-store .game_area_features_list_ctn a {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-bottom: 1px solid var(--dr-row, #1C1C1C) !important;
+  border-radius: 0 !important;
+}
+html.dr-store .game_area_details_specs_ctn .icon { display: none !important; }
+html.dr-store .game_area_details_specs_ctn .label { color: var(--dr-text, #F2F2F2) !important; }
+html.dr-store .game_area_details_specs_ctn .label::before {
+  content: "";
+  display: inline-block;
+  width: 8px; height: 8px;
+  margin-right: 10px;
+  background: var(--dr-accent, #C6F432);
+}
+
+/* ═══════════ LAYOUT - Store search board ═══════════ */
+html.dr-store #term,
+html.dr-store .searchbar_left input {
+  background: var(--dr-bg, #0A0A0A) !important;
+  border: 1px solid var(--dr-line-strong, #404040) !important;
+  font-family: var(--dr-label-font) !important;
+  border-radius: 0 !important;
+}
+html.dr-store .searchbar,
+html.dr-store .searchbar_left,
+html.dr-store .search_pagination { background: transparent !important; background-image: none !important; }
+html.dr-store #search_results,
+html.dr-store #search_resultsRows { border: 1px solid var(--dr-line, #262626); background: transparent !important; }
+html.dr-store #search_resultsRows > a,
+html.dr-store a.search_result_row {
+  background: transparent !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--dr-row, #1C1C1C) !important;
+  border-radius: 0 !important;
+}
+html.dr-store a.search_result_row:hover { background: var(--dr-raise, #1A1A1A) !important; }
+html.dr-store .search_name .title { color: var(--dr-text, #F2F2F2) !important; font-weight: 600; }
+html.dr-store .search_released,
+html.dr-store .search_result_count,
+html.dr-store .search_pagination_left { font-family: var(--dr-label-font) !important; text-transform: var(--dr-label-case); font-size: 11px !important; color: var(--dr-dim, #8A8A8A) !important; }
+html.dr-store #additional_search_options .block,
+html.dr-store .search_rightcol .block { border: 1px solid var(--dr-line, #262626) !important; background: transparent !important; }
+html.dr-store #additional_search_options .block_header,
+html.dr-store .search_rightcol .block_header {
+  background: transparent !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--dr-line, #262626);
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 11px !important;
+  color: var(--dr-muted, #A3A3A3) !important;
+}
+html.dr-store .tab_filter_control_checkbox {
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--dr-line-hover, #525252) !important;
+}
+html.dr-store .tab_filter_control_row.checked .tab_filter_control_checkbox,
+html.dr-store .tab_filter_control.checked .tab_filter_control_checkbox { background: var(--dr-accent, #C6F432) !important; box-shadow: none !important; }
+
+/* ─── PLUGIN - HLTB for Steam on the store game page: a header-row box like
+       the other side boxes (title on a bar, rows of label · figure) ─── */
+#hltb-store-data {
+  background: var(--dr-panel) !important;
+  border: 1px solid var(--dr-line) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+#hltb-store-data .hltb-store-title {
+  margin: 0 !important;
+  padding: 9px 14px !important;
+  border-bottom: 1px solid var(--dr-line);
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case) !important;
+  font-size: 10px !important;
+  letter-spacing: .08em !important;
+  color: var(--dr-muted) !important;
+}
+#hltb-store-data .hltb-store-rows { gap: 0 !important; padding: 4px 14px !important; }
+#hltb-store-data .hltb-store-row {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 11px !important;
+  color: var(--dr-dim) !important;
+  line-height: 28px !important;
+}
+#hltb-store-data .hltb-store-row + .hltb-store-row { border-top: 1px solid var(--dr-line); }
+#hltb-store-data .hltb-store-row span {
+  font-family: var(--dr-label-font);
+  color: var(--dr-text) !important;
+  font-weight: 600 !important;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+#hltb-store-data .hltb-store-link,
+#hltb-store-data .hltb-store-loading {
+  margin: 0 !important;
+  padding: 9px 14px !important;
+  border-top: 1px solid var(--dr-line);
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 10px !important;
+  letter-spacing: .06em;
+}
+#hltb-store-data .hltb-store-link { color: var(--dr-accent) !important; }
+#hltb-store-data .hltb-store-link:hover { color: var(--dr-text) !important; }
+#hltb-store-data .hltb-store-loading { display: block; color: var(--dr-dim) !important; }
+/* compact header placement: no box chrome next to the title */
+#hltb-store-data[data-hltb-header] { background: transparent !important; }

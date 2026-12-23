@@ -1,0 +1,2 @@
+/* switch «Density → Roomy»: larger text in the game list */
+.ReactVirtualized__Grid__innerScrollContainer > .Panel { font-size: 15px !important; }

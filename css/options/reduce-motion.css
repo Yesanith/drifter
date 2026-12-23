@@ -1,0 +1,8 @@
+/* switch «Reduce motion» */
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  & *, & *::before, & *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,2 @@
+/* switch «Text game titles → no»: each game's own logo. js/drifter.js reads this */
+:root { --dr-text-title: off; }

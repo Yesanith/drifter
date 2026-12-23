@@ -1,0 +1,172 @@
+{
+  "name": "Drifter",
+  "description": "Signal: a black, hairline, square-cornered Steam with monospace labels and one bright accent. Styles the library, game pages, downloads, menus, dialogs, settings, friends and chat, notifications and Big Picture.",
+  "author": "Yesanith",
+  "version": "0.1.0",
+  "tags": [
+    "Dark",
+    "Minimal",
+    "Monochrome",
+    "Big Picture"
+  ],
+  "github": {
+    "owner": "Yesanith",
+    "repo_name": "drifter"
+  },
+  "header_image": "https://raw.githubusercontent.com/Yesanith/drifter/main/images/home.jpg",
+  "splash_image": "https://raw.githubusercontent.com/Yesanith/drifter/main/images/home.jpg",
+  "RootColors": "css/colors.css",
+  "Steam-WebKit": "css/webkit.css",
+  "Conditions": {
+    "Monochrome artwork": {
+      "description": "Game art and covers are desaturated until you point at them, in the library and in Big Picture.",
+      "tab": "Look",
+      "default": "no",
+      "values": {
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "css/options/mono-art.css"
+          }
+        },
+        "no": {}
+      }
+    },
+    "Mono labels": {
+      "description": "Tabs, headings and small labels in a monospace face, in capitals.",
+      "tab": "Look",
+      "default": "yes",
+      "values": {
+        "yes": {},
+        "no": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "css/options/labels-plain.css"
+          }
+        }
+      }
+    },
+    "Density": {
+      "description": "Text size of the game list (Steam sets the row height itself).",
+      "tab": "Look",
+      "default": "Default",
+      "values": {
+        "Compact": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/density-compact.css"
+          }
+        },
+        "Default": {},
+        "Roomy": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/density-roomy.css"
+          }
+        }
+      }
+    },
+    "Game list icons": {
+      "description": "Show each game's icon in the game list. Off: names only, as in the Signal design.",
+      "tab": "Look",
+      "default": "no",
+      "values": {
+        "yes": {},
+        "no": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/list-icons-hidden.css"
+          }
+        }
+      }
+    },
+    "Home banner": {
+      "description": "A large banner of your last played game on the library home. Off: Steam's own home page.",
+      "tab": "Look",
+      "default": "yes",
+      "values": {
+        "yes": {},
+        "no": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "css/options/home-banner-off.css"
+          }
+        }
+      }
+    },
+    "Text game titles": {
+      "description": "The game's name in large text on its page. Off: the game's own logo.",
+      "tab": "Look",
+      "default": "yes",
+      "values": {
+        "yes": {},
+        "no": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "css/options/text-title-off.css"
+          }
+        }
+      }
+    },
+    "Round avatars": {
+      "description": "Round avatars instead of the theme's square ones.",
+      "tab": "Look",
+      "default": "no",
+      "values": {
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "css/options/round-avatars.css"
+          }
+        },
+        "no": {}
+      }
+    },
+    "Reduce motion": {
+      "description": "Turns off hover and panel animations.",
+      "tab": "Look",
+      "default": "no",
+      "values": {
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "css/options/reduce-motion.css"
+          }
+        },
+        "no": {}
+      }
+    }
+  },
+  "Patches": [
+    {
+      "MatchRegexString": "^Steam$",
+      "TargetJs": "js/library.js"
+    },
+    {
+      "MatchRegexString": ".*",
+      "TargetJs": "js/drifter.js"
+    },
+    {
+      "MatchRegexString": ".*",
+      "TargetJs": "js/surfaces.js"
+    }
+  ]
+}

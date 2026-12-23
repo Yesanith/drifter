@@ -1,0 +1,4 @@
+/* switch «Game list icons → no» (the default): the game list as names only,
+   like the Signal board. The friend-is-playing marker stays. */
+.GameListEntryContainer .GameIcon,
+.GameListEntryContainer .AppIconDownloading { display: none !important; }

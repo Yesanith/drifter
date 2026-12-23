@@ -1,0 +1,18 @@
+# Local test tools and window dumps (dumps can contain friends' names)
+dev/
+
+# Written by Millennium on each PC
+metadata.json
+
+# Editors, tools and systems
+.vscode/
+.idea/
+node_modules/
+__pycache__/
+*.log
+*.bak
+*.tmp
+.env*
+.DS_Store
+Thumbs.db
+desktop.ini

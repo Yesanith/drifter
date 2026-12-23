@@ -1,0 +1,2 @@
+/* switch «Density → Compact»: tighter text in the game list (Steam sets the row height itself) */
+.ReactVirtualized__Grid__innerScrollContainer > .Panel { font-size: 12px !important; }

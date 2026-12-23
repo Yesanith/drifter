@@ -1,0 +1,2 @@
+/* switch «Home banner → no»: Steam's own library home. js/drifter.js reads this */
+:root { --dr-home-banner: off; }

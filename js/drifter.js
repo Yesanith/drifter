@@ -1,0 +1,822 @@
+// Drifter · Signal - runtime for what CSS alone cannot reach.
+//  1. Game list: the playtime of each game at the end of its row (the HRS column).
+//  2. Store pages: Steam's store is a React app with generated class names, so its
+//     blue buttons and navy panels are found by their colour and marked
+//     (data-dr-bg / data-dr-fg); css/webkit.css paints the marks.
+//  3. The stylesheets: fetched once per session, made quick to match, and shared
+//     by every window (see «styles»). Web pages get none of them.
+// Nothing is sent anywhere and nothing is stored.
+(function () {
+  if (window.__drifterLoaded) return;
+  window.__drifterLoaded = true;
+
+  /* ─── 0. styles ───
+     Millennium turns each readable class name into :is(.Name, ._hash). A browser
+     files a rule under its last class, but it cannot file an :is() with several
+     names, so it tries such a rule on every element of the window. The sheets are
+     therefore rewritten once: «.a :is(.Name, ._hash)» → «.a .Name, .a ._hash».
+     Same matches, same weight. The work is done in the context all of Steam's
+     windows share, so the next window gets finished text at once. */
+  const onWeb = !!location.hostname && location.hostname !== 'steamloopback.host';
+  const self = document.currentScript || document.querySelector('script[src*="/js/drifter.js"]');
+
+  // runs in the shared context: uses nothing from outside itself
+  function sheetStore(base) {
+    const stamp = Date.now(), done = {}, asked = {};
+    const split = (t) => {
+      const out = []; let depth = 0, from = 0;
+      for (let i = 0; i < t.length; i++) {
+        const c = t[i];
+        if (c === '(' || c === '[') depth++;
+        else if (c === ')' || c === ']') depth--;
+        else if (c === ',' && !depth) { out.push(t.slice(from, i)); from = i + 1; }
+      }
+      out.push(t.slice(from));
+      return out;
+    };
+    const closing = (t, i) => { let d = 0; for (; i < t.length; i++) { if (t[i] === '(') d++; else if (t[i] === ')' && !--d) return i; } return -1; };
+    // the names in an :is() made of plain class names only (nested ones too), else null
+    const names = (inside) => {
+      const out = [];
+      for (const a of split(inside)) {
+        const v = a.trim();
+        if (/^\.[\w-]+$/.test(v)) out.push(v);
+        else if (v.startsWith(':is(') && closing(v, 3) === v.length - 1) { const n = names(v.slice(4, -1)); if (!n) return null; out.push(...n); }
+        else return null;
+      }
+      return out;
+    };
+    const widen = (raw) => {
+      const sel = raw.trim();
+      let depth = 0, at = 0;
+      for (let i = 0; i < sel.length; i++) {
+        const c = sel[i];
+        if (c === '(' || c === '[') depth++;
+        else if (c === ')' || c === ']') depth--;
+        else if (!depth && /[\s>+~]/.test(c)) at = i + 1;
+      }
+      const head = sel.slice(0, at), last = sel.slice(at);
+      let pick = null;
+      for (let i = 0; i < last.length; i++) {
+        if (last[i] === '#' || last[i] === '.') return [sel]; // already filed under a name
+        if (last[i] === '[') { i = last.indexOf(']', i); if (i < 0) return [sel]; }
+        if (last[i] === '(') {
+          const end = closing(last, i);
+          if (end < 0) return [sel];
+          if (!pick && last.slice(0, i).endsWith(':is')) { const n = names(last.slice(i + 1, end)); if (n) pick = { from: i - 3, end: end + 1, n }; }
+          i = end;
+        }
+      }
+      return pick ? pick.n.map((n) => head + last.slice(0, pick.from) + n + last.slice(pick.end)) : [sel];
+    };
+    const quicken = (css) => {
+      css = css.replace(/\/\*[\s\S]*?\*\//g, '');
+      let out = '', from = 0;
+      for (let i = 0; i < css.length; i++) {
+        const c = css[i];
+        if (c === '"' || c === "'") { for (i++; i < css.length && css[i] !== c; i++) if (css[i] === '\\') i++; }
+        else if (c === ';' || c === '}') { out += css.slice(from, i + 1); from = i + 1; }
+        else if (c === '{') {
+          const pre = css.slice(from, i);
+          out += (pre.trim()[0] === '@' ? pre : '\n' + split(pre).flatMap(widen).join(',\n') + ' ') + '{';
+          from = i + 1;
+        }
+      }
+      return out + css.slice(from);
+    };
+    // finished text at once when it is there, otherwise a promise of it
+    return (name) => done[name] || (asked[name] = asked[name] || fetch(base + name + '.css?t=' + stamp)
+      .then((res) => { if (!res.ok) throw new Error(name + ' ' + res.status); return res.text(); })
+      .then((t) => (done[name] = quicken(t)))
+      .catch((e) => { delete asked[name]; throw e; }));
+  }
+
+  const ORDER = ['base', 'bigpicture', 'library', 'surfaces'];
+  const BASE = self && self.src ? self.src.replace(/js\/drifter\.js.*$/, 'css/') : 'https://millennium.host/v1/themes/drifter/css/';
+  function sheets() {
+    let hub = window;
+    try { if (window.opener && window.opener.document) hub = window.opener; } catch (e) { /* another origin */ }
+    if (!hub.__drSheets) hub.__drSheets = new hub.Function('return ' + sheetStore.toString())()(BASE);
+    return hub.__drSheets;
+  }
+  function putSheet(name, node) {
+    if (document.querySelector('[data-dr-css="' + name + '"]')) return;
+    node.dataset.drCss = name;
+    // where Millennium would have put them: after the theme's switches, before the colours
+    const next = ORDER.slice(ORDER.indexOf(name) + 1).map((n) => document.querySelector('[data-dr-css="' + n + '"]')).find(Boolean);
+    const at = next || (self && self.isConnected ? self : null);
+    if (at) at.before(node); else document.head.append(node);
+  }
+  const asText = (name, css) => { const st = document.createElement('style'); st.textContent = css; putSheet(name, st); };
+  function wear(name) {
+    if (onWeb) return;
+    // the slow way, if the quick one fails: the file itself
+    const plain = (e) => { window.__drifterErr = 'styles: ' + String(e).slice(0, 200); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + name + '.css'; putSheet(name, l); };
+    try {
+      const css = sheets()(name);
+      if (typeof css === 'string') asText(name, css); else css.then((t) => asText(name, t)).catch(plain);
+    } catch (e) { plain(e); }
+  }
+  wear('base');
+  wear('surfaces');
+
+  const throttle = (fn, ms) => {
+    let t = 0;
+    return () => { if (!t) t = setTimeout(() => { t = 0; fn(); }, ms); };
+  };
+
+  /* ─── 1. hours in the game list ─── */
+  function appList() {
+    const sources = [window, window.opener, window.top, window.parent];
+    for (const w of sources) {
+      try {
+        const s = w && w.appStore;
+        if (s && s.allApps && s.allApps.length) return s.allApps;
+      } catch (e) { /* another origin */ }
+    }
+    return null;
+  }
+
+  let byName = null;
+  let byId = null;
+  let builtAt = 0;
+  function hoursIndex() {
+    if (byName && Date.now() - builtAt < 60000) return byName;
+    const list = appList();
+    if (!list) return null;
+    byName = new Map();
+    byId = new Map();
+    for (const a of list) {
+      if (!a || !a.display_name) continue;
+      byName.set(a.display_name.trim(), a.minutes_playtime_forever || 0);
+      byId.set(String(a.appid), a);
+    }
+    builtAt = Date.now();
+    document.documentElement.classList.add('dr-hrs');
+    return byName;
+  }
+  const fmtHours = (mins) => (mins ? (mins / 60 >= 100 ? Math.round(mins / 60) + '' : (mins / 60).toFixed(1)) : '');
+
+  function tagRows() {
+    try { tagRowsInner(); } catch (e) { window.__drifterErr = String(e && e.stack || e).slice(0, 300); }
+  }
+  function tagRowsInner() {
+    const idx = hoursIndex();
+    if (!idx) return;
+    // A row's name has a readable class only while it updates (.GameListEntryName);
+    // otherwise the row's own text is the name.
+    for (const row of document.querySelectorAll('.GameListEntryContainer')) {
+      const label = row.querySelector('.GameListEntryName');
+      const mins = idx.get((label ? label.textContent : row.textContent).trim());
+      const v = fmtHours(mins);
+      if (row.dataset.drHrs !== v) row.dataset.drHrs = v;
+    }
+  }
+
+  /* ─── 1b. the Signal board's layout in the library: home header, game title ─── */
+  const LANG = (location.href.match(/LANGUAGE=([a-z_]+)/i) || [])[1] || 'english';
+  const T = {
+    turkish: { last: 'SON OYNANAN', open: 'OYUN SAYFASI →', play: 'OYNA', install: 'YÜKLE', playtime: 'OYNAMA SÜRESİ', lastPlayed: 'SON OYNAMA', ach: 'BAŞARIMLAR', two: 'SON 2 HAFTA', recent: 'SON AKTİVİTE', library: 'KÜTÜPHANE', never: 'HİÇ', today: 'BUGÜN', yesterday: 'DÜN', daysAgo: (n) => n + ' GÜN ÖNCE', h: ' S', installed: 'YÜKLÜ', downloads: 'İndirmeler', back: 'Geri', forward: 'İleri' },
+    english: { last: 'LAST PLAYED', open: 'OPEN GAME PAGE →', play: 'PLAY', install: 'INSTALL', playtime: 'PLAYTIME', lastPlayed: 'LAST PLAYED', ach: 'ACHIEVEMENTS', two: 'LAST 2 WEEKS', recent: 'RECENT_ACTIVITY', library: 'LIBRARY', never: 'NEVER', today: 'TODAY', yesterday: 'YESTERDAY', daysAgo: (n) => n + ' DAYS AGO', h: ' H', installed: 'INSTALLED', downloads: 'Downloads', back: 'Back', forward: 'Forward' }
+  };
+  const L = T[LANG] || T.english;
+
+  // Steam's own stores live in the shared context that opened this window
+  function shared() {
+    for (const w of [window.opener, window]) {
+      try { if (w && w.appStore && w.SteamClient) return w; } catch (e) { /* another origin */ }
+    }
+    return null;
+  }
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const hoursOf = (app) => { const m = app.minutes_playtime_forever || 0; return m ? fmtHours(m) + L.h : '-'; };
+  function whenOf(rt) {
+    if (!rt) return L.never;
+    const days = Math.floor((Date.now() / 1000 - rt) / 86400);
+    if (days <= 0) return L.today;
+    if (days === 1) return L.yesterday;
+    if (days < 30) return L.daysAgo(days);
+    return new Date(rt * 1000).toLocaleDateString(LANG === 'turkish' ? 'tr-TR' : undefined, { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase();
+  }
+  function achOf(o, id) {
+    try {
+      const e = o.appAchievementProgressCache.m_achievementProgress.mapCache.get(id);
+      return e && e.total > 0 ? e : null;
+    } catch (e) { return null; }
+  }
+  const CDN = (id) => 'https://shared.steamstatic.com/store_item_assets/steam/apps/' + id;
+  function setImg(img, urls) {
+    let i = 0;
+    const next = () => { if (i >= urls.length) { img.onerror = null; img.style.visibility = 'hidden'; return; } img.src = urls[i++]; };
+    img.onerror = next;
+    next();
+  }
+  function portraitUrls(o, app) {
+    const out = [];
+    for (const fn of ['GetCachedVerticalCapsuleURL', 'GetVerticalCapsuleURLForApp']) {
+      try { const v = o.appStore[fn](app); if (v) out.push(...(Array.isArray(v) ? v : [v])); } catch (e) { /* not in this client */ }
+    }
+    out.push('/assets/' + app.appid + '/library_600x900.jpg', CDN(app.appid) + '/library_600x900.jpg');
+    return out;
+  }
+  const heroUrls = (app) => ['/assets/' + app.appid + '/library_hero.jpg', CDN(app.appid) + '/library_hero.jpg'];
+  function openGame(o, id) {
+    try { o.SteamUIStore.Navigate('/library/app/' + id); } catch (e) {
+      try { o.SteamClient.URL.ExecuteSteamURL('steam://nav/games/details/' + id); } catch (e2) { /* stays */ }
+    }
+  }
+  function playGame(o, app) {
+    try {
+      if (app.installed) o.SteamClient.Apps.RunGame(String(app.gameid || app.m_gameid || app.appid), '', -1, 100);
+      else o.SteamClient.URL.ExecuteSteamURL('steam://install/' + app.appid);
+    } catch (e) { window.__drifterErr = 'play: ' + String(e).slice(0, 200); }
+  }
+  function recentGames(o, n) {
+    return (o.appStore.allApps || [])
+      .filter((a) => a && a.rt_last_time_played && a.visible_in_game_list !== false && a.app_type !== 1073741824)
+      .sort((a, b) => b.rt_last_time_played - a.rt_last_time_played)
+      .slice(0, n);
+  }
+
+  // the home header: banner, title, play, stats strip, recent grid
+  // switches are CSS files: a switch turned off sets a variable the script reads
+  const isOff = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() === 'off';
+  function homeHeader() {
+    const lh = document.querySelector('.LibraryHome');
+    const o = shared();
+    if (!lh || !o || isOff('--dr-home-banner')) return;
+    const host = lh.parentElement;
+    const games = recentGames(o, 17);
+    if (!games.length) return;
+    const app = games[0];
+    const key = games.map((g) => g.appid + ':' + (g.minutes_playtime_forever || 0)).join(',');
+    let box = host.querySelector(':scope > #dr-home');
+    if (box && box.dataset.key === key) return;
+    if (!box) { box = el('section'); box.id = 'dr-home'; host.insertBefore(box, host.firstChild); }
+    box.dataset.key = key;
+    box.textContent = '';
+    document.documentElement.classList.add('dr-home-on');
+
+    const hero = el('div', 'dr-hero');
+    const himg = el('img');
+    setImg(himg, heroUrls(app));
+    hero.append(himg);
+    // wide windows: the double-size picture takes over once it is here, if the game has one
+    if (window.innerWidth * (window.devicePixelRatio || 1) > 1920) {
+      const big = new Image();
+      big.onload = () => { himg.onerror = null; himg.src = big.src; himg.style.visibility = ''; };
+      big.src = CDN(app.appid) + '/library_hero_2x.jpg';
+    }
+
+    const head = el('div', 'dr-head');
+    const left = el('div', 'dr-head-left');
+    const kick = el('button', 'dr-kicker', '// ' + L.last + ' · ' + L.open);
+    kick.onclick = () => openGame(o, app.appid);
+    const h1 = el('h1', 'dr-title', app.display_name);
+    left.append(kick, h1);
+    const actions = el('div', 'dr-actions');
+    const play = el('button', 'dr-play', '▶ ' + (app.installed ? L.play : L.install));
+    play.onclick = () => playGame(o, app);
+    const more = el('button', 'dr-more', '≡');
+    more.setAttribute('aria-label', L.open);
+    more.onclick = () => openGame(o, app.appid);
+    actions.append(play, more);
+    head.append(left, actions);
+
+    const stats = el('div', 'dr-stats');
+    const ach = achOf(o, app.appid);
+    const cells = [
+      [L.playtime, hoursOf(app)],
+      [L.lastPlayed, whenOf(app.rt_last_time_played)],
+      [L.ach, ach ? (ach.unlocked != null ? ach.unlocked : Math.round((ach.percentage || 0) * ach.total / 100)) + '/' + ach.total : '-'],
+      [L.two, app.minutes_playtime_last_two_weeks ? fmtHours(app.minutes_playtime_last_two_weeks) + L.h : '-']
+    ];
+    for (const [k, v] of cells) {
+      const c = el('div', 'dr-stat');
+      c.append(el('span', 'dr-stat-k', k), el('span', 'dr-stat-v', v));
+      stats.append(c);
+    }
+
+    const recent = el('div', 'dr-recent');
+    const rh = el('div', 'dr-recent-head');
+    rh.append(el('h2', null, L.recent));
+    recent.append(rh);
+    const grid = el('div', 'dr-grid');
+    for (const g of games.slice(1)) {
+      const card = el('button', 'dr-card');
+      if (grid.childElementCount > 5) card.tabIndex = -1; // may be past the end of the row
+      const cimg = el('img');
+      setImg(cimg, portraitUrls(o, g));
+      const meta = el('div', 'dr-card-meta');
+      meta.append(el('span', 'dr-card-name', g.display_name), el('span', 'dr-card-hrs', hoursOf(g)));
+      card.append(cimg, meta);
+      card.onclick = () => openGame(o, g.appid);
+      grid.append(card);
+    }
+    recent.append(grid);
+
+    box.append(hero, head, stats, recent);
+  }
+
+  // the game page: store page, DLC, guides … go up into the play bar when there is
+  // room, right after its numbers
+  let linksAgain = null;
+  const linksWatched = new WeakSet();
+  function linksUp() {
+    const sec = document.querySelector('.MainPanel .LinksSection');
+    if (!sec) return;
+    const bar = sec.parentElement.querySelector('.PlayBar, .GameStatsSection');
+    const row = bar && sec.parentElement.querySelector('.GameStatsSection'), ends = bar && sec.parentElement.querySelector('.RightControls');
+    const links = [...sec.querySelectorAll('.LinkInner')].map((e) => e.getBoundingClientRect()).filter((r) => r.width);
+    if (!row || !ends || !links.length) { if (!sec.dataset.drLinks) sec.dataset.drLinks = 'down'; return; }
+    if (linksAgain && !linksWatched.has(sec.parentElement)) { linksWatched.add(sec.parentElement); new ResizeObserver(linksAgain).observe(sec.parentElement); }
+    const need = Math.ceil(links.reduce((n, r) => n + r.width, 0)) + 4;
+    const cells = [...row.children].filter((e) => e.textContent.trim()).map((e) => e.getBoundingClientRect().right);
+    const from = Math.max(row.getBoundingClientRect().left, ...cells), to = ends.getBoundingClientRect().left;
+    if (to - from < need + 24) { sec.dataset.drLinks = 'down'; return; }
+    sec.style.setProperty('--dr-links-w', need + 'px');
+    sec.style.setProperty('--dr-links-x', (from - sec.parentElement.getBoundingClientRect().left).toFixed(2) + 'px');
+    sec.style.setProperty('--dr-links-y', (row.getBoundingClientRect().top - sec.parentElement.getBoundingClientRect().top).toFixed(2) + 'px');
+    sec.dataset.drLinks = 'up';
+  }
+
+  // the bar that sticks to the top while the page scrolls has no links of its own:
+  // copies after the game's name, each pressing the real one
+  function stuckLinks() {
+    const bar = document.querySelector('.AppDetailsMain > .PlayBar.Container');
+    if (!bar) return;
+    const texts = [...document.querySelectorAll('.MainPanel .LinksSection .LinkInner .Text')].filter((e) => e.textContent.trim());
+    const name = bar.querySelector('.PlayBarGameName'), ends = bar.querySelector('.RightControls');
+    let nav = bar.querySelector(':scope > .dr-links');
+    if (!name || !ends || !texts.length) { if (nav) nav.remove(); return; }
+    const key = texts.map((e) => e.textContent.trim()).join('|');
+    if (!nav) { nav = el('div', 'dr-links'); bar.append(nav); }
+    if (nav.dataset.key !== key) {
+      nav.dataset.key = key;
+      nav.textContent = '';
+      for (const label of key.split('|')) {
+        const b = el('button', null, label);
+        b.type = 'button';
+        b.onclick = () => { const t = [...document.querySelectorAll('.MainPanel .LinksSection .LinkInner .Text')].find((e) => e.textContent.trim() === label); if (t) t.click(); };
+        nav.append(b);
+      }
+    }
+    const cell = name.parentElement;
+    if (linksAgain && !linksWatched.has(cell)) { linksWatched.add(cell); new ResizeObserver(linksAgain).observe(cell); }
+    const from = cell.getBoundingClientRect().right;
+    nav.style.setProperty('--dr-links-x', (from - bar.getBoundingClientRect().left).toFixed(2) + 'px');
+    nav.style.visibility = ends.getBoundingClientRect().left - from < nav.offsetWidth + 12 ? 'hidden' : '';
+  }
+
+  // the game page: the name as text over the art, with a path above it
+  function gameTitle() {
+    const cap = document.querySelector('.Header .TopCapsule');
+    const nameEl = document.querySelector('.PlayBarGameName');
+    if (!cap || !nameEl || isOff('--dr-text-title')) return;
+    const name = nameEl.textContent.trim();
+    if (!name) return;
+    let t = cap.querySelector(':scope > #dr-title');
+    if (t && t.dataset.name === name) return;
+    if (!t) { t = el('div'); t.id = 'dr-title'; cap.append(t); }
+    t.dataset.name = name;
+    t.textContent = '';
+    t.append(el('span', 'dr-path', L.library + ' / ' + name.toUpperCase()), el('h1', null, name));
+    document.documentElement.classList.add('dr-title-on');
+  }
+
+  // HLTB for Steam 2.3.0 stops watching the main window when Steam's login window
+  // opens after it, and then shows nothing for the whole session. When its strip is
+  // missing, ask the plugin's own backend for the times and draw the same strip.
+  const HLTB = 'hltb-for-millennium';
+  let hltbApp = '', hltbWait = 0, hltbSet = null;
+  async function hltbCall(method, args) {
+    const api = window.opener && window.opener.Millennium;
+    if (!api || !api.callServerMethod) throw new Error('hltb: no plugin api');
+    let r = await api.callServerMethod(HLTB, method, args);
+    if (r && typeof r === 'object' && 'returnValue' in r) r = r.returnValue;
+    if (typeof r === 'string') r = JSON.parse(r);
+    return r && r.success ? r : null;
+  }
+  function hltbAppId(cap) {
+    try {
+      const m = window.opener.MainWindowBrowserManager.m_lastLocation.pathname.match(/\/app\/(\d+)/);
+      if (m) return m[1];
+    } catch (e) { /* not there: read it off the art */ }
+    for (const i of cap.querySelectorAll('img')) { const m = i.src.match(/\/assets\/(\d+)/); if (m) return m[1]; }
+    return '';
+  }
+  function hltbDraw(cap, app, d) {
+    const old = document.getElementById(HLTB);
+    if (old) old.remove();
+    const set = hltbSet || {};
+    const box = el('div');
+    box.id = HLTB;
+    box.lang = 'en';
+    box.dataset.dr = app;
+    box.style[set.alignRight === false ? 'left' : 'right'] = (Number(set.horizontalOffset) || 0) + 'px';
+    box.style[set.alignBottom === false ? 'top' : 'bottom'] = (Number(set.verticalOffset) || 0) + 'px';
+    const info = el('div', 'hltb-info'), ul = el('ul');
+    const time = (v) => (v == null || v <= 0 ? '--' : v < 1 ? Math.round(60 * v) + 'm' : v + 'h');
+    for (const [v, label] of [[d.comp_main, 'Main Story'], [d.comp_plus, 'Main + Extras'], [d.comp_100, 'Completionist']]) {
+      const li = el('li');
+      li.append(el('p', 'hltb-gametime', time(v)), el('p', 'hltb-label', label));
+      ul.append(li);
+    }
+    if (set.showViewDetails !== false) {
+      const li = el('li'), b = el('button', 'hltb-details-btn', d.game_id ? 'View Details' : 'Search HLTB');
+      const url = d.game_id ? 'game/' + d.game_id : '?q=' + encodeURIComponent(d.searched_name || '');
+      b.addEventListener('click', () => window.opener.SteamClient.URL.ExecuteSteamURL('steam://openurl_external/https://howlongtobeat.com/' + url));
+      li.append(b);
+      ul.append(li);
+    }
+    info.append(ul);
+    box.append(info);
+    cap.append(box);
+  }
+  async function hltbStrip() {
+    if (!document.documentElement.classList.contains(HLTB)) return;
+    const cap = document.querySelector('.Header .TopCapsule');
+    const nameEl = document.querySelector('.PlayBarGameName');
+    if (!cap || !nameEl) { hltbApp = ''; return; }
+    const strip = document.getElementById(HLTB);
+    if (strip && !strip.dataset.dr) {
+      // its labels are English: a Turkish Steam would capitalise them "MAİN STORY"
+      if (strip.lang !== 'en') strip.lang = 'en';
+      return;
+    }
+    const app = hltbAppId(cap);
+    if (!app) return;
+    if (strip && strip.dataset.dr !== app) strip.remove();
+    if (app !== hltbApp) { hltbApp = app; hltbWait = 0; }
+    // two rounds' grace for the plugin itself, then one try per visit
+    if (++hltbWait !== 3) return;
+    try {
+      const st = await hltbCall('GetSettings', {});
+      hltbSet = (st && st.data) || {};
+      if (hltbSet.showInLibrary === false) return;
+      const ask = (force) => hltbCall('GetHltbData', { app_id: Number(app), fallback_name: nameEl.textContent.trim(), force_refresh: force });
+      const show = (r) => {
+        const now = document.getElementById(HLTB);
+        if (r && r.data && cap.isConnected && hltbApp === app && !(now && !now.dataset.dr)) hltbDraw(cap, app, r.data);
+      };
+      const r = await ask(false);
+      show(r);
+      if (r && r.isStale) show(await ask(true));
+    } catch (e) { window.__drifterErr = 'hltb: ' + String(e).slice(0, 200); }
+  }
+
+  // back / forward: they press Steam's own arrows, which the single top row has no
+  // room for. At the start of the link bar on web pages, and of the game list's
+  // Home row in the library, which has no link bar.
+  const steamArrows = () => document.querySelectorAll('.SuperNavBar .Arrow');
+  let arrowsWatched = null;
+  function navButtons() {
+    const bars = [...document.querySelectorAll('.URLBar, .GameListHomeAndSearch')].filter((bar) => !bar.querySelector(':scope > .dr-nav'));
+    if (!bars.length && arrowsWatched && arrowsWatched.isConnected) return;
+    const arrows = steamArrows();
+    if (arrows.length < 2) return;
+    for (const bar of bars) {
+      const nav = el('div', 'dr-nav');
+      [L.back, L.forward].forEach((label, i) => {
+        const b = el('button');
+        b.type = 'button';
+        b.title = label;
+        b.setAttribute('aria-label', label);
+        const icon = arrows[i].cloneNode(true);
+        icon.removeAttribute('class');
+        b.append(icon);
+        b.addEventListener('click', () => {
+          // looked up again: Steam may have redrawn them since
+          const a = steamArrows()[i];
+          if (a) a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+        });
+        nav.append(b);
+      });
+      bar.prepend(nav);
+    }
+    dimArrows();
+    const row = arrows[0].parentElement;
+    if (row !== arrowsWatched) {
+      arrowsWatched = row;
+      new MutationObserver(dimArrows).observe(row, { attributes: true, attributeFilter: ['class'], subtree: true });
+    }
+  }
+  // Steam paints an arrow with nowhere to go in a darker grey (#3d4450)
+  function dimArrows() {
+    steamArrows().forEach((a, i) => {
+      const c = rgb(getComputedStyle(a).color);
+      const off = !!c && c.r < 80;
+      for (const b of document.querySelectorAll('.dr-nav button:nth-child(' + (i + 1) + ')')) b.disabled = off;
+    });
+  }
+
+  // Easy SteamGrid: it opens its artwork window on a double click of the game
+  // page header (.easygrid-header). An SGDB button in the header does the same.
+  function sgdbButton() {
+    const cap = document.querySelector('.Header .TopCapsule.easygrid-header');
+    if (!cap || cap.querySelector(':scope > #dr-sgdb')) return;
+    const b = el('button', null, 'SGDB');
+    b.id = 'dr-sgdb';
+    b.type = 'button';
+    b.title = 'Easy SteamGrid';
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      cap.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true, view: window }));
+    });
+    b.addEventListener('dblclick', (e) => e.stopPropagation());
+    cap.append(b);
+  }
+
+  // covers: an INSTALLED tag, as on the Collections board; the cover's address names the game
+  function installedTags() {
+    if (!hoursIndex()) return;
+    for (const box of document.querySelectorAll('.LibraryItemBox.Portrait')) {
+      const img = box.querySelector('img');
+      const m = img && (img.currentSrc || img.src).match(/\/(?:assets|apps)\/(\d+)\//);
+      const app = m && byId.get(m[1]);
+      const tag = box.querySelector(':scope > .dr-tag');
+      if (app && app.installed) { if (!tag) box.append(el('span', 'dr-tag', L.installed)); }
+      else if (tag) tag.remove();
+    }
+  }
+
+  // downloads: the board's title row (with free disk space) and the current
+  // download's name, status and progress beside its cover
+  let diskText = '';
+  let diskAt = 0;
+  function refreshDisk(o) {
+    if (Date.now() - diskAt < 60000) return;
+    diskAt = Date.now();
+    try {
+      Promise.resolve(o.SteamClient.InstallFolder.GetInstallFolders()).then((folders) => {
+        const f = (folders || []).find((x) => x.bIsDefaultFolder) || (folders || [])[0];
+        if (!f) return;
+        const gb = (n) => (Number(n) / 1073741824);
+        const free = gb(f.nFreeSpace), cap = gb(f.nCapacity);
+        const fmt = (v) => (v >= 1000 ? (v / 1024).toFixed(1) + ' TB' : v.toFixed(0) + ' GB');
+        const drive = (f.strDriveName || f.strFolderPath || '').slice(0, 3);
+        if (isFinite(free) && isFinite(cap) && cap > 0) diskText = (drive ? drive + ' · ' : '') + fmt(free) + ' / ' + fmt(cap) + (LANG === 'turkish' ? ' BOŞ' : ' FREE');
+      }).catch(() => {});
+    } catch (e) { /* no InstallFolder in this client */ }
+  }
+  function downloadsLayout() {
+    const page = document.querySelector('.DownloadsPage');
+    if (!page) return;
+    const o = shared();
+    if (o) refreshDisk(o);
+    let t = page.querySelector(':scope > #dr-dl-title');
+    if (!t) {
+      t = el('div'); t.id = 'dr-dl-title';
+      t.append(el('h1', null, L.downloads), el('span', 'dr-disk', ''));
+      page.insertBefore(t, page.firstChild);
+    }
+    const disk = t.querySelector('.dr-disk');
+    if (disk.textContent !== diskText) disk.textContent = diskText;
+
+    const active = page.querySelector('.DownloadSectionActiveItem');
+    const graph = active && active.querySelector(':scope > .GraphAndStats');
+    if (!graph) return;
+    const wrap = active.closest('.SectionItemWrapper');
+    let id = '';
+    if (wrap) for (const a of wrap.attributes) if (/^\d{2,}$/.test(a.value)) { id = a.value; break; }
+    hoursIndex();
+    const app = id && byId ? byId.get(id) : null;
+    // Steam's status block: its texts in order ("Downloading data", "4.2 GB / 6.9 GB", …);
+    // the class names inside it change between running and paused, the text does not
+    const st = active.querySelector('.SectionItemStatus');
+    const parts = [];
+    if (st) {
+      const walk = document.createTreeWalker(st, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        const v = n.nodeValue.replace(/\s+/g, ' ').trim();
+        if (v) parts.push(v);
+      }
+    }
+    const [status = '', detail = ''] = parts;
+    let info = graph.querySelector(':scope > #dr-dl-info');
+    if (!info) {
+      info = el('div'); info.id = 'dr-dl-info';
+      info.append(el('span', 'dr-dl-status'), el('span', 'dr-dl-name'), el('span', 'dr-dl-detail'));
+      graph.append(info);
+    }
+    const set = (cls, v) => { const n = info.querySelector(cls); if (n.textContent !== v) n.textContent = v; };
+    set('.dr-dl-status', status);
+    set('.dr-dl-name', app ? app.display_name : '');
+    set('.dr-dl-detail', detail);
+  }
+
+  function layout() {
+    if (document.querySelector('.multiChatDialog')) return; // chat is drawn by js/surfaces.js
+    // Big Picture shares the game page's title; the rest is the desktop window's
+    if (document.body.classList.contains('GamepadUIPopupWindowBody')) {
+      try { gameTitle(); } catch (e) { window.__drifterErr = 'bpm title: ' + String(e).slice(0, 200); }
+      return;
+    }
+    if (!document.body.classList.contains('DesktopUI')) return;
+    try { linksUp(); } catch (e) { window.__drifterErr = 'links: ' + String(e).slice(0, 200); const s = document.querySelector('.LinksSection'); if (s) s.dataset.drLinks = 'down'; }
+    try { stuckLinks(); } catch (e) { window.__drifterErr = 'stuck links: ' + String(e).slice(0, 200); }
+    try { navButtons(); homeHeader(); gameTitle(); sgdbButton(); installedTags(); downloadsLayout(); }
+    catch (e) { window.__drifterErr = 'layout: ' + String(e && e.stack || e).slice(0, 300); }
+  }
+
+  /* ─── 2. store colours ─── */
+  const isStore = /(^|\.)store\.steampowered\.com$/.test(location.hostname);
+
+  function rgb(str) {
+    const m = str && str.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
+    return m ? { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] } : null;
+  }
+  // Steam's palette: blues and teals (buttons, links, panels) and its store green
+  function kind(c) {
+    if (!c) return '';
+    // Steam's see-through light blues (rgba(103, 193, 245, .1–.3)): secondary buttons, labels
+    if (c.a >= 0.06 && c.a < 0.3 && c.b > 200 && c.b > c.r + 60) return 'tint';
+    if (c.a < 0.3) return '';
+    // pale blue buttons (#c1e4f9 …)
+    if (c.b > 200 && c.b > c.r + 30 && c.r > 120) return 'tint';
+    const max = Math.max(c.r, c.g, c.b), min = Math.min(c.r, c.g, c.b);
+    const sat = max ? (max - min) / max : 0;
+    const blue = c.b > c.r + 25 && c.b >= c.g - 10;
+    const green = c.g > c.r + 30 && c.g > c.b + 30;
+    if ((blue || green) && max > 150 && sat > 0.45) return 'accent';
+    if (blue && max <= 150) return 'panel';
+    // Steam's slate navies (#171d25, #1b2838 …): dark, a little bluer than grey
+    if (max <= 90 && c.b >= c.r + 10 && c.b >= c.g) return 'panel';
+    return '';
+  }
+
+  // A gradient: every colour stop is weighed. Mostly bright, saturated blue or green
+  // stops make a button (accent); any blue or navy stop otherwise makes a panel.
+  function gradKind(str) {
+    const stops = [...str.matchAll(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/g)]
+      .map((m) => ({ r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] }))
+      .filter((c) => c.a >= 0.12);
+    if (!stops.length) return '';
+    const kinds = stops.map((c) => kind({ ...c, a: 1 }));
+    const accent = kinds.filter((k) => k === 'accent').length;
+    if (accent && accent >= stops.length / 2 && stops.every((c) => c.a >= 0.5)) return 'accent';
+    if (kinds.some((k) => k === 'tint')) return 'tint';
+    if (kinds.some((k) => k)) return 'panel';
+    // grey slabs: every stop neutral and see-through (the review box, DLC rows)
+    if (stops.every((c) => Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b) < 40 && c.a <= 0.5 && Math.max(c.r, c.g, c.b) > 60)) return 'panel';
+    return '';
+  }
+
+  // First every element is read, then the marks are written: a mark changes the
+  // page's styles, so mixing the two would make the browser work them out again
+  // for each element.
+  const seen = new WeakSet();
+  function scan(root) {
+    const els = root.querySelectorAll ? root.querySelectorAll('*') : [];
+    const marks = [];
+    let n = 0;
+    for (const el of els) {
+      if (++n > 6000) break;
+      if (seen.has(el)) continue;
+      seen.add(el);
+      const cs = getComputedStyle(el), m = {};
+      const bgi = cs.backgroundImage;
+      let k = kind(rgb(cs.backgroundColor));
+      if (!k && bgi.includes('gradient')) k = gradKind(bgi);
+      if (k) m.drBg = k;
+      const w = el.offsetWidth || 0, h = el.offsetHeight || 0;
+      // big background pictures behind whole pages (the cart's pattern, a game's art)
+      if (!k && w > innerWidth * 0.6 && h > 300 && bgi.startsWith('url')) m.drBgimg = '1';
+      // headings of the store's own sections: short text, 18–24 px
+      if (el.childElementCount === 0) {
+        const fs = parseFloat(cs.fontSize);
+        if (fs >= 18 && fs <= 24) {
+          const len = el.textContent.trim().length;
+          if (len > 2 && len < 60 && !el.closest('a, button, .apphub_AppName, #appHubAppName')) m.drH = '1';
+        }
+      }
+      if (!k && kind(rgb(cs.color)) === 'accent') m.drFg = 'accent';
+      // bars and panels Steam paints on a pseudo-element (the store menu, carousels)
+      if (w > 300 && h > 30) {
+        for (const [pseudo, key] of [['::before', 'drPb'], ['::after', 'drPa']]) {
+          const ps = getComputedStyle(el, pseudo);
+          if (ps.content === 'none' || ps.content === 'normal') continue;
+          let pk = kind(rgb(ps.backgroundColor));
+          if (!pk && ps.backgroundImage.includes('gradient')) pk = gradKind(ps.backgroundImage);
+          if (pk) m[key] = pk;
+        }
+      }
+      for (const any in m) { marks.push([el, m]); break; }
+    }
+    // parents come before their children here, as they do in the page
+    for (const [el, m] of marks) {
+      if (m.drFg || m.drBg) {
+        const up = el.parentElement && el.parentElement.closest('[data-dr-bg=accent], [data-dr-bg=tint]');
+        // on a painted button the text takes the button's ink, and a plain part its ground
+        if (up && m.drFg) delete m.drFg;
+        if (up && m.drBg && up.dataset.drBg === 'tint' && /^(SPAN|DIV)$/.test(el.tagName)) delete m.drBg;
+      }
+      for (const key in m) el.dataset[key] = m[key];
+    }
+  }
+
+  const pending = new Set();
+  const flush = throttle(() => {
+    const roots = [...pending];
+    pending.clear();
+    for (const r of roots) if (r.isConnected) scan(r);
+  }, 400);
+
+  function markMenu() {
+    const form = document.querySelector('form input[type=text], form input:not([type])');
+    let bar = form && form.closest('form');
+    while (bar && bar.parentElement && bar.offsetHeight < 40) bar = bar.parentElement;
+    while (bar && bar.parentElement && bar.parentElement.offsetHeight <= 60 && bar.parentElement.offsetWidth > bar.offsetWidth) bar = bar.parentElement;
+    if (bar && !bar.dataset.drMenu && bar.offsetHeight <= 60) bar.dataset.drMenu = '1';
+  }
+
+  /* ─── 3. Big Picture: the Steam menu and Quick Access are views of their own that
+     Millennium loads nothing into. They are found through Steam's navigation trees
+     and given copies of the theme's stylesheets and colours. ─── */
+  function bpmViews() {
+    let ui = null;
+    for (const w of [window, window.opener]) {
+      try { if (w && w.SteamUIStore) { ui = w.SteamUIStore; break; } } catch (e) { /* another origin */ }
+    }
+    const mgr = ui && ui.WindowStore && ui.WindowStore.m_Parent && ui.WindowStore.m_Parent.m_GamepadNavigationManager;
+    const ctxs = (mgr && mgr.m_rgAllContexts) || [];
+    if (!document.querySelector('[data-dr-css=surfaces]') || !document.querySelector('[data-dr-css=bigpicture]')) return; // still on their way
+    const own = [...document.querySelectorAll('[data-dr-css], link[rel=stylesheet][href*="/themes/drifter/"]:not([data-dr-css]), style#RootColors')];
+    for (const c of ctxs) {
+      for (const t of (c && c.m_rgGamepadNavigationTrees) || []) {
+        const w = t && t.m_window;
+        if (!w || w === window) continue;
+        let doc;
+        try { doc = w.document; } catch (e) { continue; }
+        if (!doc || !doc.head || doc.documentElement.classList.contains('dr-bpm-view')) continue;
+        doc.documentElement.classList.add('dr-bpm-view');
+        for (const n of own) doc.head.appendChild(n.cloneNode(true));
+      }
+    }
+  }
+
+  function start() {
+    if (!document.body) return setTimeout(start, 200);
+    if (isStore) {
+      document.documentElement.classList.add('dr-store');
+      scan(document.body);
+      markMenu();
+      setTimeout(markMenu, 1500);
+      new MutationObserver((muts) => {
+        for (const m of muts) for (const n of m.addedNodes) if (n.nodeType === 1) pending.add(n);
+        if (pending.size) flush();
+      }).observe(document.body, { childList: true, subtree: true });
+      return;
+    }
+    if (onWeb) return;
+    // The rest is for two windows only: the main one (js/library.js says so) and Big
+    // Picture (a class on its body, which can arrive after this script).
+    window.__drOnMain = () => { wear('library'); watch(); };
+    if (window.__drMain) window.__drOnMain();
+    const big = () => document.body.classList.contains('GamepadUIPopupWindowBody');
+    const bigPicture = () => {
+      wear('bigpicture');
+      setInterval(() => { if (!document.hidden) try { bpmViews(); } catch (e) { window.__drifterErr = String(e).slice(0, 300); } }, 2000);
+      watch();
+    };
+    if (big()) bigPicture();
+    else {
+      const wait = new MutationObserver(() => { if (big()) { wait.disconnect(); bigPicture(); } });
+      wait.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  let watching = false;
+  function watch() {
+    if (watching) return;
+    watching = true;
+    // The game list reuses its rows and changes only their text, so it is watched
+    // for text changes; the rest of the window only for added and removed elements.
+    // While the window is out of sight nothing is redrawn; it catches up when shown.
+    let missed = false;
+    const seenOnly = (fn) => () => { if (document.hidden) missed = true; else fn(); };
+    const rowsLater = throttle(seenOnly(tagRows), 250);
+    let listEl = null;
+    const listObs = new MutationObserver(rowsLater);
+    const changed = () => {
+      const list = document.querySelector('.LeftListSizableContainer');
+      if (list && list !== listEl) {
+        listObs.disconnect();
+        listEl = list;
+        listObs.observe(list, { childList: true, subtree: true, characterData: true });
+        rowsLater();
+      }
+      layout();
+    };
+    const later = throttle(seenOnly(changed), 300);
+    linksAgain = later;
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && missed) { missed = false; changed(); tagRows(); } });
+    changed();
+    tagRows();
+    setInterval(seenOnly(hltbStrip), 1000);
+    // the downloads page changes only text while it runs: refresh it on a clock
+    setInterval(() => { if (!document.hidden && document.querySelector('.DownloadsPage')) layout(); }, 1500);
+  }
+  start();
+})();

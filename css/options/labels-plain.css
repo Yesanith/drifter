@@ -1,0 +1,6 @@
+/* switch «Mono labels → no»: labels in Steam's own face, normal case.
+   Option files load before the theme's own; :root beats the :where() defaults. */
+:root {
+  --dr-label-font: "Motiva Sans", Arial, Helvetica, sans-serif;
+  --dr-label-case: none;
+}

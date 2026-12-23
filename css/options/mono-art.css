@@ -1,0 +1,25 @@
+/* switch «Monochrome artwork»: covers and game art desaturated until pointed at */
+.LibraryItemBox img,
+#dr-home .dr-hero img,
+#dr-home .dr-card img,
+.DownloadSectionActiveItem .HeroAndLogo img,
+.Header .TopCapsule .HeaderBackgroundImage img.ImgSrc,
+.CommunityItem img,
+.PartnerEvent img,
+.PartnerEventRowCapsule img,
+.AppGameInfoContainer .PortraitImage img,
+body.GamepadUIPopupWindowBody .BasicGameCarouselItem img,
+body.GamepadUIPopupWindowBody .GameCapsule img {
+  filter: saturate(.2) !important;
+  transition: filter .2s;
+}
+.LibraryItemBox:hover img,
+#dr-home .dr-hero:hover img,
+#dr-home .dr-card:hover img,
+.DownloadSectionActiveItem .HeroAndLogo:hover img,
+.Header .TopCapsule:hover .HeaderBackgroundImage img.ImgSrc,
+.CommunityItem:hover img,
+.PartnerEvent:hover img,
+.PartnerEventRowCapsule:hover img,
+body.GamepadUIPopupWindowBody .gpfocus img,
+body.GamepadUIPopupWindowBody .gpfocuswithin img { filter: none !important; }

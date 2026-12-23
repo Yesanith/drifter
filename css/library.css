@@ -1,0 +1,1317 @@
+/* Drifter · Signal - the main window (title "Steam"): title bar, tabs,
+   game list, library home, game page, downloads, collections, bottom bar.
+   Only Steam's readable class names are used; the hashed ones change with
+   client updates. */
+
+/* ═══════════ ground ═══════════ */
+
+/* the window itself is black; the frames Steam paints inside it step aside,
+   so nothing covers the game art on a game page */
+body.DesktopUI,
+#popup_target,
+.OuterFrame,
+.TopBar,
+.TitleBar,
+.SuperNavBar,
+.LeftListSizableContainer,
+.BottomBarContainer,
+.URLBarReplacement {
+  background: var(--dr-bg) !important;
+  background-image: none !important;
+}
+
+.FocusNavigationRoot,
+.ContentFrame,
+.LocalContentContainer,
+.Library,
+.LeftListSizableContainer .Container,
+.MainPanel,
+.AppDetailsTransitionGroup,
+.LibraryHome,
+.LibraryHome .Container.Panel,
+.Showcase,
+.ShowcaseOuter,
+.Body.ScrollContainer.Glassy,
+.Body.ScrollContainer .InnerContainer.Panel {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* the box around the library home has a class name Millennium does not know: found by its place */
+.AppDetailsTransitionGroup > * > :has(> .InnerContainer > .LibraryHome) { background: transparent !important; }
+
+/* the library's pages scroll without a visible bar */
+.MainPanel ::-webkit-scrollbar { display: none !important; }
+
+.StickyHeaderShadow,
+.LibraryItemBoxShine,
+.TitleBar .title-area-highlight { display: none !important; }
+
+/* found still in Steam's colours by the first live check */
+.Wrapper.ForceOpaqueBackground,
+.GameListHomeAndSearch,
+.SearchBar > .MenuHeader { background: var(--dr-bg) !important; }
+.UpdatesContainer { background: transparent !important; background-image: none !important; }
+.CollectionBar > .Bar.CollectionButton,
+.PartnerEventRowCapsule .GameIconAndName { background: var(--dr-panel) !important; }
+.EventTimeSpan { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
+.ScrollToTopButton > div { background: var(--dr-accent) !important; background-image: none !important; }
+.ScrollToTopButton svg { fill: var(--dr-accent-ink) !important; }
+.TitleBarControls .AnnouncementsButton.Active { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
+.TitleBarControls .AnnouncementsButton.Active svg { fill: var(--dr-accent-ink) !important; }
+.NotificationsButton,
+.AccountMenu { background: transparent !important; border: 1px solid var(--dr-line); }
+.NotificationsButton:hover,
+.AccountMenu:hover { background: var(--dr-raise) !important; }
+
+/* everything square in the main window (images keep their own shape;
+   switch "Square avatars" squares those too) */
+body.DesktopUI :not(img) { border-radius: 0 !important; }
+
+/* The game page's layers sit over the hero art: they stay see-through,
+   the window behind them is already black. */
+.AppDetailsMain,
+.AppDetailsMain > .Container,
+.AppDetailsMain .Body.InnerContainer,
+.AppDetailsOverviewPanel,
+.AppDetailsOverviewPanel > .Container,
+.AppGameInfoContainer > .Container,
+.Container.Glassy > .Backdrop .BackdropGlass {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* ═══════════ title bar and the store / library / community tabs ═══════════ */
+
+.TitleBar { border-bottom: 1px solid var(--dr-line); }
+.TitleBarControls .Button { border-radius: 0 !important; }
+.TitleBarControls .Button:hover { background: var(--dr-raise) !important; }
+
+.SuperNavBar { border-bottom: 1px solid var(--dr-line); }
+.SuperNavMenu .MenuButton {
+  color: var(--dr-muted) !important;
+  background: transparent !important;
+}
+.SuperNavMenu .MenuButton:hover { color: var(--dr-text) !important; background: var(--dr-raise) !important; }
+.SuperNavMenu.Selected .MenuButton {
+  color: var(--dr-accent-ink) !important;
+  background: var(--dr-accent) !important;
+  font-weight: 700;
+}
+/* Steam's own underline under the open tab */
+.SuperNavMenu.Selected .MenuButton::after { display: none !important; }
+
+.URLBar { background: var(--dr-bg) !important; border-bottom: 1px solid var(--dr-line); }
+.URLBarText {
+  background: var(--dr-panel) !important;
+  border: 1px solid var(--dr-line);
+  color: var(--dr-muted) !important;
+}
+.URLBarText .URL { color: var(--dr-text) !important; }
+.URLBar .Button:hover { background: var(--dr-raise) !important; }
+
+/* ═══════════ game list ═══════════ */
+
+.LeftListSizableContainer > .Container { border-right: 1px solid var(--dr-line); }
+.LibraryWindowDivider.Sizable::before { background: var(--dr-line) !important; }
+
+.HomeBox .Bar {
+  background: transparent !important;
+  border-bottom: 1px solid var(--dr-line);
+  color: var(--dr-muted) !important;
+}
+.HomeBox .Bar:hover { background: var(--dr-raise) !important; color: var(--dr-text) !important; }
+.HomeBox .Bar.Selected { background: var(--dr-raise) !important; color: #FFFFFF !important; box-shadow: inset 3px 0 0 var(--dr-accent); }
+
+.SearchInput .DialogInput {
+  background: var(--dr-bg) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--dr-line) !important;
+  box-shadow: none !important;
+  color: var(--dr-text) !important;
+}
+.SearchInput .DialogInput:focus { border-bottom-color: var(--dr-accent) !important; }
+.SearchInput input::placeholder { color: var(--dr-dim) !important; }
+
+.AdvancedSearchButton,
+.AdvancedSearchContainer {
+  background: transparent !important;
+  border: none !important;
+  border-left: 1px solid var(--dr-line) !important;
+}
+.AdvancedSearchContainer:hover { background: var(--dr-raise) !important; }
+
+.AdvancedSearchPane {
+  background: var(--dr-panel) !important;
+  border: 1px solid var(--dr-line-strong) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .6) !important;
+}
+.AdvancedSearchPane .FilterStoreTag { background: transparent !important; border: 1px solid var(--dr-line-strong); }
+
+/* rows: the list reuses its rows, so only flat, cheap rules here */
+.ReactVirtualized__Grid__innerScrollContainer > .Panel { background: transparent !important; }
+.ReactVirtualized__Grid__innerScrollContainer > .Panel:hover { background: var(--dr-panel) !important; }
+.ReactVirtualized__Grid__innerScrollContainer .Selected {
+  background: var(--dr-raise) !important;
+  box-shadow: inset 3px 0 0 var(--dr-accent) !important;
+  color: #FFFFFF !important;
+}
+
+.ScrollToTop,
+.ScrollToTop svg { background: var(--dr-accent) !important; fill: var(--dr-accent-ink) !important; color: var(--dr-accent-ink) !important; }
+
+/* ═══════════ library home ═══════════ */
+
+.ShowcaseHeader,
+.SectionHeader {
+  color: var(--dr-muted) !important;
+  letter-spacing: .02em;
+}
+
+.LibraryItemBox {
+  border: 1px solid var(--dr-line);
+  background: var(--dr-panel) !important;
+  box-shadow: none !important;
+}
+.LibraryItemBox:hover { border-color: var(--dr-line-hover); }
+
+.LibraryItemActionButton { background: var(--dr-bg) !important; border: 1px solid var(--dr-line-strong); }
+.LibraryItemActionButton.Play:not(.Disabled) { background: var(--dr-accent) !important; border-color: var(--dr-accent); }
+.LibraryItemActionButton.Play:not(.Disabled) .SVGIcon_Play { fill: var(--dr-accent-ink) !important; }
+
+.RecentGameFooter { background: var(--dr-bg) !important; }
+.RecentGameFooter .PlaytimeDetails.Header { color: var(--dr-dim) !important; }
+
+.AppPortraitBanner { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
+
+.MainPanel .Collection.Focusable,
+.MainPanel .Collection.NewCollection { border: 1px solid var(--dr-line); }
+.MainPanel .Collection.NewCollection { border-style: dashed; background: transparent !important; }
+
+/* ═══════════ game page ═══════════ */
+
+/* the hero fades into the black at the bottom */
+.Header .TopCapsule .HeaderBackgroundImage img.ImgSrc {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+/* one picture, edge to edge: Steam stops it at 1660 px and fills the sides with blurred copies */
+.Header .TopCapsule .HeaderBackgroundImage canvas,
+.Header .TopCapsule .ImgBlurBackdrop { display: none !important; }
+.MainPanel .Header .TopCapsule { height: clamp(320px, 36vh, 560px) !important; max-height: none !important; }
+.MainPanel .Header .TopCapsule .HeaderBackgroundImage { max-height: none !important; }
+.MainPanel .Header .TopCapsule .HeaderBackgroundImage img.ImgSrc { width: 100% !important; max-width: none !important; object-position: center 30%; }
+
+/* the page behind everything, and the blue haze Steam lays under the play bar */
+.AppDetailsMain .ScrollContainer.Glassy { background: var(--dr-bg) !important; }
+.AppDetailsMain .InnerContainer > .Panel > .Container > div:first-child:not(.Container) > div:only-child { background: none !important; backdrop-filter: none !important; }
+
+.Header .HeaderFeatures .InCollection {
+  background: var(--dr-bg) !important;
+  border: 1px solid var(--dr-line-strong);
+  color: var(--dr-text) !important;
+}
+
+/* the play bar: one flat card */
+.PlayBar,
+.PlayBar.Glassy,
+.PlayBar .InnerContainer.Panel {
+  background: var(--dr-panel) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+.PlayBar { border-top: 1px solid var(--dr-line); border-bottom: 1px solid var(--dr-line); }
+.AppDetailsMain > .PlayBar.Container { background: var(--dr-bg) !important; }
+
+.GameStat,
+.GameStat.Panel { background: transparent !important; border-left: 1px solid var(--dr-line); }
+
+.PlayButtonContainer,
+.PlayButtonContainer .PlayButton {
+  background: var(--dr-accent) !important;
+  background-image: none !important;
+  color: var(--dr-accent-ink) !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+.PlayButtonContainer .PlayButton { font-weight: 700 !important; }
+.PlayButtonContainer .PlayButton:hover { filter: brightness(1.1); }
+.PlayButton svg { fill: var(--dr-accent-ink) !important; }
+.PlayButtonContainer .StreamingSelector { background: rgba(0, 0, 0, .18) !important; border-left: 1px solid rgba(0, 0, 0, .25); }
+.PlayButtonContainer .StreamingSelector svg { fill: var(--dr-accent-ink) !important; }
+
+/* Stop and Cancel (the buttons with the cross) are not the call to action */
+.PlayButtonContainer:has(.SVGIcon_X_Line),
+.PlayButtonContainer:has(.SVGIcon_X_Line) .PlayButton { background: var(--dr-raise) !important; color: var(--dr-text) !important; }
+.PlayButtonContainer:has(.SVGIcon_X_Line) svg { fill: var(--dr-text) !important; }
+
+.DetailsProgressContainer,
+.AchievementProgressContainer { background: var(--dr-line) !important; }
+.DetailsProgressBar { background: var(--dr-accent) !important; }
+
+/* sections and the activity feed: hairlines, no slabs */
+.AppDetailsSection,
+.AppDetailsSection.Panel,
+.AppDetailsSectionContainer.Panel,
+.ActivityFeedContainer .Panel { background: transparent !important; box-shadow: none !important; }
+
+.PartnerEvent,
+.PartnerEventFeatured,
+.PartnerEventLargeUpdate,
+.AppDetailsMain .Highlight,
+.AppDetailsMain .AdditionalItem.Panel,
+.AppDetailsMain .RightAchievementSection.Panel,
+.CommunityContentContainer .CommunityItem {
+  background: var(--dr-panel) !important;
+  background-image: none !important;
+  border: 1px solid var(--dr-line) !important;
+  box-shadow: none !important;
+}
+.PartnerEventLargeUpdate { border-left: 3px solid var(--dr-accent) !important; }
+/* "Major update": its class has no readable name; if Steam renames it, Steam's blue shows */
+.PartnerEventLargeUpdate ._1div5oCXL7E- { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-accent) !important; }
+.ScrollToTopButton { color: var(--dr-text) !important; }
+.CommunityContentContainer .CommunityItem:not(.Blank):hover { border-color: var(--dr-line-hover) !important; }
+
+.PostTextEntryArea {
+  background: var(--dr-bg) !important;
+  border: 1px solid var(--dr-line) !important;
+}
+
+.AppDetailsMain .ReviewContainer,
+.AppDetailsMain .RatingContainer { background: var(--dr-panel) !important; border: 1px solid var(--dr-line); }
+.ReviewThumbButton { background: transparent !important; border: 1px solid var(--dr-line-strong) !important; }
+
+.AppDetailsMain .Alert,
+.Alert { background: var(--dr-panel) !important; border: 1px solid var(--dr-line); border-left: 3px solid var(--dr-accent); }
+
+.ControlSection .CloseButton,
+.ControlSection .ScrollButton { background: var(--dr-panel) !important; border: 1px solid var(--dr-line-strong); }
+.ControlSection .CloseButton:hover,
+.ControlSection .ScrollButton:hover { background: var(--dr-raise) !important; }
+
+/* ═══════════ downloads ═══════════ */
+
+.DownloadsPage,
+.DownloadsPage.Panel,
+.DownloadsPage .TopSection,
+.DownloadsPage .ItemListWrapper,
+.DownloadsPage .ItemListWrapper > div { background: var(--dr-bg) !important; background-image: none !important; }
+.DownloadsPage .SectionItemWrapper.Panel {
+  background: transparent !important;
+  border-bottom: 1px solid var(--dr-row);
+}
+.DownloadsPage .SectionItem.Dragging { background: var(--dr-raise) !important; outline: 1px solid var(--dr-accent); }
+.DownloadsPage .SectionList.DropOption.DragOver { outline: 1px dashed var(--dr-accent); }
+
+/* every progress bar in the client is one component, sized by --percent */
+/* (the fill is drawn from Steam's progress-bar variables, set in css/base.css) */
+.DownloadStatus .StatusLine { color: var(--dr-accent) !important; }
+
+/* ═══════════ bottom bar ═══════════ */
+
+.BottomBar {
+  background: var(--dr-bg) !important;
+  border-top: 1px solid var(--dr-line);
+  color: var(--dr-dim) !important;
+}
+.BottomBar .FriendsButton:hover,
+.BottomBar .DownloadStatus:hover { background: var(--dr-raise) !important; }
+
+/* ═══════════ Millennium's own settings ═══════════ */
+
+.MillenniumSettings.PagedSettingsDialog,
+.MillenniumSettings .PagedSettingsDialog_PageContent,
+.MillenniumSettings .PagedSettingsDialog_PageListColumn,
+.MillenniumSettings .PagedSettingDialog_ContentColumn { background: var(--dr-bg) !important; }
+.MillenniumSettings .PagedSettingsDialog_PageListItem.Active { background: var(--dr-raise) !important; box-shadow: inset 3px 0 0 var(--dr-accent); }
+
+/* ═══════════ second live check: game page leftovers ═══════════ */
+
+.AppButtonsContainer .MenuButton {
+  background: transparent !important;
+  border: 1px solid var(--dr-line-strong);
+}
+.AppButtonsContainer .MenuButton:hover { background: var(--dr-raise) !important; }
+.AppButtonsContainer .MenuButton svg { fill: var(--dr-text) !important; }
+
+.PartnerEventFeaturedHeader {
+  background: transparent !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--dr-line);
+  color: var(--dr-accent) !important;
+}
+/* the feed's dates and "Featured": small labels like every other heading */
+.PartnerEventFeaturedHeader,
+.AppActivityDay > :first-child {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 12px !important;
+  letter-spacing: 0 !important;
+}
+/* achievements, screenshots and the like in the feed: the same flat card as the news */
+.AppActivityDay .Event.Panel > div:not(.Panel):has(> .Panel:only-child) {
+  background: var(--dr-panel) !important;
+  border: 1px solid var(--dr-line) !important;
+  box-shadow: none !important;
+}
+.AppActivityDay > :first-child { color: var(--dr-muted) !important; }
+.AppActivityDay > :first-child .Rule { background: var(--dr-line) !important; }
+.ActivityFeedContainer .EventBody,
+.EventBody { background-image: none !important; }
+.LikeButton .BackgroundEffects,
+.BackgroundEffects { background-image: none !important; }
+.SectionHeader { background-image: none !important; }
+.EmoticonButton { background: transparent !important; }
+
+
+/* ═══════════ third live check: downloads header, settings title ═══════════ */
+
+.DownloadsPage .TopSection .Section { background: var(--dr-bg) !important; }
+.DownloadsPage .HeroAndLogo.Empty {
+  background: var(--dr-panel) !important;
+  background-image: repeating-linear-gradient(90deg, transparent 0 11px, var(--dr-line) 11px 12px) !important;
+  opacity: .6;
+}
+.BottomBar .AlertButton { background: transparent !important; border: 1px solid var(--dr-line-strong); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   Signal mockup, main window: the details the boards draw
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ─── root menu: STEAM / VIEW / FRIENDS / GAMES / HELP ─── */
+.RootMenuBar { border-right: 1px solid var(--dr-line); padding-right: 12px; }
+.RootMenuButton,
+.RootMenuButton .SteamButton {
+  font-family: var(--dr-label-font) !important;
+  font-size: 11px !important;
+  text-transform: var(--dr-label-case);
+  color: var(--dr-muted) !important;
+}
+.RootMenuButton + .RootMenuButton::before { content: "/"; color: var(--dr-line-strong); margin-right: 6px; }
+.RootMenuButton:hover,
+.RootMenuButton:hover .SteamButton { color: var(--dr-text) !important; }
+
+/* ─── [01] STORE  [02] LIBRARY  [03] COMMUNITY  [04] PROFILE ─── */
+.SuperNav { counter-reset: dr-nav; }
+.SuperNavMenu { counter-increment: dr-nav; }
+.SuperNavMenu .MenuButton {
+  font-family: var(--dr-label-font) !important;
+  font-size: 12px !important;
+  letter-spacing: .02em;
+  text-transform: var(--dr-label-case);
+  display: flex !important;
+  align-items: center;
+}
+.SuperNavMenu .MenuButton::before { content: "[0" counter(dr-nav) "]\00a0"; }
+
+/* ─── the account pill: a square status light ─── */
+.AccountMenu { gap: 6px; }
+.AccountMenu::before { content: ""; width: 8px; height: 8px; flex: none; margin-left: 6px; background: var(--dr-accent); }
+.AccountMenu.offline::before { background: var(--dr-line-hover); }
+.TitleBarControls .Button.GamepadUIToggle:hover,
+.NotificationsButton:hover { background: var(--dr-raise) !important; }
+
+/* ─── game list ─── */
+.HomeBox .Bar .Label {
+  font-family: var(--dr-label-font) !important;
+  font-size: 12px !important;
+  text-transform: var(--dr-label-case);
+}
+.SearchBar .MenuHeader {
+  font-family: var(--dr-label-font) !important;
+  font-size: 11px !important;
+  text-transform: var(--dr-label-case);
+  border: 1px solid var(--dr-line) !important;
+}
+.SearchInput .DialogInput,
+.SearchInput input { font-family: var(--dr-label-font) !important; font-size: 12px !important; }
+
+.SectionHeaderContent .SectionName {
+  font-family: var(--dr-label-font) !important;
+  font-size: 11px !important;
+  text-transform: var(--dr-label-case);
+  color: var(--dr-dim) !important;
+}
+.SectionHeaderContent .SectionCount { font-family: var(--dr-label-font) !important; color: var(--dr-faint) !important; }
+.SectionHeaderContent .SectionRule { height: 1px !important; background: var(--dr-line) !important; border: none !important; align-self: center; }
+.CollapseIconParent svg { fill: var(--dr-faint) !important; color: var(--dr-faint) !important; }
+
+.GameListEntryContainer .GameListEntryName { font-size: 13px; }
+.Container.Installed .GameListEntryName { color: #E5E5E5 !important; }
+.Container.Uninstalled .GameListEntryName { color: var(--dr-dim) !important; }
+.Container.Updating .GameListEntryName,
+.GameListEntryLabels .DownloadProgress { color: var(--dr-accent) !important; font-family: var(--dr-label-font); font-size: 11px; }
+.Container.Updating .GameListEntryName { font-family: inherit; font-size: 13px; }
+.Container.Selected .GameListEntryName { color: #FFFFFF !important; }
+.Container.Selected { background: var(--dr-raise) !important; box-shadow: inset 3px 0 0 var(--dr-accent) !important; }
+.DownloadProgressSVG { color: var(--dr-accent) !important; }
+
+/* ─── library home ─── */
+.UpdatesContainer .HeaderPageControls .Name,
+.ShowcaseHeader .DialogDropDown,
+.ShowcaseHeader .CountDisplay,
+.SortingDropDownLabel {
+  font-family: var(--dr-label-font) !important;
+  font-size: 12px !important;
+  text-transform: var(--dr-label-case);
+  color: var(--dr-muted) !important;
+}
+.ShowcaseHeader .DialogDropDown { background: transparent !important; border: 1px solid var(--dr-line) !important; }
+.ShowcaseHeader .Rule { background: var(--dr-line) !important; height: 1px !important; align-self: center; }
+.ShowcaseHeader .Collapser { background: transparent !important; border: 1px solid var(--dr-line); }
+.AddShowcase { font-family: var(--dr-label-font); font-size: 12px; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
+
+.PartnerEventRowCapsule.Panel { border: 1px solid var(--dr-line); background: var(--dr-panel) !important; }
+.PartnerEventRowCapsule .EventTime { font-family: var(--dr-label-font); font-size: 11px !important; color: var(--dr-dim) !important; padding: 4px 8px; }
+.PartnerEventRowCapsule .GameIconAndName { background: transparent !important; border-top: 1px solid var(--dr-line); }
+.EventSummaryContainer .EventSummaryType { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-accent) !important; }
+
+.RecentGame .AddedDate,
+.RecentGame .EmptyDate { font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
+.RecentGameFooter { border-top: 1px solid var(--dr-line); }
+.RecentGameFooter .FooterBlurImageContainer { display: none !important; }
+.RecentGameFooter .PlaytimeDetails.Header { font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); }
+.RecentGameFooter .PlaytimeDetails.PlayedRecent { color: var(--dr-muted) !important; }
+.RecentGameFooter .PlaytimeDetails.PlayedTotal { color: var(--dr-text) !important; }
+
+.AppPortraitBanner { font-family: var(--dr-label-font) !important; text-transform: var(--dr-label-case); }
+.LibraryItemIcons .NumberOfCopies { background: var(--dr-bg) !important; border: 1px solid var(--dr-line-strong); font-family: var(--dr-label-font); }
+.LibraryItemIcons .UninstalledIcon { background: var(--dr-bg) !important; border: 1px solid var(--dr-line-strong); }
+
+/* ─── game page: the play bar as one strip of cells ─── */
+.PlayBar .Row { align-items: stretch !important; }
+.PlayButton .ButtonText {
+  font-family: var(--dr-label-font) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  text-transform: var(--dr-label-case);
+  color: var(--dr-accent-ink) !important;
+}
+.PlayButton svg path,
+.PlayButton .playTriangle { fill: var(--dr-accent-ink) !important; }
+.PlayButtonContainer:has(.SVGIcon_X_Line) .ButtonText { color: var(--dr-text) !important; }
+
+.PlayBar .GameStat { margin: 0 !important; }
+.PlayBar .GameStatIcon { display: none !important; }
+.PlayBar .GameStatRight { padding-left: 0 !important; margin-left: 0 !important; }
+.PlayBarLabel {
+  font-family: var(--dr-label-font) !important;
+  font-size: 11px !important;
+  text-transform: var(--dr-label-case);
+  color: var(--dr-dim) !important;
+}
+.PlayBarDetailLabel { color: var(--dr-text) !important; font-size: 14px !important; font-weight: 600; }
+.PlayBarGameName { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 13px !important; }
+
+/* the page links: one bordered strip of mono cells */
+.LinksSection .Links.Panel { border: 1px solid var(--dr-line); gap: 0 !important; padding: 0 !important; }
+.LinksSection .LinkInner { border-right: 1px solid var(--dr-line); margin: 0 !important; padding: 0 !important; }
+.LinksSection .Anchor.Panel,
+.LinksSection .Link { background: transparent !important; border: none !important; box-shadow: none !important; }
+.LinksSection .Link { padding: 10px 22px !important; }
+.LinksSection .Link .Text {
+  font-family: var(--dr-label-font) !important;
+  font-size: 12px !important;
+  letter-spacing: .02em !important;
+  font-weight: 500 !important;
+  text-transform: var(--dr-label-case);
+  color: var(--dr-muted) !important;
+}
+.LinksSection .LinkInner:hover { background: var(--dr-raise) !important; }
+.LinksSection .LinkInner:hover .Text { color: var(--dr-text) !important; }
+
+/* the details strip under the bar */
+.AppGameInfoContainer .GameDescription { color: var(--dr-soft) !important; }
+.AppGameInfoContainer .Label,
+.AppGameInfoContainer .AssociationList .Label { font-family: var(--dr-label-font); font-size: 11px; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
+.AppGameInfoContainer .SectionContainer { border-left: 1px solid var(--dr-line); }
+.ZoomInButton { background: var(--dr-bg) !important; border: 1px solid var(--dr-line-strong); }
+
+/* sections: mono headings; right column sections are boxes with a header row */
+.SectionHeader .LabelText,
+.SectionHeader .Label {
+  font-family: var(--dr-label-font) !important;
+  font-size: 12px !important;
+  text-transform: var(--dr-label-case);
+  color: var(--dr-muted) !important;
+}
+.RightColumn .AppDetailsSection { border: 1px solid var(--dr-line); margin-bottom: 20px; }
+.RightColumn .AppDetailsSection > .SectionHeader {
+  margin: 0 !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--dr-line);
+}
+.RightColumn .AppDetailsSection > .SectionHeader .Label { padding: 0 !important; font-size: 11px !important; }
+.SubsectionHeader { font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
+
+/* friends who play: white names, the game in the accent */
+.FriendsSection .playerName { color: var(--dr-text) !important; }
+.FriendsSection .LabelHolder.ingame .richPresenceLabel { color: var(--dr-accent) !important; }
+.FriendsSection .LabelHolder.online .richPresenceLabel,
+.FriendsSection .LabelHolder.offline .richPresenceLabel { color: var(--dr-dim) !important; }
+
+/* activity feed: hairline cards */
+.AppActivityDay .Event.Panel { border: 1px solid var(--dr-line); background: transparent !important; }
+.AppActivityDay > div:first-child { font-family: var(--dr-label-font); font-size: 11px; text-transform: var(--dr-label-case); color: var(--dr-dim); }
+
+/* the How Long To Beat plugin box sits on the art: our panel */
+/* HLTB for Steam: styled in base.css (it shows in Big Picture too) */
+
+/* ─── downloads ─── */
+.DownloadsPage .GraphBarWrapper rect:not(.GraphBarEmpty) { fill: var(--dr-accent) !important; }
+.DownloadsPage .GraphBarWrapper { color: var(--dr-accent) !important; }
+.DownloadsPage .LegendBox.Network { background: var(--dr-accent) !important; }
+.DownloadsPage .LegendBox:not(.Network) { background: var(--dr-faint) !important; }
+.DownloadsPage .SingleStat { border-left: 1px solid var(--dr-line); padding-left: 16px; }
+.DownloadsPage .LegendText { font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
+.DownloadsPage .Stat .Figure { font-size: 18px !important; font-weight: 600; color: var(--dr-text) !important; }
+.DownloadsPage .LabelRow .InProgress { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-accent) !important; }
+.DownloadsPage .LabelRow .Progress { font-family: var(--dr-label-font); color: var(--dr-text) !important; }
+.DownloadsPage .SectionTitle {
+  font-family: var(--dr-label-font) !important;
+  font-size: 12px !important;
+  text-transform: var(--dr-label-case);
+  color: var(--dr-muted) !important;
+}
+.DownloadsPage .SectionTitle .AutoUpdateHours { text-transform: var(--dr-label-case); }
+.DownloadsPage .ActiveItemRightColumn { border-left: 1px solid var(--dr-line); }
+.DownloadsPage .DragHandle { color: var(--dr-faint) !important; }
+
+/* ─── bottom bar: mono status line ─── */
+.BottomBar .AddGameButton .Text,
+.BottomBar .DownloadStatusContent .Queue,
+.BottomBar .FriendsButton .Text {
+  font-family: var(--dr-label-font) !important;
+  font-size: 11px !important;
+  text-transform: var(--dr-label-case);
+  color: var(--dr-dim) !important;
+}
+.BottomBar .Icon { color: var(--dr-dim) !important; }
+
+/* ─── the HRS column (js/drifter.js puts each game's hours on its row) ─── */
+.GameListEntryContainer { position: relative; }
+.GameListEntryContainer[data-dr-hrs]:not([data-dr-hrs=""]) { padding-right: 44px; box-sizing: border-box; }
+/* a long name ends in … instead of pushing the hours out of the list */
+.ReactVirtualized__Grid__innerScrollContainer > .Panel { max-width: 100%; }
+.GameListEntryContainer[data-dr-hrs] > :last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.GameListEntryContainer[data-dr-hrs]:not([data-dr-hrs=""])::after {
+  content: attr(data-dr-hrs);
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--dr-label-font);
+  font-size: 11px;
+  color: var(--dr-dim);
+  pointer-events: none;
+}
+html.dr-hrs .SectionHeaderContent { position: relative; padding-right: 44px; }
+html.dr-hrs .SectionHeaderContent::after {
+  content: "HRS";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--dr-label-font);
+  font-size: 10px;
+  color: var(--dr-faint);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   More of the library, collections, game page
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* the home button: no game art behind it */
+.GameListHomeAndSearch,
+.HomeBox,
+.HomeBox .Bar { background-image: none !important; }
+.HomeBox .Bar::before,
+.HomeBox .Bar::after { display: none !important; }
+
+/* What's New cards: text off the edge */
+.PartnerEventRowCapsule.Panel > :not(.HoversEnabled):not(.EventTime) { padding-left: 10px !important; padding-right: 10px !important; }
+.PartnerEventRowCapsule.Panel { padding-bottom: 8px; }
+
+/* the card that comes up over a cover */
+.AppPortraitHover {
+  background: var(--dr-panel) !important;
+  border: 1px solid var(--dr-line-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .6) !important;
+}
+.AppPortraitHover .Header,
+.AppPortraitHover .PlaytimeDetails .Header {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 11px !important;
+  color: var(--dr-dim) !important;
+}
+.AppPortraitHover .Owners { color: var(--dr-soft) !important; }
+.AppPortraitHover .ScreenshotCrossfade { background: var(--dr-bg) !important; }
+
+/* the game list's type menu (Games / Software / Tools …) */
+.FocusNavigationRoot > .contextMenu.DropDown,
+.contextMenu.DropDown {
+  background: var(--dr-panel) !important;
+  border: 1px solid var(--dr-line-strong) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .6) !important;
+}
+.contextMenu.DropDown .Row.Checkbox:hover { background: var(--dr-raise) !important; }
+.DialogCheckbox {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--dr-line-hover) !important;
+}
+.DialogCheckbox.Active {
+  background: var(--dr-accent) !important;
+  box-shadow: inset 0 0 0 1px var(--dr-accent) !important;
+}
+.DialogCheckbox.Active svg,
+.DialogCheckbox.Active path { fill: var(--dr-accent-ink) !important; color: var(--dr-accent-ink) !important; }
+
+/* Library Filters: section names in the label face, not Steam blue */
+.FilterBucketLabel {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 11px !important;
+  color: var(--dr-muted) !important;
+}
+
+/* Your Collections */
+.AppDetailsMain > .Container > .ScrollContainer { background: transparent !important; background-image: none !important; }
+.AppDetailsMain .Body.ScrollContainer > .Header > .Label {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 13px !important;
+  color: var(--dr-muted) !important;
+}
+.Collection.Focusable { border: 1px solid var(--dr-line); }
+.Collection.NewCollection.Focusable { border: 1px dashed var(--dr-line-strong) !important; background: transparent !important; }
+.Collection.NewCollection .CollectionLabel {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 12px !important;
+  color: var(--dr-muted) !important;
+}
+
+/* Small Mode (View → Small Mode): its own frame and list rows */
+.ContentFrame > .Container { background: var(--dr-bg) !important; background-image: none !important; }
+.ContentFrame > .Container > .Container { background: var(--dr-bg) !important; border-bottom: 1px solid var(--dr-line); }
+.CollapseIconParent { background: transparent !important; background-image: none !important; }
+.ReactVirtualized__Grid__innerScrollContainer .Container.Focusable:not(.Selected) { background: transparent !important; }
+.ReactVirtualized__Grid__innerScrollContainer .Container.Focusable:not(.Selected):hover { background: var(--dr-panel) !important; }
+
+/* covers: art only, no name/hours caption (the game list already shows both). */
+.LibraryItemBox { position: relative; }
+/* Steam's sort label (date added, %, hours, size…): a flat strip on the
+   cover's bottom edge instead of a floating pill */
+.LibraryItemBoxSubscript {
+  border-radius: 0 !important;
+  background: rgba(10, 10, 10, .88) !important;
+  border: 1px solid var(--dr-line) !important;
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 10px !important;
+  letter-spacing: .04em;
+  color: var(--dr-muted) !important;
+}
+
+/* ─── game page ─── */
+/* every cell of the play bar alike, the Size one included */
+.PlayBar .GameStatsSection > * { padding: 0 20px !important; margin: 0 !important; }
+.PlayBar .GameStatsSection > * > svg,
+.PlayBar .GameStatsSection > * > div > svg:first-child { display: none !important; }
+
+/* community content: guides, artwork, screenshots */
+.ArtItem .BottomSection,
+.CommunityItem .AuthorSection {
+  background: var(--dr-panel) !important;
+  background-image: none !important;
+  border-top: 1px solid var(--dr-line);
+}
+.CommunityItem .MenuButton { background: var(--dr-bg) !important; border: 1px solid var(--dr-line-strong); }
+.CommunityItem .Controls .Control {
+  background: var(--dr-bg) !important;
+  border: 1px solid var(--dr-line-strong);
+  color: var(--dr-text) !important;
+}
+.CommunityItem .Controls .Control svg { fill: var(--dr-text) !important; }
+.Guide .GuideTitle {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 11px !important;
+  color: var(--dr-accent) !important;
+}
+.Guide .TopSection,
+.Guide .TopSection .TopSectionInner,
+.TopSection .TopSectionInner { background: var(--dr-panel) !important; }
+
+/* achievements box */
+.UnachievedSection .Label,
+.AchievementsSection .Label { font-family: var(--dr-label-font) !important; text-transform: var(--dr-label-case); font-size: 11px !important; color: var(--dr-dim) !important; }
+.RightColumn .AchievementProgressRow,
+.RightColumn [class*=AchievementProgress] { background: transparent !important; }
+/* a cell is the section's direct child; a .GameStat inside a tooltip wrapper
+   must not draw a second line */
+.PlayBar .GameStatsSection > * .GameStat { border-left: none !important; padding: 0 !important; }
+
+/* the size cell (the size-on-disk plugin): a cell like the others, no icon */
+.PlayBar [data-size-on-disk] > div:first-child:has(> svg) { display: none !important; }
+.PlayBar [data-size-on-disk] > div:last-child > div:first-child {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 11px !important;
+  color: var(--dr-dim) !important;
+}
+.PlayBar [data-size-on-disk] > div:last-child > div:last-child { color: var(--dr-text) !important; font-size: 14px !important; font-weight: 600; }
+.PlayBar [data-size-on-disk] { padding: 0 !important; margin: 0 !important; }
+/* it opens Properties → Installed Files: show that it can be clicked */
+.PlayBar [data-size-on-disk]:hover > div:last-child > div:last-child { color: var(--dr-accent) !important; }
+.PlayBar [data-size-on-disk]:hover > div:last-child > div:last-child::after { content: " →"; }
+
+/* "New content released" (DLC rollup) */
+.Rollup .Contents { background: var(--dr-panel) !important; background-image: none !important; }
+.Rollup { border: 1px solid var(--dr-line) !important; background: transparent !important; }
+.DLCArt .Gloss { display: none !important; }
+/* DLC pictures fill their half of the box */
+.RightColumn .Item.Panel:has(> .DLCArt),
+.RightColumn .DLCArt,
+.RightColumn .DLCArt > .Container,
+.RightColumn .DLCArt > .Container > img { width: 100% !important; max-width: none !important; }
+.TitleBarControls .AnnouncementsButton { background: transparent !important; }
+
+/* the achievements box's own bar (a different component from the play bar's) */
+.HighlightDiv .ProgressRow .ProgressBar { background: var(--dr-line-strong) !important; border-radius: 0 !important; }
+/* Steam nests the filled part one box deeper, beside an empty one */
+.HighlightDiv .ProgressRow .ProgressBar > :has(> *) { background: transparent !important; }
+.HighlightDiv .ProgressRow .ProgressBar > :not(:has(> *)),
+.HighlightDiv .ProgressRow .ProgressBar > * > :first-child,
+.HighlightDiv .ProgressRow .ProgressBar::before,
+.HighlightDiv .ProgressRow .ProgressBar::after { background: var(--dr-accent) !important; border-radius: 0 !important; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   LAYOUT - Signal board: one 44 px top row
+   [ STEAM / VIEW / FRIENDS / GAMES / HELP ][01] STORE[02] LIBRARY … ··· ■ account  _ □ ×
+   Steam draws two rows (title bar, then the tabs); the title bar's box is
+   dissolved so its parts and the tab row share one flex line.
+   ═══════════════════════════════════════════════════════════════════ */
+.TopBar {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  border-bottom: 1px solid var(--dr-line);
+}
+.TopBar > .TitleBar { display: contents !important; }
+.TopBar .RootMenuBar { order: 1; height: 44px; align-items: center; padding: 0 16px 0 8px; }
+.TopBar > .SuperNavBar {
+  order: 2;
+  height: 44px !important;
+  min-height: 0 !important;
+  border-bottom: none !important;
+  background: transparent !important;
+  flex: none;
+}
+.TopBar .DragArea { order: 3; flex: 1 1 auto; min-width: 40px; }
+.TopBar .TitleBarControls { order: 4; align-self: center; }
+.TopBar .WindowControls { order: 5; }
+.SuperNavBar .SuperNav { height: 44px; align-items: stretch; padding: 0 !important; }
+.SuperNavMenu { height: 44px !important; padding: 0 !important; margin: 0 !important; }
+.SuperNavMenu .MenuButton {
+  height: 44px !important;
+  padding: 0 22px !important;
+  margin: 0 !important;
+  border-right: 1px solid var(--dr-line);
+}
+.SuperNavMenu:first-child .MenuButton { border-left: 1px solid var(--dr-line); }
+
+/* back / forward: Steam draws them in the tab row; here they sit in the link bar
+   (js/drifter.js puts .dr-nav there, which presses these hidden originals) */
+.SuperNavBar { display: flex !important; align-items: stretch !important; padding: 0 !important; margin: 0 !important; }
+.SuperNavBar .Arrow { display: none !important; }
+/* the link bar: one 32 px row of full-height cells, [←][→][reload][lock address] */
+.URLBar {
+  height: 32px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  align-items: stretch !important;
+  box-shadow: none !important;
+}
+.dr-nav { display: flex; flex: none; }
+.dr-nav button,
+.URLBar .ReloadButton {
+  display: flex !important; align-items: center; justify-content: center;
+  flex: none;
+  box-sizing: border-box !important;
+  width: 36px !important; height: auto !important;
+  margin: 0 !important; padding: 0 !important;
+  background: transparent; border: 0; border-right: 1px solid var(--dr-line); border-radius: 0 !important;
+  color: var(--dr-muted) !important; cursor: pointer;
+}
+.dr-nav button svg { display: block; width: 12px; height: 12px; }
+.URLBar .ReloadButton svg { display: block; width: 16px !important; height: 16px !important; }
+.dr-nav button:hover,
+.URLBar .ReloadButton:hover { background: var(--dr-raise) !important; color: var(--dr-accent) !important; }
+.dr-nav button:disabled { color: var(--dr-line-strong) !important; background: transparent !important; cursor: default; }
+/* the same pair in the library, at the start of the Home row */
+.GameListHomeAndSearch > .dr-nav { align-self: center; height: 32px; margin-right: 4px; border: 1px solid var(--dr-line); }
+.GameListHomeAndSearch > .dr-nav button { width: 26px !important; }
+.GameListHomeAndSearch > .dr-nav button:last-child { border-right: 0; }
+.GameListHomeAndSearch > .dr-nav ~ .HomeBox { flex: 1 1 0 !important; min-width: 0 !important; width: auto !important; }
+.GameListHomeAndSearch > .dr-nav ~ .HomeBox .Label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.URLBar .URLBarText {
+  height: auto !important;
+  margin: 0 !important; padding: 0 16px 0 12px !important;
+  gap: 8px;
+  border: 0 !important; border-right: 1px solid var(--dr-line) !important; border-radius: 0 !important;
+}
+.URLBar .URLBarText:hover { background: var(--dr-raise) !important; }
+.URLBar .URLBarText .LockIcon { display: flex; align-items: center; width: 14px; height: 14px !important; padding: 0 !important; margin: 0 !important; }
+.URLBar .URLBarText .LockIcon svg { display: block; width: 14px !important; height: 14px !important; }
+.URLBar .URLBarText .URL { font-family: var(--dr-label-font) !important; font-size: 11px !important; line-height: 16px !important; }
+
+/* every part starts at the bar's top edge */
+.TopBar .RootMenuBar,
+.SuperNavBar .SuperNav { margin-top: 0 !important; margin-bottom: 0 !important; top: 0 !important; box-sizing: border-box; }
+
+/* right side: buttons of one height on one line, with the same gap */
+.TopBar .TitleBarControls { display: flex !important; align-items: center !important; gap: 8px; height: 44px; margin: 0 12px 0 0 !important; padding: 0 !important; }
+.TopBar .TitleBarControls > * { margin: 0 !important; padding: 0 !important; display: flex; align-items: center; }
+.TopBar .TitleBarControls .Button,
+.TopBar .TitleBarControls .AccountMenu {
+  height: 28px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center; justify-content: center;
+  border: 1px solid var(--dr-line) !important;
+}
+.TopBar .TitleBarControls .Button { width: 36px !important; padding: 0 !important; }
+.TopBar .TitleBarControls .AccountMenu { max-height: none !important; }
+.TopBar .TitleBarControls .MenuWrapper { margin: 0 !important; }
+.TopBar .TitleBarControls .Button > .Icon { position: relative !important; inset: auto !important; flex: none; margin: 0 !important; transform: none !important; }
+/* news waiting: a lime icon and edge, so the open tab stays the only filled block */
+.TopBar .TitleBarControls .AnnouncementsButton.Active { background: transparent !important; border-color: var(--dr-accent) !important; }
+.TopBar .TitleBarControls .AnnouncementsButton.Active svg { fill: var(--dr-accent) !important; color: var(--dr-accent) !important; }
+/* the account name is Steam blue while online */
+.TopBar .AccountMenu,
+.TopBar .AccountMenu *:not(img) { color: var(--dr-text) !important; }
+
+/* window buttons: the bar's full height, no line of their own underneath */
+.TopBar .WindowControls { align-self: stretch !important; height: 44px; }
+.TopBar .WindowControls .TitleBar { display: flex !important; align-items: center !important; height: 44px !important; border-bottom: none !important; background: transparent !important; }
+.TopBar .WindowControls .title-bar-actions { position: static !important; height: 32px !important; margin: 0 !important; display: flex !important; flex-direction: row-reverse; align-items: center; }
+.TopBar .WindowControls .windowControlButton { position: static !important; margin: 0 !important; }
+
+/* ─── game list: rows of names (Signal board); icons are the «Game list icons» switch ─── */
+/* each row: [friend playing] [icon] name, the marker in a slot right beside the icon */
+.GameListEntryContainer { padding-left: 8px !important; }
+.GameListEntryContainer .StatusIcon {
+  position: static !important;
+  flex: none;
+  display: flex; align-items: center; justify-content: center;
+  width: 14px !important;
+  margin: 0 4px 0 0 !important; padding: 0 !important;
+}
+.GameListEntryContainer .StatusIcon * { position: static !important; margin: 0 !important; padding: 0 !important; transform: none !important; }
+.GameListEntryContainer .StatusIcon svg { display: block; }
+.GameListEntryContainer .GameListEntryLabels { padding-left: 0 !important; }
+.SearchInput .DialogInput { height: 40px !important; padding-left: 14px !important; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   LAYOUT - Signal board: library home (js/drifter.js draws #dr-home)
+   banner two fifths of the window · "// LAST PLAYED · OPEN GAME PAGE →" · 56 px title · PLAY
+   · four-cell stats strip · one row of recent games · Steam's own news row
+   ═══════════════════════════════════════════════════════════════════ */
+html.dr-home-on .ShowcaseOuter:has(.RecentGames) { display: none !important; }
+
+#dr-home { position: relative; display: flex; flex-direction: column; color: var(--dr-text); margin-bottom: 8px; }
+#dr-home button { font: inherit; color: inherit; cursor: pointer; }
+#dr-home .dr-hero {
+  position: relative;
+  height: clamp(320px, 40vh, 620px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--dr-line);
+  background: var(--dr-panel);
+}
+#dr-home .dr-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+#dr-home .dr-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--dr-bg), rgba(10, 10, 10, .2) 80%); }
+
+#dr-home .dr-head {
+  position: relative;
+  margin-top: -110px;
+  padding: 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+#dr-home .dr-head-left { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+#dr-home .dr-kicker {
+  align-self: flex-start;
+  background: none; border: none; padding: 0;
+  font-family: var(--dr-label-font);
+  text-transform: var(--dr-label-case);
+  font-size: 12px;
+  color: var(--dr-accent);
+}
+#dr-home .dr-kicker:hover { text-decoration: underline; }
+#dr-home .dr-title { margin: 0; font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dr-home .dr-actions { display: flex; }
+#dr-home .dr-play {
+  height: 52px; padding: 0 40px; border: none;
+  background: var(--dr-accent); color: var(--dr-accent-ink);
+  font-family: var(--dr-label-font); text-transform: var(--dr-label-case);
+  font-weight: 700; font-size: 15px;
+}
+#dr-home .dr-play:hover { filter: brightness(1.08); }
+#dr-home .dr-more {
+  width: 52px; height: 52px;
+  border: 1px solid var(--dr-line-strong); border-left: none;
+  background: var(--dr-bg); font-size: 18px;
+}
+#dr-home .dr-more:hover { background: var(--dr-raise); }
+
+#dr-home .dr-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 28px 24px 0;
+  border: 1px solid var(--dr-line);
+}
+#dr-home .dr-stat { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid var(--dr-line); }
+#dr-home .dr-stat:last-child { border-right: none; }
+#dr-home .dr-stat-k { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 11px; color: var(--dr-dim); }
+#dr-home .dr-stat-v { font-size: 22px; font-weight: 600; }
+
+#dr-home .dr-recent { display: flex; flex-direction: column; gap: 14px; padding: 24px 24px 8px; }
+#dr-home .dr-recent-head h2 { margin: 0; font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 12px; font-weight: 500; color: var(--dr-muted); }
+/* one row, as many covers as fit; the rest are cut off */
+#dr-home .dr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-rows: 0; grid-template-rows: auto; gap: 0 12px; overflow: clip; }
+#dr-home .dr-card {
+  display: flex; flex-direction: column; padding: 0; text-align: left;
+  border: 1px solid var(--dr-line); background: var(--dr-panel);
+}
+#dr-home .dr-card:hover { border-color: var(--dr-line-hover); }
+#dr-home .dr-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+#dr-home .dr-card:hover img { filter: none; }
+#dr-home .dr-card-meta { width: 100%; box-sizing: border-box; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+#dr-home .dr-card-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#dr-home .dr-card-hrs { font-family: var(--dr-label-font); font-size: 11px; color: var(--dr-dim); }
+
+/* ═══════════ LAYOUT - Signal board: game page title ═══════════ */
+html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { display: none !important; }
+#dr-title {
+  position: absolute;
+  left: 32px; right: 32px; bottom: 36px;
+  z-index: 3;
+  display: flex; flex-direction: column; gap: 8px;
+  pointer-events: none;
+}
+#dr-title .dr-path { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 12px; color: var(--dr-accent); }
+#dr-title h1 { margin: 0; font-size: 64px; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--dr-text); text-shadow: 0 2px 24px rgba(0, 0, 0, .6); }
+
+/* ═══════════ LAYOUT - covers: INSTALLED tag (Collections board) ═══════════ */
+.LibraryItemBox > .dr-tag {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  padding: 2px 6px;
+  background: var(--dr-bg);
+  font-family: var(--dr-label-font); text-transform: var(--dr-label-case);
+  font-size: 10px; color: var(--dr-accent);
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   LAYOUT - Signal board: Downloads
+   title row · current download card (cover | status, name, % ; speed bars
+   underneath | 2×2 stats) · queue boxes with a header row and numbered rows
+   ═══════════════════════════════════════════════════════════════════ */
+.DownloadsPage { padding: 0 32px 32px !important; box-sizing: border-box; }
+#dr-dl-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; padding: 28px 0 20px; }
+#dr-dl-title h1 { margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -.03em; color: var(--dr-text); }
+#dr-dl-title .dr-disk { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 12px; color: var(--dr-muted); }
+
+/* sections: bordered boxes, the title a header row */
+.DownloadsPage .TopSection { margin: 0 !important; border: none !important; padding: 0 !important; }
+.DownloadsPage .Section { border: 1px solid var(--dr-line) !important; margin: 0 0 28px !important; background: transparent !important; }
+.DownloadsPage .ItemListWrapper { padding: 0 !important; }
+.DownloadsPage .ItemListScrollWrapper { padding: 0 !important; }
+.DownloadsPage .Section > .SectionTitle {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 !important;
+  padding: 12px 18px !important;
+  border-bottom: 1px solid var(--dr-line);
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 11px !important;
+  color: var(--dr-muted) !important;
+}
+.DownloadsPage .SectionTitle .Rule { display: none !important; }
+.DownloadsPage .SectionTitle .Count { color: var(--dr-faint); }
+.DownloadsPage .SectionTitle .AutoUpdate,
+.DownloadsPage .SectionTitle .AutoUpdateHours { font-family: var(--dr-label-font); font-size: 11px !important; color: var(--dr-dim) !important; }
+.DownloadsPage .SectionList { border: none !important; margin: 0 !important; padding: 0 !important; counter-reset: dr-q; }
+.DownloadsPage .EmptyTransfers { padding: 14px 18px !important; }
+.DownloadsPage .EmptyTransfers .Text { color: var(--dr-dim) !important; font-size: 13px; }
+
+/* queued rows: numbered, a hairline between */
+.DownloadsPage .ItemLists .SectionItemWrapper {
+  position: relative;
+  counter-increment: dr-q;
+  padding-left: 46px !important;
+  border-bottom: 1px solid var(--dr-row) !important;
+  background: transparent !important;
+}
+.DownloadsPage .ItemLists .SectionItemWrapper::before {
+  content: counter(dr-q, decimal-leading-zero);
+  position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+  font-family: var(--dr-label-font); font-size: 12px; color: var(--dr-dim);
+}
+.DownloadsPage .ItemLists [role=listitem]:last-child .SectionItemWrapper { border-bottom: none !important; }
+.DownloadsPage .ItemLists .SectionItem { background: transparent !important; }
+.DownloadsPage .ItemLists .SectionItemWrapper:hover { background: var(--dr-panel) !important; }
+
+/* the current download: one bordered card in two columns */
+.DownloadsPage .TopSection .Section.Active > .SectionTitle { display: none !important; }
+.DownloadsPage .TopSection .SectionItem.Active,
+.DownloadsPage .TopSection .SectionItemWrapper { background: transparent !important; padding: 0 !important; }
+.DownloadSectionActiveItem { display: flex !important; align-items: stretch; min-height: 0 !important; }
+.DownloadSectionActiveItem .HoverRing,
+.DownloadSectionActiveItem .DragHandle { display: none !important; }
+
+.DownloadSectionActiveItem > .GraphAndStats {
+  flex: 2 1 0 !important;
+  min-width: 0;
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-rows: auto 90px;
+  gap: 18px;
+  padding: 24px !important;
+  height: auto !important;
+}
+.DownloadSectionActiveItem .HeroAndLogo {
+  grid-column: 1; grid-row: 1;
+  position: relative !important;
+  inset: auto !important;
+  width: 200px !important;
+  height: 112px !important;
+  overflow: hidden;
+  border: 1px solid var(--dr-line);
+}
+.DownloadSectionActiveItem .HeroAndLogo .HeroContainer { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
+.DownloadSectionActiveItem .HeroAndLogo img { width: 100% !important; height: 100% !important; object-fit: cover; opacity: 1 !important; }
+.DownloadSectionActiveItem .HeroAndLogo .Logo,
+.DownloadSectionActiveItem .HeroAndLogo .LogoShadow,
+.DownloadSectionActiveItem .HeroAndLogo .HeroGradient { display: none !important; }
+.DownloadSectionActiveItem > .GraphAndStats > :not(.HeroAndLogo):not(#dr-dl-info) {
+  grid-column: 1 / -1; grid-row: 2;
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: 90px !important;
+}
+.DownloadSectionActiveItem .DownloadGraph,
+.DownloadSectionActiveItem .DiskGraph { height: 90px !important; position: relative !important; inset: auto !important; }
+.DownloadSectionActiveItem .DiskGraph svg { width: 100% !important; height: 90px !important; }
+.DownloadSectionActiveItem path.GraphLine { display: none !important; }
+.DownloadsPage .GraphBarWrapper rect.GraphBarEmpty { fill: transparent !important; }
+
+#dr-dl-info { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; }
+#dr-dl-info .dr-dl-status { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 11px; color: var(--dr-accent); }
+#dr-dl-info .dr-dl-name { font-size: 22px; font-weight: 600; color: var(--dr-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#dr-dl-info .dr-dl-detail { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 12px; color: var(--dr-muted); }
+
+.DownloadSectionActiveItem > .ActiveItemRightColumn {
+  flex: 1 1 0 !important;
+  min-width: 260px;
+  display: flex !important;
+  flex-direction: column;
+  padding: 0 !important;
+  border-left: 1px solid var(--dr-line);
+}
+.ActiveItemRightColumn .DownloadGraphStatsWrapper { padding: 0 !important; margin: 0 !important; }
+.ActiveItemRightColumn .DownloadGraphStats { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 !important; }
+.ActiveItemRightColumn .SingleStat {
+  padding: 20px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid var(--dr-line) !important;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.ActiveItemRightColumn .SingleStat:nth-child(odd) { border-right: 1px solid var(--dr-line) !important; }
+.ActiveItemRightColumn .SingleStat .LegendText { font-size: 11px !important; color: var(--dr-dim) !important; }
+.ActiveItemRightColumn .SingleStat .Figure { font-size: 24px !important; font-weight: 600; color: var(--dr-text) !important; }
+.ActiveItemRightColumn .SingleStat .Stat { padding-left: 0 !important; }
+.ActiveItemRightColumn .SectionItemStatus { padding: 14px 20px 0 !important; }
+.ActiveItemRightColumn .Bottom { padding: 10px 20px 16px !important; margin-top: auto; }
+.DownloadsPage .TopSection > .SettingsButton { top: 14px !important; right: 14px !important; }
+/* Steam lays the graph absolutely over the art: back into the card's flow,
+   as the second row under the cover and the name */
+.DownloadSectionActiveItem .DownloadGraphWrapper {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  position: relative !important;
+  inset: auto !important;
+  left: 0 !important; top: 0 !important;
+  width: 100% !important;
+  height: 90px !important;
+  margin: 0 !important;
+  transform: none !important;
+  border-top: 1px solid var(--dr-line);
+  border-bottom: 1px solid var(--dr-line);
+}
+.DownloadSectionActiveItem .DownloadGraphWrapper .DownloadGraph,
+.DownloadSectionActiveItem .DownloadGraphWrapper .DiskGraph {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+}
+.DownloadSectionActiveItem .DiskGraph svg { position: absolute; inset: 0; }
+/* Steam fixes the top section's height for its own layout: the card grows instead */
+.DownloadsPage .TopSection,
+.DownloadsPage .TopSection .Section,
+.DownloadsPage .TopSection .SectionList,
+.DownloadsPage .TopSection [role=listitem],
+.DownloadsPage .TopSection .SectionItemWrapper,
+.DownloadsPage .TopSection .SectionItem,
+.DownloadsPage .TopSection .SectionItemContent,
+.DownloadSectionActiveItem,
+.DownloadSectionActiveItem > div {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* ═══════════ LAYOUT - Popups board: the update alert in the bottom bar ═══════════ */
+.BottomBarContainer .Alert { border-left: 3px solid var(--dr-accent) !important; }
+.Alert .AlertButton {
+  background: var(--dr-accent) !important;
+  color: var(--dr-accent-ink) !important;
+  border: none !important;
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 12px !important;
+  font-weight: 700;
+}
+.Alert .PrimaryMessage { font-weight: 600; }
+.Alert .SecondaryMessage,
+.Alert .PatchNotesLink { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 11px !important; color: var(--dr-dim) !important; }
+.Alert .PatchNotesLink { color: var(--dr-accent) !important; }
+
+/* Easy SteamGrid marks the game page header it listens on (double click opens
+   EasyGrid). Its "expand hero" option drops the fade: keep ours over it. */
+.Header .TopCapsule.easygrid-header .HeaderBackgroundImage img.ImgSrc {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%) !important;
+}
+
+/* Easy SteamGrid: SGDB button in the game page header (js/drifter.js),
+   top right over the hero art, outlined like the theme's other buttons */
+#dr-sgdb {
+  position: absolute; top: 16px; right: 24px; z-index: 3;
+  height: 28px; padding: 0 12px;
+  background: rgba(10, 10, 10, .78);
+  border: 1px solid var(--dr-line-strong);
+  border-radius: 0;
+  font-family: var(--dr-label-font); text-transform: var(--dr-label-case);
+  font-size: 11px; letter-spacing: .06em;
+  color: var(--dr-accent);
+  cursor: pointer;
+}
+#dr-sgdb:hover { border-color: var(--dr-accent); background: var(--dr-bg); }
+
+/* a long title wraps before it reaches the HLTB strip in the same corner row */
+.Header .TopCapsule:has(> #hltb-for-millennium) > #dr-title { right: 540px !important; }
+
+/* ═══════════ LAYOUT - the play bar, built like the top row ═══════════
+   [▶ PLAY][LAST PLAYED][PLAYTIME][STORE PAGE][DLC] …          [⚙][i][♥]
+   Cells of the bar's full height with one line on their right, as the
+   [01] STORE [02] LIBRARY tabs. 64 px in the page, 48 px when it sticks. */
+.MainPanel .PlayBar { --dr-bar: 64px; }
+.AppDetailsMain > .PlayBar.Container { --dr-bar: 48px; width: 100% !important; border: none !important; }
+.AppDetailsMain > .PlayBar.Container .PlayBar { --dr-bar: 48px; border-top: none; }
+.MainPanel .PlayBar .InnerContainer.Panel { padding: 0 !important; border: none !important; }
+.MainPanel .PlayBar .Row { height: var(--dr-bar) !important; }
+.MainPanel .PlayBar .ActionSection { margin: 0 !important; height: auto !important; }
+.MainPanel .PlayBar .PlayButtonContainer,
+.MainPanel .PlayBar .PlayButtonContainer .PlayButton { height: var(--dr-bar) !important; min-width: 180px; min-height: 0; }
+.MainPanel .PlayBar .Row > div:has(> div > .GameStatsSection),
+.MainPanel .PlayBar .Row > div > div:has(> .GameStatsSection) { height: var(--dr-bar) !important; max-height: none !important; }
+.MainPanel .PlayBar .GameStatsSection > * {
+  height: var(--dr-bar); box-sizing: border-box;
+  display: flex !important; align-items: center !important;
+  border-left: none !important; border-right: 1px solid var(--dr-line) !important;
+}
+.MainPanel .PlayBar .GameStatsSection > :empty { display: none !important; }
+.MainPanel .PlayBar .GameStatsSection .GameStat { align-items: center !important; }
+.MainPanel .PlayBar .GameStatsSection .GameStatRight { align-self: center; height: auto !important; }
+
+/* the buttons at the end: square cells of the same height, line on their left */
+.MainPanel .PlayBar .RightControls { height: auto !important; margin: 0 !important; padding: 0 !important; border-left: none; display: flex; align-items: stretch; }
+.MainPanel .PlayBar .AppButtonsContainer { gap: 0; align-items: stretch; height: var(--dr-bar); }
+.MainPanel .PlayBar .AppButtonsContainer > div { width: auto !important; height: var(--dr-bar) !important; }
+.MainPanel .PlayBar .AppButtonsContainer .MenuButton {
+  width: 52px !important; height: var(--dr-bar) !important;
+  margin: 0 !important; padding: 0 !important; box-sizing: border-box !important;
+  display: flex !important; align-items: center; justify-content: center;
+  border: none !important; border-left: 1px solid var(--dr-line) !important;
+}
+.MainPanel .PlayBar .AppButtonsContainer .MenuButton:hover { background: var(--dr-raise) !important; }
+.MainPanel .PlayBar .AppButtonsContainer .MenuButton > *,
+.MainPanel .PlayBar .AppButtonsContainer .MenuButton svg { display: block !important; flex: none; width: 16px !important; height: 16px !important; margin: 0 !important; }
+.MainPanel .PlayBar .AppButtonsContainer .MenuButton svg { color: var(--dr-muted) !important; fill: var(--dr-muted) !important; }
+.MainPanel .PlayBar .AppButtonsContainer .MenuButton:hover svg { color: var(--dr-text) !important; fill: var(--dr-text) !important; }
+
+/* the heart: an outline, filled lime once the game is a favourite. The favourite
+   class has no readable name; if Steam renames it, its own blue shows instead */
+.AppButtonsContainer svg[viewBox="0 0 1200 1200"] { overflow: visible; }
+.AppButtonsContainer svg[viewBox="0 0 1200 1200"] path { fill: transparent; stroke: var(--dr-muted); stroke-width: 90px; }
+.MainPanel .PlayBar .AppButtonsContainer .MenuButton.gLDZUI-y-C4- svg path { fill: var(--dr-accent) !important; stroke: var(--dr-accent) !important; }
+
+/* the page of one collection: Steam's navy glow. No colour here: one of these
+   layers lies over the page */
+.AppDetailsMain > :not(.PlayBar) { background-image: none !important; }
+
+/* Steam paints a glass edge and a haze on every section with a picture */
+.AppDetailsMain .AppDetailsSectionContainer { border-image: none !important; box-shadow: none !important; }
+.MainPanel .LinksSection .AppDetailsSectionContainer { background: none !important; border: none !important; }
+
+/* stuck to the top: the game's icon and name are the first cell */
+.AppDetailsMain > .PlayBar.Container .Row div:has(> .PlayBarGameName) {
+  height: 48px !important; width: auto !important; max-width: 360px;
+  padding: 0 20px 0 12px !important;
+  border-right: 1px solid var(--dr-line);
+}
+.AppDetailsMain > .PlayBar.Container .PlayBarGameName { color: var(--dr-text) !important; font-size: 12px !important; letter-spacing: .02em; }
+
+/* the page links go on where the numbers end when they fit there (js/drifter.js
+   measures and says "up"); otherwise they keep their own row below */
+.MainPanel .LinksSection:not([data-dr-links]) { position: absolute !important; top: 0; left: 0; right: 0; opacity: 0; }
+.MainPanel .LinksSection[data-dr-links=up] {
+  position: absolute !important;
+  top: var(--dr-links-y); left: var(--dr-links-x); width: var(--dr-links-w);
+  z-index: 3;
+  margin: 0 !important; padding: 0 !important;
+  border: none !important;
+}
+.MainPanel .LinksSection[data-dr-links=up] .AppDetailsSectionContainer { margin: 0 !important; padding: 0 !important; }
+.MainPanel .LinksSection[data-dr-links=up] .Body { padding: 0 !important; }
+.MainPanel .LinksSection[data-dr-links=up] .Links.Panel { display: flex !important; height: 64px !important; border: none !important; }
+/* Steam places them by hand, in columns: here they are a plain row */
+.MainPanel .LinksSection[data-dr-links=up] .LinkInner { position: static !important; flex: none; height: 64px !important; }
+.MainPanel .LinksSection[data-dr-links=up] .LinkInner > * { display: flex !important; height: 64px !important; }
+.MainPanel .LinksSection[data-dr-links=up] .Link { display: flex !important; align-items: center; height: 64px !important; box-sizing: border-box; padding: 0 22px !important; }
+
+/* the same links in the stuck bar (js/drifter.js: they press the real ones) */
+.dr-links { position: absolute; top: 0; left: var(--dr-links-x); height: 48px; display: flex; z-index: 3; }
+.dr-links button {
+  height: 48px; padding: 0 22px; margin: 0;
+  background: transparent; border: none; border-right: 1px solid var(--dr-line); border-radius: 0;
+  font-family: var(--dr-label-font); font-size: 12px; font-weight: 500; letter-spacing: .02em;
+  text-transform: var(--dr-label-case); white-space: nowrap;
+  color: var(--dr-muted); cursor: pointer;
+}
+.dr-links button:hover { background: var(--dr-raise); color: var(--dr-text); }

@@ -1,0 +1,9 @@
+/* switch «Round avatars»: Steam's square-everything rule spares nothing, so
+   avatars are rounded again here, with enough weight to win over it. */
+html body img.avatar,
+html body .avatarHolder.avatarHolder,
+html body .avatarHolder.avatarHolder img,
+html body .currentUserAvatar.currentUserAvatar,
+html body .currentUserAvatar.currentUserAvatar img,
+html body .Avatar.Avatar img,
+html body .AvatarContainer.AvatarContainer img { border-radius: 50% !important; }

@@ -1,0 +1,698 @@
+/* the label face, named directly: an @import would hold the whole sheet back */
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Drifter · Signal - every client window.
+   Web pages (store, community) also get every ".*" patch; they carry
+   html.MillenniumWindow_SteamBrowser and are left to css/webkit.css.
+   :where() keeps the wrapper at zero specificity. */
+
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  --dr-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  /* labels: mono capitals; the «Mono labels» switch resets these two on :root */
+  --dr-label-font: var(--dr-mono);
+  --dr-label-case: uppercase;
+
+  /* ─── scrollbars and selection ─── */
+  & ::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+  & ::-webkit-scrollbar-track { background: transparent; }
+  & ::-webkit-scrollbar-thumb { background: var(--dr-line); border-radius: 0; border: none; }
+  & ::-webkit-scrollbar-thumb:hover { background: var(--dr-line-strong); }
+  & ::-webkit-scrollbar-corner { background: transparent; }
+  & ::selection { background: var(--dr-accent); color: var(--dr-accent-ink); }
+
+  /* ─── menus: their own windows (ContextMenuPopupBody) and in-window ones ─── */
+  & body.ContextMenuPopupBody,
+  & body.ContextMenuPopupBody #popup_target { background: transparent; }
+
+  & body.ContextMenuPopupBody .contextMenu { background: var(--dr-panel) !important; border-radius: 0 !important; }
+
+  & body.ContextMenuPopupBody .contextMenuContents,
+  & body.ContextMenuPopupBody .MenuPopup,
+  & body.DesktopUI .contextMenuContents {
+    background: var(--dr-panel) !important;
+    border: 1px solid var(--dr-line-strong) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .6) !important;
+    padding: 4px 0 !important;
+  }
+
+  & body.ContextMenuPopupBody .contextMenuItem,
+  & body.ContextMenuPopupBody .MenuItem.Item,
+  & body.DesktopUI .contextMenuItem {
+    color: var(--dr-text) !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border-left: 3px solid transparent;
+  }
+
+  & body.ContextMenuPopupBody .contextMenuItem:hover,
+  & body.ContextMenuPopupBody .MenuItem.Item:hover,
+  & body.ContextMenuPopupBody .MenuItem.Item.Focus,
+  & body.DesktopUI .contextMenuItem:hover,
+  & .contextMenuItem.active,
+  & .contextMenuItem.Focused {
+    background: var(--dr-raise) !important;
+    border-left-color: var(--dr-accent);
+    color: #FFFFFF !important;
+  }
+
+  /* Steam draws a separator as a top border on the row below it */
+  & body.ContextMenuPopupBody .MenuItem.Separator,
+  & body.DesktopUI .ContextMenuSeparator + .contextMenuItem { border-top-color: var(--dr-line) !important; }
+
+  & body.DesktopUI .contextMenuItem.Play,
+  & body.DesktopUI .contextMenuItem.Play:hover { color: var(--dr-accent) !important; font-weight: 600; }
+
+  /* ─── dialogs and settings windows ─── */
+  & body.ModalDialogBody:not(.OverlayPopupBody),
+  & body.ModalDialogBody:not(.OverlayPopupBody) #popup_target,
+  & body.ModalDialogBody:not(.OverlayPopupBody) .PopupFullWindow,
+  & body.ModalDialogBody:not(.OverlayPopupBody) .ModalPosition_Content,
+  & body.ModalDialogBody:not(.OverlayPopupBody) .DialogContent,
+  & body.ModalDialogBody:not(.OverlayPopupBody) .PagedSettingDialog_ContentColumn,
+  & body.ModalDialogBody:not(.OverlayPopupBody) .PagedSettingsDialog_PageContent,
+  & body.DesktopUI .FullModalOverlay .ModalPosition .ModalPosition_Content,
+  & body.DesktopUI .FullModalOverlay .ModalPosition .DialogContent {
+    background: var(--dr-bg) !important;
+    background-image: none !important;
+    color: var(--dr-text);
+    border-radius: 0 !important;
+  }
+
+  & body.DesktopUI .FullModalOverlay .ModalPosition .ModalPosition_Content {
+    border: 1px solid var(--dr-line-strong) !important;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, .7) !important;
+  }
+
+  & body.ModalDialogBody:not(.OverlayPopupBody) .ModalPosition_TopBar,
+  & body.ModalDialogBody:not(.OverlayPopupBody) .SettingsTitleBar,
+  & body.DesktopUI .FullModalOverlay .ModalPosition_TopBar {
+    /* these bars lie over the top of the page: a fill would cut off its headings */
+    background: transparent !important;
+    background-image: none !important;
+  }
+
+  & body.ModalDialogBody:not(.OverlayPopupBody) .PagedSettingsDialog_PageListColumn {
+    background: var(--dr-bg) !important;
+    border-right: 1px solid var(--dr-line);
+  }
+
+  & .PagedSettingsDialog_PageListItem,
+  & body.ModalDialogBody .PageListItem {
+    border-radius: 0 !important;
+    border-left: 3px solid transparent;
+    color: var(--dr-muted);
+  }
+  & .PagedSettingsDialog_PageListItem:hover,
+  & body.ModalDialogBody .PageListItem:hover { background: var(--dr-raise) !important; color: var(--dr-text); }
+  & .PagedSettingsDialog_PageListItem.Active,
+  & body.ModalDialogBody .PageListItem.Active,
+  & body.ModalDialogBody .PageListItem.Selected {
+    background: var(--dr-raise) !important;
+    border-left-color: var(--dr-accent);
+    color: #FFFFFF !important;
+  }
+
+  /* ─── buttons ─── */
+  & .DialogButton {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border: 1px solid var(--dr-line-strong) !important;
+    color: var(--dr-text) !important;
+  }
+  & .DialogButton:hover:not(:disabled):not(.Disabled) { background: var(--dr-raise) !important; border-color: var(--dr-line-hover) !important; }
+  & .DialogButton.Primary {
+    background: var(--dr-accent) !important;
+    border-color: var(--dr-accent) !important;
+    color: var(--dr-accent-ink) !important;
+    font-weight: 700;
+  }
+  & .DialogButton.Primary:hover:not(:disabled):not(.Disabled) { background: var(--dr-accent) !important; filter: brightness(1.1); }
+  & .DialogButton:disabled,
+  & .DialogButton.Disabled { opacity: .45; }
+
+  /* ─── fields ─── */
+  & .DialogInput,
+  & .DialogTextInputBase,
+  & .DialogDropDown,
+  & .DialogInput_Wrapper.Panel {
+    background: var(--dr-bg) !important;
+    border: 1px solid var(--dr-line-strong) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--dr-text) !important;
+  }
+  & .DialogInput:focus,
+  & .DialogInput:focus-within,
+  & .DialogTextInputBase:focus { border-color: var(--dr-accent) !important; outline: none !important; }
+  & .DialogDropDown_Arrow svg { fill: var(--dr-muted) !important; }
+
+  /* ─── toggles, checkboxes, radios, sliders ─── */
+  & body.DesktopUI .ToggleRail::before { border-radius: 0 !important; }
+  & body.DesktopUI .ToggleRail { border-radius: 0 !important; }
+  & body.DesktopUI .ToggleSwitch { border-radius: 0 !important; }
+  & body.DesktopUI .Toggle > .ToggleRail.Highlight,
+  & body.DesktopUI .Toggle > .ToggleRail.Highlight::before { background: var(--dr-accent) !important; }
+  & body.DesktopUI .Toggle > .ToggleRail.Highlight ~ .ToggleSwitch.On { background: var(--dr-accent-ink) !important; }
+  & .DialogCheckbox { border-radius: 0 !important; }
+  & body.DesktopUI .DialogCheckbox.Active { background: var(--dr-accent) !important; border-color: var(--dr-accent) !important; }
+  & body.DesktopUI .DialogCheckbox.Active svg { fill: var(--dr-accent-ink) !important; color: var(--dr-accent-ink) !important; }
+  & body.DesktopUI .SliderTrack::before { border-radius: 0 !important; }
+  & body.DesktopUI .Shared_Radio_Group { border-radius: 0 !important; border: 1px solid var(--dr-line); background: transparent !important; }
+  & body.DesktopUI .Shared_Radio_Group .RadioButton { border-radius: 0 !important; }
+  & body.DesktopUI .Shared_Radio_Group .RadioButton.Active,
+  & body.DesktopUI .Shared_Radio_Group .RadioButton.Active:hover { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
+
+  /* ─── tooltips ─── */
+  & .TextToolTip {
+    background: var(--dr-text) !important;
+    color: var(--dr-bg) !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* ─── notifications ─── */
+  & body.DesktopToastContainer { background: transparent !important; }
+  & body.DesktopToastContainer [class*=Toast] {
+    background: var(--dr-panel) !important;
+    border: 1px solid var(--dr-line-strong) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .6) !important;
+  }
+
+  /* ─── friends list and chat ─── */
+  & body.fullheight #popup_target.popup_chat_frame,
+  & .chat_main,
+  & .friendsListContainer,
+  & .friendlist,
+  & .FriendsListContent,
+  & .friendListHeaderContainer,
+  & .friendListFooter,
+  & .ChatRoomListAndChat,
+  & .friendlistListContainer,
+  & .chatRoomListContainer,
+  & .chatWindow,
+  & .chatDialogs,
+  & .chatEntry {
+    background: var(--dr-bg) !important;
+    background-image: none !important;
+  }
+  & .friendListHeaderContainer { border-bottom: 1px solid var(--dr-line); }
+  & .chat_main_flex > * + * { border-left: 1px solid var(--dr-line); }
+
+  & .friendsListSectionTitle,
+  & .chatSectionTitle,
+  & .friendGroup .groupName {
+    color: var(--dr-dim) !important;
+    font-size: 11px !important;
+    background: transparent !important;
+  }
+
+  & .friend { border-radius: 0 !important; border-left: 3px solid transparent; }
+  & .friend:hover { background: var(--dr-raise) !important; }
+  & .richPresenceLabel { color: var(--dr-accent) !important; }
+
+  & .friendSearchInput,
+  & .chatEntryBox,
+  & .chatTextarea {
+    background: var(--dr-bg) !important;
+    border: 1px solid var(--dr-line) !important;
+    border-radius: 0 !important;
+    color: var(--dr-text) !important;
+  }
+
+  & .chatWindow .chatHeader { background: var(--dr-bg) !important; border-bottom: 1px solid var(--dr-line); }
+  & body .ChatTabs.titleBarContainer { background: var(--dr-bg) !important; border-bottom: 1px solid var(--dr-line); }
+  & body .ChatTabs .ChatTab { border-radius: 0 !important; }
+
+  & .chatSubmitButton:not(.EmoticonPickerButton):not(.EmbedButton):not(.disabled) {
+    border-radius: 0 !important;
+  }
+  & .chatSubmitButton svg { fill: currentColor !important; }
+
+  & .msg div.ChatMessageOpenGraph,
+  & .msg div.SteamPublishedFile {
+    background: var(--dr-panel) !important;
+    border: 1px solid var(--dr-line) !important;
+    border-radius: 0 !important;
+  }
+
+  /* ─── second live check ─── */
+  & .title-area-highlight,
+  & .singleWindowFocusBar,
+  & .FriendListInsetShadowTop,
+  & .FriendListInsetShadowBottom { background: transparent !important; }
+
+  & .DialogBody .Field { background: transparent !important; border-bottom: 1px solid var(--dr-row); padding-top: 14px; padding-bottom: 14px; }
+
+  & .friendTab.socialListTab { background: transparent !important; color: var(--dr-muted) !important; }
+  & .friendTab.socialListTab.activeTab { background: var(--dr-raise) !important; color: var(--dr-text) !important; box-shadow: inset 0 -2px 0 var(--dr-accent); }
+  & .friendGroup { background-image: none !important; }
+  & .ChatRoomGroupAvatar { background: var(--dr-raise) !important; }
+}
+
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  & .PagedSettingsDialog_Title { color: var(--dr-text) !important; letter-spacing: .02em; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Signal mockup: friends list, settings, dialogs
+   ═══════════════════════════════════════════════════════════════════ */
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  /* ─── friends list: user card ─── */
+  & .currentUserContainer .statusHeaderGlow { display: none !important; }
+  & .currentUserContainer { border-bottom: 1px solid var(--dr-line); }
+  & .currentUserContainer .playerName { color: var(--dr-text) !important; font-weight: 600; }
+  & .currentUserContainer .richPresenceLabel {
+    font-family: var(--dr-label-font);
+    font-size: 11px !important;
+    text-transform: var(--dr-label-case);
+  }
+  & .currentUserContainer.offline .richPresenceLabel { color: var(--dr-dim) !important; }
+  & .quickAccessFriendsMessage { color: var(--dr-faint) !important; border: 1px dashed var(--dr-line-strong); }
+
+  /* tabs and search */
+  & .socialTabContainer { border-bottom: 1px solid var(--dr-line); }
+  & .friendTab .tabLabel { font-family: var(--dr-label-font); font-size: 12px !important; text-transform: var(--dr-label-case); }
+  & .TabSearchButton input,
+  & .friendSearchInput { font-family: var(--dr-label-font) !important; font-size: 12px !important; }
+  & .addFriendButton svg path { fill: var(--dr-muted) !important; }
+  & .addFriendButton { border: 1px solid var(--dr-line-strong); }
+
+  /* groups and rows */
+  & .friendGroup .groupName,
+  & .groupHeaderContainer,
+  & .groupHeaderContainer .groupName { font-family: var(--dr-label-font) !important; font-size: 11px !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
+  & .friendGroup .groupCount { color: var(--dr-faint) !important; font-family: var(--dr-label-font); }
+  & .friend.offline .avatarHolder img.avatar { opacity: .45; }
+  & .friend.ingame .richPresenceLabel { color: var(--dr-accent) !important; font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); }
+  & .friend.online .richPresenceLabel,
+  & .friend.offline .richPresenceLabel { color: var(--dr-dim) !important; font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); }
+  & .friend:hover { box-shadow: inset 3px 0 0 var(--dr-accent); }
+  & .friendlistListContainer .friend::before { display: none !important; }
+  & .friendListFooter { border-top: 1px solid var(--dr-line); }
+
+  /* group chats */
+  & .groupChatSectionTitle { font-family: var(--dr-label-font) !important; font-size: 11px !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
+  & .createChatRoomButton { background: transparent !important; border: 1px solid var(--dr-line-strong); }
+  & .ChatRoomListGroupItem:hover { background: var(--dr-raise) !important; }
+
+  /* ─── settings ─── */
+  & .DialogHeader { color: var(--dr-text) !important; font-weight: 700; letter-spacing: -.01em; }
+  & .PageListColumn { border-right: 1px solid var(--dr-line); background: var(--dr-bg) !important; }
+  & .DialogBody .FieldLabel,
+  & .DialogBody .EntryLabel { color: var(--dr-text) !important; }
+  & .DialogBody .FieldDescription,
+  & .DialogBody .EntryValue { color: var(--dr-dim) !important; }
+  & .SettingsDialogFatButton,
+  & .FatButton { background: transparent !important; border: 1px solid var(--dr-line-strong) !important; box-shadow: none !important; }
+  & .SettingsDialogFatButton:hover,
+  & .FatButton:hover { background: var(--dr-raise) !important; border-color: var(--dr-line-hover) !important; }
+  & .FatButton .Label { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); }
+  & .FatButton .Details { font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
+
+  /* ─── dialogs ─── */
+  & .ModalPosition_Content .DialogHeader,
+  & .ModalDialogBody .DialogHeader { border-bottom: 1px solid var(--dr-line); padding-bottom: 12px; }
+  & .DialogFooter { border-top: 1px solid var(--dr-line); padding-top: 14px; }
+  & .DialogLabel { font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); color: var(--dr-muted) !important; }
+  & .DialogDropDown_CurrentDisplay { font-family: var(--dr-label-font); font-size: 12px; }
+}
+
+/* ─── switches (Settings and dialogs): square, lime when on.
+   Drawn on .Toggle itself; Steam's rail changes shape when on, so it is hidden. ─── */
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  & .Toggle,
+  & .Toggle .ToggleSwitch,
+  & .Toggle .ToggleRail { border-radius: 0 !important; }
+  & .Toggle {
+    background: transparent !important;
+    box-shadow: inset 0 0 0 1px var(--dr-line-hover) !important;
+  }
+  & .Toggle.On { background: var(--dr-accent) !important; box-shadow: inset 0 0 0 1px var(--dr-accent) !important; }
+  & .Toggle .ToggleRail,
+  & .Toggle .ToggleRail::before { opacity: 0 !important; }
+  & .Toggle .ToggleSwitch {
+    background: var(--dr-dim) !important;
+    box-shadow: none !important;
+    transform: scale(.64);
+  }
+  & .Toggle.On .ToggleSwitch { background: var(--dr-accent-ink) !important; }
+  & .Toggle.Disabled { opacity: .45; }
+}
+
+/* every desktop window square, like the main window (images keep their shape;
+   «Square avatars» squares those) */
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  & body.DesktopUI :not(img),
+  & body.fullheight :not(img) { border-radius: 0 !important; }
+}
+
+/* labels in the label face (was the «Mono labels» option file) */
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  & .SuperNavMenu .MenuButton,
+  & .ShowcaseHeader,
+  & .SectionHeader,
+  & .PlayBarDetailLabel,
+  & .PlayBarLabel,
+  & .RecentGameFooter .PlaytimeDetails.Header,
+  & .LibraryItemBoxSubscript,
+  & .LinksSection a,
+  & .LinksSection .AppDetailsButton,
+  & .PagedSettingsDialog_PageListItem,
+  & .friendsListSectionTitle,
+  & .chatSectionTitle,
+  & .friendGroup .groupName,
+  & .DialogButton,
+  & .BottomBar {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    letter-spacing: .02em;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   More windows: friends, chat, settings, dialogs, other windows
+   ═══════════════════════════════════════════════════════════════════ */
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  /* ─── friends: names white, status in the light beside the avatar ─── */
+  & .friend .playerName,
+  & .friend.ingame .playerName,
+  & .labelHolder.ingame .playerName { color: var(--dr-text) !important; }
+  & .friend.offline .playerName { color: var(--dr-dim) !important; }
+  & .avatarHolder .avatarStatus { background: var(--dr-line-hover) !important; }
+  & .avatarHolder.online .avatarStatus,
+  & .friend.online .avatarStatus { background: var(--dr-soft) !important; }
+  & .avatarHolder.ingame .avatarStatus,
+  & .friend.ingame .avatarStatus { background: var(--dr-accent) !important; }
+  & .groupName .groupCount,
+  & .groupHeaderContainer .groupCount { color: var(--dr-faint) !important; }
+
+  /* ─── chat window ─── */
+  & .ChatTab { background: transparent !important; border-right: 1px solid var(--dr-line); }
+  & .ChatTab.Active { background: var(--dr-raise) !important; box-shadow: inset 0 -2px 0 var(--dr-accent) !important; }
+  & form.chatEntryControls,
+  & .chatEntryActionsGroup,
+  & .ChatMessageEntryVoice { background: var(--dr-bg) !important; background-image: none !important; }
+  & .chatEntry { border-top: 1px solid var(--dr-line); }
+  & .chatSubmitButton,
+  & .VoiceToggle,
+  & .inviteAnotherFriendButton {
+    background: transparent !important;
+    box-shadow: inset 0 0 0 1px var(--dr-line-strong) !important;
+    border-radius: 0 !important;
+  }
+  & .chatSubmitButton:hover,
+  & .VoiceToggle:hover,
+  & .inviteAnotherFriendButton:hover { background: var(--dr-raise) !important; }
+  & .chatSubmitButton:not(.EmoticonPickerButton):not(.EmbedButton):not(.disabled) {
+    background: var(--dr-accent) !important;
+    box-shadow: none !important;
+    color: var(--dr-accent-ink) !important;
+  }
+  & .FriendChatTypingNotification { background: var(--dr-bg) !important; background-image: none !important; font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 11px !important; color: var(--dr-dim) !important; }
+  & .ScrollToBottomButton > span { background: var(--dr-accent) !important; background-image: none !important; color: var(--dr-accent-ink) !important; }
+  & .msg.timeDivision { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 10px !important; color: var(--dr-faint) !important; }
+  & .chatHistory .speakerName,
+  & .chatHistory .speaker { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 12px !important; }
+  & .chatHistory .ChatMessageBlock { border-left: 2px solid var(--dr-line); padding-left: 8px; }
+
+  /* ─── settings: sliders ─── */
+  & .SliderTrack { background: var(--dr-line-strong) !important; border-radius: 0 !important; }
+  & .SliderTrack::before { background: var(--dr-accent) !important; border-radius: 0 !important; }
+  & .SliderHandle {
+    background: var(--dr-text) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: scale(.75);
+  }
+  & .SliderNotchLabel { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 10px !important; color: var(--dr-dim) !important; }
+
+  /* settings: segmented choices (Voice → transmission type …) */
+  & .RadioButton:not(.Active):not(.Selected) { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line) !important; }
+  & .RadioButton.Active,
+  & .RadioButton.Selected { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
+  & input[type=radio],
+  & input[type=checkbox] { accent-color: var(--dr-accent); }
+
+  /* settings: Game Recording modes */
+  & .RecordingModeOption { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line) !important; }
+  & .RecordingModeOption.Active,
+  & .RecordingModeOption:hover { background: var(--dr-raise) !important; box-shadow: inset 0 0 0 1px var(--dr-line-strong), inset 3px 0 0 var(--dr-accent) !important; }
+
+  /* settings: Family */
+  & .FamilyMemberRow { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line) !important; }
+  & .FamilyMemberRow:hover { background: var(--dr-raise) !important; }
+  & .MeBadge { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; font-family: var(--dr-label-font); text-transform: var(--dr-label-case); }
+
+  /* settings: Storage */
+  & .DriveUsageBar.DriveUsageGames,
+  & .DriveUsageDot.DriveUsageGames { background: var(--dr-accent) !important; }
+  & .DriveUsageBar.DriveUsageMedia,
+  & .DriveUsageDot.DriveUsageMedia { background: var(--dr-soft) !important; }
+  & .DriveUsageBar.DriveUsageOther,
+  & .DriveUsageDot.DriveUsageOtherDot,
+  & .DriveUsageDot.DriveUsageOther { background: var(--dr-dim) !important; }
+  & .DriveUsageDot.DriveUsageFreeSpace,
+  & .DriveUsageIndicator { background: var(--dr-line) !important; }
+  & .DriveName,
+  & .DriveUsageText,
+  & .DriveUsageNumber { font-family: var(--dr-label-font); }
+  & .DriveSettingsButton { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line-strong) !important; }
+
+  /* settings: info boxes and links */
+  & .FakeContainer { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line) !important; }
+  & body.ModalDialogBody a,
+  & .DialogBody a { color: var(--dr-accent) !important; }
+  & .SettingsDialogSubHeader {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-size: 12px !important;
+    color: var(--dr-muted) !important;
+    border-bottom: 1px solid var(--dr-line);
+  }
+  & body.ModalDialogBody .playerName { color: var(--dr-text) !important; }
+
+  /* checkboxes in every window */
+  & .DialogCheckbox { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line-hover) !important; }
+  & .DialogCheckbox.Active { background: var(--dr-accent) !important; box-shadow: inset 0 0 0 1px var(--dr-accent) !important; }
+  & .DialogCheckbox.Active svg,
+  & .DialogCheckbox.Active path { fill: var(--dr-accent-ink) !important; color: var(--dr-accent-ink) !important; }
+
+  /* ─── game Properties → Game Versions & Betas ─── */
+  & .BetaHeaderRow {
+    background: var(--dr-raise) !important;
+    font-family: var(--dr-label-font);
+    text-transform: var(--dr-label-case);
+    font-size: 11px !important;
+    color: var(--dr-muted) !important;
+  }
+  & .BetaRow { background: transparent !important; border-bottom: 1px solid var(--dr-row); }
+  & .BetaRow.Selected { background: var(--dr-raise) !important; box-shadow: inset 3px 0 0 var(--dr-accent) !important; border-color: var(--dr-line) !important; }
+  & .BetaRadioButton,
+  & .BetaRow .RadioButton { filter: grayscale(1) brightness(1.4); }
+  & .BetaRow.Selected .BetaRadioButton,
+  & .BetaRow.Selected .RadioButton { filter: none; }
+
+  /* ─── Recordings & Screenshots ─── */
+  & .TopListTitle {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    color: var(--dr-text) !important;
+  }
+  & .TopList .StickyHeader,
+  & .TopList .DesktopBottomGlass { background: var(--dr-bg) !important; background-image: none !important; }
+  & .TopList .StickyHeader { border-bottom: 1px solid var(--dr-line); }
+  & .ButtonBox:not(.Square) {
+    background: transparent !important;
+    box-shadow: inset 0 0 0 1px var(--dr-line-strong) !important;
+    border-radius: 0 !important;
+  }
+  & .ButtonBox:not(.Square):hover { background: var(--dr-raise) !important; }
+  /* the open view's button keeps Steam's blue as its only mark: turned to the accent's hue */
+  & .TopListButtonGroup .ButtonBox.Square { filter: hue-rotate(-130deg) saturate(1.2); }
+  & .ListItemTooltipBase { background: var(--dr-panel) !important; border: 1px solid var(--dr-line-strong); }
+
+  /* ─── Game Servers ─── */
+  & .ServerList { background: var(--dr-bg) !important; box-shadow: inset 0 0 0 1px var(--dr-line) !important; }
+  & .ServerListHeaderCtr,
+  & .ServerListHeaderCtr .SelectColumnsButton {
+    background: var(--dr-raise) !important;
+    font-family: var(--dr-label-font);
+    text-transform: var(--dr-label-case);
+  }
+
+  /* ─── account menu: the account name is not a blue link ─── */
+  & .AccountMenu a,
+  & body.ContextMenuPopupBody a { color: var(--dr-accent) !important; }
+}
+
+/* Every progress bar in the client is one component; its fill is a pseudo-element
+   coloured by these two variables (achievements, downloads, verifying files). */
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  & body,
+  & [style*="--percent"] {
+    --color-progress-bar-foreground: var(--dr-accent) !important;
+    --color-progress-bar-background: var(--dr-line-strong) !important;
+  }
+}
+
+/* radio pips (Game Recording modes …) */
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  & .Pip { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line-hover) !important; border-radius: 0 !important; }
+  & .Pip.ActivePip { background: var(--dr-accent) !important; box-shadow: none !important; }
+  & .RecordingModeOption .Content .Header { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 12px !important; }
+}
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  & .ProgressBar {
+    --color-progress-bar-foreground: var(--dr-accent) !important;
+    --color-progress-bar-background: var(--dr-line-strong) !important;
+  }
+}
+
+/* ═══════════ LAYOUT - Popups board: bell menu, account menu ═══════════ */
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  & .NotificationsMenu { width: 380px !important; max-width: 380px !important; padding: 0 !important; }
+  & .NotificationHeader {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px !important;
+    border-bottom: 1px solid var(--dr-line);
+  }
+  & .AllNotificationsTitle {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-size: 11px !important;
+    color: var(--dr-muted) !important;
+  }
+  & .AllNotificationsButton {
+    background: transparent !important;
+    border: none !important;
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-size: 11px !important;
+    color: var(--dr-muted) !important;
+    padding: 0 !important;
+  }
+  & .AllNotificationsButton:hover { color: var(--dr-text) !important; }
+  & .AllNotificationsButton::after { content: " →"; }
+  & .NotificationMenuItem {
+    border-bottom: 1px solid var(--dr-row);
+    padding: 12px 14px !important;
+    border-left: 3px solid transparent;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+  & .NotificationMenuItem:first-child { border-left-color: var(--dr-accent); background: var(--dr-raise) !important; }
+  & .NotificationMenuItem:hover { background: var(--dr-raise) !important; }
+  & .AccountMenu .AccountName,
+  & .LogoutButton .AccountName { color: var(--dr-accent) !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PLUGIN - Easy SteamGrid (steam-easygrid): the SGDB button on the
+   library home, its menus, and the EasyGrid artwork window
+   ═══════════════════════════════════════════════════════════════════ */
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  /* the SGDB button beside "Add a shelf" */
+  & .easygrid-button .DialogButton {
+    height: 30px !important;
+    min-width: 0 !important;
+    padding: 0 14px !important;
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-size: 11px !important;
+    letter-spacing: .04em;
+    color: var(--dr-accent) !important;
+    border-color: var(--dr-line-strong) !important;
+  }
+  & .easygrid-button .DialogButton:hover { border-color: var(--dr-accent) !important; }
+
+  /* the artwork window: a grid of choices; Steam-blue focus becomes the accent */
+  & .DialogContent:has(img[data-imageindex], video[title]) {
+    font-family: var(--dr-label-font);
+    font-size: 12px;
+    color: var(--dr-muted);
+  }
+  & img[data-imageindex],
+  & .DialogContent:has(img[data-imageindex]) video {
+    border-radius: 0 !important;
+    outline: 1px solid var(--dr-line);
+    background: var(--dr-panel);
+  }
+  & img[data-imageindex][style*="66c0f4"],
+  & .DialogContent video[style*="66c0f4"] {
+    box-shadow: 0 0 0 3px var(--dr-accent) !important;
+    outline-color: var(--dr-accent);
+  }
+  & .easygrid-status {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-size: 11px !important;
+    border-radius: 0 !important;
+  }
+  & .DialogContent:has(img[data-imageindex]) .DialogButton {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-size: 11px !important;
+  }
+}
+
+/* the window itself (title "EasyGrid") uses Steam's sidebar navigation: the same
+   page list as Settings, so it already takes the settings rules above */
+
+/* ═══════════════════════════════════════════════════════════════════
+   PLUGIN - HLTB for Steam (hltb-for-millennium): the How Long To Beat
+   strip on game pages, desktop and Big Picture. A row of stat cells,
+   like the play bar: mono label over a white figure, hairline dividers.
+   ═══════════════════════════════════════════════════════════════════ */
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  /* the plugin's own layout, for the strip js/drifter.js draws when the plugin can't */
+  & #hltb-for-millennium { position: absolute; width: fit-content; z-index: 100; }
+  & #hltb-for-millennium .hltb-info ul { list-style: none; margin: 0; display: flex; }
+  & #hltb-for-millennium .hltb-info p { margin: 0; }
+  & #hltb-for-millennium .hltb-details-btn { background: transparent; border: 0; cursor: pointer; }
+  & #hltb-for-millennium .hltb-info {
+    background: rgba(10, 10, 10, .88) !important;
+    border: 1px solid var(--dr-line);
+    border-radius: 0 !important;
+    padding: 0 !important;
+    backdrop-filter: none;
+  }
+  & #hltb-for-millennium .hltb-info ul { padding: 0 !important; gap: 0; align-items: stretch; }
+  & #hltb-for-millennium .hltb-info li {
+    padding: 10px 18px !important;
+    text-align: left !important;
+    display: flex; flex-direction: column-reverse; justify-content: center; gap: 4px;
+  }
+  & #hltb-for-millennium .hltb-info li + li { border-left: 1px solid var(--dr-line); }
+  & #hltb-for-millennium .hltb-gametime {
+    color: var(--dr-text) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums;
+  }
+  & #hltb-for-millennium .hltb-label {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case) !important;
+    font-size: 10px !important;
+    letter-spacing: .06em;
+    color: var(--dr-dim) !important;
+    opacity: 1 !important;
+  }
+  /* "View details" sits in its own last cell */
+  & #hltb-for-millennium .hltb-details-btn {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case) !important;
+    font-size: 10px !important;
+    letter-spacing: .06em;
+    color: var(--dr-accent) !important;
+    padding: 0 !important;
+  }
+  & #hltb-for-millennium .hltb-details-btn:hover { color: var(--dr-text) !important; }
+  & #hltb-for-millennium .hltb-details-btn::after { content: " →"; }
+}

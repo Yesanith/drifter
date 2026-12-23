@@ -1,0 +1,232 @@
+/* Drifter · Signal - Big Picture. Loaded from css/base.css's patch (every window)
+   and scoped to body.GamepadUIPopupWindowBody: a patch matching that body class
+   on its own did not load. Steam shows controller focus by animating backgrounds,
+   so focus here is a ring, never a fill. */
+
+body.GamepadUIPopupWindowBody,
+html.dr-bpm-view body {
+  background: var(--dr-bg) !important;
+
+  & :not(img) { border-radius: 0 !important; }
+
+  /* grounds */
+  & .BasicUI.GamepadMode,
+  & .BasicHome.OpaqueBackground,
+  & .GamepadLibrary,
+  & .GamepadPage.DialogBackground,
+  & .PagedSettingsDialog {
+    background: var(--dr-bg) !important;
+    background-image: none !important;
+  }
+  & .BasicFooter {
+    background: var(--dr-bg) !important;
+    border-top: 1px solid var(--dr-line);
+  }
+
+  /* cards and placeholders */
+  & .GreyBackground,
+  & .ControllerSupportIcon,
+  & .GameCapsule.Panel,
+  & .EventInfo,
+  & .RecentlyCompletedItem.Panel,
+  & .BottomSection,
+  & .Avatar.Remainder {
+    background: var(--dr-panel) !important;
+    background-image: none !important;
+  }
+  & .BottomBar { background: var(--dr-panel) !important; border-top: 1px solid var(--dr-line); }
+  & .Darkener { background: rgba(10, 10, 10, .85) !important; }
+  & .TextBoxCarouselContents { background: var(--dr-panel) !important; }
+
+  /* Steam's blue and green tags wear the accent */
+  & .InLibrary,
+  & .StoreSaleNewItem,
+  & .StoreSaleDiscountBox,
+  & .AppPortraitBanner,
+  & .FriendsPlayingNowBadge {
+    background: var(--dr-accent) !important;
+    color: var(--dr-accent-ink) !important;
+  }
+  & .InLibrary svg,
+  & .FriendsPlayingNowBadge svg { fill: var(--dr-accent-ink) !important; }
+
+  /* tabs */
+  & .Tab { background: transparent !important; }
+  & .Tab.Selected {
+    background: var(--dr-accent) !important;
+    color: var(--dr-accent-ink) !important;
+  }
+
+  /* what the controller is on */
+  & .FocusRing {
+    border-color: var(--dr-accent) !important;
+    box-shadow: 0 0 0 2px var(--dr-accent) !important;
+  }
+  & .Panel.gpfocus:is(.BasicGameCarouselItem, .GameCapsule, .LibraryItemBox, .Tab, .RecentlyCompletedItem) {
+    outline: 3px solid var(--dr-accent) !important;
+    outline-offset: 3px;
+  }
+
+  /* buttons */
+  & .DialogButton.Primary {
+    background: var(--dr-accent) !important;
+    color: var(--dr-accent-ink) !important;
+  }
+  & .DialogButton.gpfocus:not(.Primary) {
+    background: var(--dr-text) !important;
+    color: var(--dr-bg) !important;
+  }
+
+  & .Toggle > .ToggleRail.Highlight,
+  & .Toggle > .ToggleRail.Highlight::before { background: var(--dr-accent) !important; }
+
+  /* mono labels, as on the mockup's Big Picture board */
+  & .RecentGamesHeaderLabel,
+  & h2.Reset.Header,
+  & .TabTitle,
+  & .EventTime,
+  & .EventType,
+  & .ActionButtonLabel,
+  & .HeaderItem.Clock,
+  & .DownloadInfo .Bytes {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    letter-spacing: .02em;
+  }
+  & .RecentGamesHeaderLabel,
+  & h2.Reset.Header { color: var(--dr-muted) !important; font-size: 15px !important; }
+  & .Container.Playing > .Content { font-family: var(--dr-label-font) !important; text-transform: var(--dr-label-case); }
+  & .EventType { color: var(--dr-accent) !important; }
+  & .StoreOriginalPrice { color: var(--dr-dim) !important; }
+
+  /* ─── game page ─── */
+  & .Body.ScrollContainer.Glassy,
+  & .AppDetailsRoot,
+  & .MainNavMenuMainSplit .BackgroundGlass {
+    background: transparent !important;
+    background-image: none !important;
+  }
+  & .PlayButtonContainer,
+  & .PlayButtonContainer .PlayButton {
+    background: var(--dr-accent) !important;
+    background-image: none !important;
+    color: var(--dr-accent-ink) !important;
+    box-shadow: none !important;
+  }
+  & .PlayButton .ButtonText {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-weight: 700 !important;
+    color: var(--dr-accent-ink) !important;
+  }
+  & .PlayButton svg,
+  & .PlayButton svg path { fill: var(--dr-accent-ink) !important; }
+  & .PlayButtonContainer.gpfocuswithin,
+  & .PlayButton.gpfocus { outline: 3px solid var(--dr-text) !important; outline-offset: 3px; }
+  & .AppButtons .MenuButton {
+    background: transparent !important;
+    box-shadow: inset 0 0 0 1px var(--dr-line-strong) !important;
+  }
+  & .AppButtons .MenuButton.gpfocus { background: var(--dr-text) !important; }
+  & .PlayBarLabel,
+  & .Label .LabelText,
+  & .SubsectionHeader {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    color: var(--dr-muted) !important;
+  }
+  & .PlayBarLabel { font-size: 12px !important; }
+  & .AppDetailsSectionContainer,
+  & .EventHeadline,
+  & .EventBody,
+  & .PostTextEntryArea {
+    background: var(--dr-panel) !important;
+    background-image: none !important;
+    box-shadow: inset 0 0 0 1px var(--dr-line) !important;
+  }
+  & .PartnerEvent,
+  & .PartnerEvent > .Panel { background: var(--dr-panel) !important; background-image: none !important; }
+  & .PostButton { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line-strong) !important; }
+  & .PostButton.gpfocus { background: var(--dr-text) !important; color: var(--dr-bg) !important; }
+  & .LikeButton .BackgroundEffects { background-image: none !important; }
+  & .ScrollToTopButton > div { background: var(--dr-accent) !important; background-image: none !important; color: var(--dr-accent-ink) !important; }
+  & .EndofFeed .EndText { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); }
+  & .Loading { background: var(--dr-panel) !important; }
+}
+
+/* The Steam menu and Quick Access (views dressed by js/drifter.js). Their own
+   class names are unknown to the theme, so the rules are general: dark panels,
+   square corners, the accent on what is selected or focused. */
+html.dr-bpm-view body {
+  & :not(img) { border-radius: 0 !important; }
+  & [class*=Panel],
+  & [class*=Container]:not([class*=Image]) { border-radius: 0 !important; }
+  & .gpfocus,
+  & .gpfocuswithin > .gpfocus { box-shadow: inset 3px 0 0 var(--dr-accent) !important; }
+  & .gpfocus { background: var(--dr-raise) !important; }
+  & .Toggle { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line-hover) !important; }
+  & .Toggle.On { background: var(--dr-accent) !important; box-shadow: none !important; }
+  & .Toggle .ToggleRail,
+  & .Toggle .ToggleRail::before { opacity: 0 !important; }
+  & .Toggle .ToggleSwitch { background: var(--dr-dim) !important; transform: scale(.64); }
+  & .Toggle.On .ToggleSwitch { background: var(--dr-accent-ink) !important; }
+  & .SliderTrack { background: var(--dr-line-strong) !important; }
+  & .SliderTrack::before { background: var(--dr-accent) !important; }
+  & .SliderHandle { background: var(--dr-text) !important; }
+}
+
+/* the Steam menu (MainMenu view) and Quick Access (QuickAccess view) */
+html.dr-bpm-view body {
+  & .Menu,
+  & .Menu.Panel {
+    background: var(--dr-panel) !important;
+    background-image: none !important;
+    box-shadow: inset -1px 0 0 var(--dr-line) !important;
+  }
+  & .FooterBoxShadow { background: none !important; box-shadow: none !important; }
+  & .ActiveDot { background: var(--dr-accent) !important; border-radius: 0 !important; }
+  & .Item.Active { background: var(--dr-raise) !important; }
+  & .Item.gpfocus,
+  & .Item:hover { background: var(--dr-raise) !important; box-shadow: inset 3px 0 0 var(--dr-accent) !important; }
+  & .ItemLabel,
+  & .ItemLabel .Content {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-size: 15px !important;
+  }
+  & .TabList .Tab.Selected { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
+  & .TabList .Tab.Selected svg { fill: var(--dr-accent-ink) !important; }
+  & .PanelOuterNav { background: var(--dr-panel) !important; }
+}
+
+/* ═══════════ LAYOUT - Big Picture game page board: the name as text ═══════════ */
+html.dr-title-on body.GamepadUIPopupWindowBody .Header .TopCapsule .TitleImageContainer { display: none !important; }
+body.GamepadUIPopupWindowBody .Header .TopCapsule .HeaderBackgroundImage img { filter: saturate(.55); }
+body.GamepadUIPopupWindowBody .Header .TopCapsule .TopGradient { background: linear-gradient(0deg, var(--dr-bg), transparent) !important; top: auto !important; bottom: 0 !important; height: 60% !important; }
+body.GamepadUIPopupWindowBody #dr-title {
+  position: absolute;
+  left: 48px; right: 48px; bottom: 40px;
+  z-index: 3;
+  display: flex; flex-direction: column; gap: 10px;
+  pointer-events: none;
+}
+body.GamepadUIPopupWindowBody #dr-title .dr-path { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 15px; color: var(--dr-accent); }
+body.GamepadUIPopupWindowBody #dr-title h1 { margin: 0; font-size: 72px; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--dr-text); }
+/* the play strip: one bordered row of cells */
+body.GamepadUIPopupWindowBody .PlayBar .InnerContainer { border: 1px solid var(--dr-line) !important; background: var(--dr-bg) !important; }
+body.GamepadUIPopupWindowBody .PlayBar .GameStat { border-left: 1px solid var(--dr-line); padding: 0 22px !important; }
+body.GamepadUIPopupWindowBody .PlayBar .GameStatIcon { display: none !important; }
+body.GamepadUIPopupWindowBody .PlayBarDetailLabel { color: var(--dr-text) !important; font-size: 20px !important; font-weight: 600; }
+/* settings: the menu with an accent bar on the open page */
+body.GamepadUIPopupWindowBody .PagedSettingsDialog_PageListItem {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  border-left: 3px solid transparent;
+}
+body.GamepadUIPopupWindowBody .PagedSettingsDialog_PageListItem.Active,
+body.GamepadUIPopupWindowBody .PagedSettingsDialog_PageListItem.gpfocus {
+  border-left-color: var(--dr-accent);
+  background: var(--dr-raise) !important;
+  color: var(--dr-text) !important;
+}
+body.GamepadUIPopupWindowBody .PagedSettingsDialog_Title { font-size: 32px !important; font-weight: 700; letter-spacing: -.02em; }
