@@ -24,10 +24,15 @@ A Steam theme for [Millennium](https://steambrew.app). Black ground, thin lines,
 - **Game pages:** the game's name in large text, and one play bar that also holds the store, guide and support links.
 - **Chat:** open chats as a strip of avatars, your friend's current game as the header, and messages in columns.
 - **Notifications:** the bell menu sorted into lanes, and pop-ups drawn as posters.
-- **Other windows:** downloads, game properties, recordings, game servers, Small Mode, settings and menus.
+- **Small Mode:** a compact launcher. Type to find a game and press Enter to play it.
+- **Other windows:** downloads, game properties, recordings, game servers, settings and menus.
 - **Store and Big Picture:** the same colours and type.
 
 The accent colour and eight switches, such as round avatars, monochrome artwork and game list icons, are in Millennium's theme settings. It also has styles for the HLTB for Steam, Size on Disk and Easy SteamGrid plugins.
+
+### Turning on Small Mode
+
+In Steam's top menu choose **View > Small Mode**. To go back, choose **View > Large Mode**.
 
 ## Coming later
 

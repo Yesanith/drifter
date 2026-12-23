@@ -512,8 +512,11 @@
     border-radius: 0 !important;
   }
   & .ButtonBox:not(.Square):hover { background: var(--dr-raise) !important; }
-  /* the open view's button keeps Steam's blue as its only mark: turned to the accent's hue */
-  & .TopListButtonGroup .ButtonBox.Square { filter: hue-rotate(-130deg) saturate(1.2); }
+  /* the open view's button: its class has no readable name; if Steam renames it, only this mark goes */
+  & .TopListButtonGroup .ButtonBox.Square { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line-strong) !important; }
+  & .TopListButtonGroup .ButtonBox.Square:hover { background: var(--dr-raise) !important; }
+  & .TopListButtonGroup .ButtonBox.Square.r9ItPneiW4k- { background: var(--dr-accent) !important; box-shadow: none !important; }
+  & .TopListButtonGroup .ButtonBox.Square.r9ItPneiW4k- svg { color: var(--dr-accent-ink) !important; }
   & .ListItemTooltipBase { background: var(--dr-panel) !important; border: 1px solid var(--dr-line-strong); }
 
   /* ─── Game Servers ─── */

@@ -1,6 +1,6 @@
 {
   "name": "Drifter",
-  "description": "Signal: a black, hairline, square-cornered Steam with monospace labels and one bright accent. Styles the library, game pages, downloads, menus, dialogs, settings, friends and chat, notifications and Big Picture.",
+  "description": "Black ground, thin lines, square corners, monospace labels and one lime accent. New layouts for the library, game pages, chat, notifications and more.",
   "author": "Yesanith",
   "version": "0.1.0",
   "tags": [
@@ -75,7 +75,7 @@
       }
     },
     "Game list icons": {
-      "description": "Show each game's icon in the game list. Off: names only, as in the Signal design.",
+      "description": "Show each game's icon in the game list. Off: names only.",
       "tab": "Look",
       "default": "no",
       "values": {

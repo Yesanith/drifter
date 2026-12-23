@@ -217,7 +217,8 @@ html.dr-srv-on .BottomControlsRow { display: none !important; }
 #dr-s-srv .kv b { font: 12px var(--dr-label-font); color: var(--dr-text); }
 #dr-s-srv .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 #dr-s-srv .tags i { font: 11px var(--dr-label-font); color: var(--dr-muted); border: 1px solid var(--dr-line); padding: 3px 6px; }
-#dr-s-srv .acts { margin-top: auto; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+/* always in reach: the details above scroll behind them */
+#dr-s-srv .acts { position: sticky; bottom: 0; margin: auto -24px -20px; padding: 12px 24px 20px; background: var(--dr-bg); display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 #dr-s-srv .acts button { height: 44px; padding: 0 16px; text-align: center; border: 1px solid var(--dr-line-strong); font: 12px var(--dr-label-font); }
 #dr-s-srv .acts button:hover { border-color: var(--dr-text); }
 #dr-s-srv .acts .fill { background: var(--dr-accent); border-color: var(--dr-accent); color: var(--dr-accent-ink); font-weight: 700; }

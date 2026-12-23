@@ -174,7 +174,10 @@
   }
 
   /* ─── 1b. the Signal board's layout in the library: home header, game title ─── */
-  const LANG = (location.href.match(/LANGUAGE=([a-z_]+)/i) || [])[1] || 'english';
+  // the address names the language only until the first page change; after that Steam is asked
+  const LANG = (location.href.match(/LANGUAGE=([a-z_]+)/i) || [])[1] || (() => {
+    try { return /^tr/.test(window.opener.LocalizationManager.m_rgLocalesToUse[0]) && 'turkish'; } catch (e) { return ''; }
+  })() || 'english';
   const T = {
     turkish: { last: 'SON OYNANAN', open: 'OYUN SAYFASI →', play: 'OYNA', install: 'YÜKLE', playtime: 'OYNAMA SÜRESİ', lastPlayed: 'SON OYNAMA', ach: 'BAŞARIMLAR', two: 'SON 2 HAFTA', recent: 'SON AKTİVİTE', library: 'KÜTÜPHANE', never: 'HİÇ', today: 'BUGÜN', yesterday: 'DÜN', daysAgo: (n) => n + ' GÜN ÖNCE', h: ' S', installed: 'YÜKLÜ', downloads: 'İndirmeler', back: 'Geri', forward: 'İleri' },
     english: { last: 'LAST PLAYED', open: 'OPEN GAME PAGE →', play: 'PLAY', install: 'INSTALL', playtime: 'PLAYTIME', lastPlayed: 'LAST PLAYED', ach: 'ACHIEVEMENTS', two: 'LAST 2 WEEKS', recent: 'RECENT_ACTIVITY', library: 'LIBRARY', never: 'NEVER', today: 'TODAY', yesterday: 'YESTERDAY', daysAgo: (n) => n + ' DAYS AGO', h: ' H', installed: 'INSTALLED', downloads: 'Downloads', back: 'Back', forward: 'Forward' }
@@ -605,14 +608,33 @@
     set('.dr-dl-detail', detail);
   }
 
+  // "Reload to apply" (Millennium's prompt, our theme page) reloads the address Steam's
+  // interface is on. After a page change that is /routes/…, which Steam serves as a raw
+  // file, so a "Save as" window opened. The address it started with is put back first.
+  // The wrapper is made in the shared context: it has to outlive this window.
+  function safeReload() {
+    const o = shared();
+    if (!o || o.__drReload) return;
+    o.__drReload = true;
+    o.Function(`
+      const browser = SteamClient.Browser, reload = browser.RestartJSContext;
+      const first = (performance.getEntriesByType('navigation')[0] || {}).name || '';
+      const start = first.includes('/index.html') ? first : location.origin + '/index.html' + location.search;
+      browser.RestartJSContext = function () {
+        try { if (location.pathname.startsWith('/routes/')) history.replaceState(null, '', start); } catch (e) { /* reload anyway */ }
+        return reload.apply(browser, arguments);
+      };`)();
+  }
+
   function layout() {
     if (document.querySelector('.multiChatDialog')) return; // chat is drawn by js/surfaces.js
     // Big Picture shares the game page's title; the rest is the desktop window's
-    if (document.body.classList.contains('GamepadUIPopupWindowBody')) {
+    if (document.body.matches('.GamepadUIPopupWindowBody')) {
       try { gameTitle(); } catch (e) { window.__drifterErr = 'bpm title: ' + String(e).slice(0, 200); }
       return;
     }
-    if (!document.body.classList.contains('DesktopUI')) return;
+    if (!document.body.matches('.DesktopUI')) return;
+    try { safeReload(); } catch (e) { window.__drifterErr = 'reload: ' + String(e).slice(0, 200); }
     try { linksUp(); } catch (e) { window.__drifterErr = 'links: ' + String(e).slice(0, 200); const s = document.querySelector('.LinksSection'); if (s) s.dataset.drLinks = 'down'; }
     try { stuckLinks(); } catch (e) { window.__drifterErr = 'stuck links: ' + String(e).slice(0, 200); }
     try { navButtons(); homeHeader(); gameTitle(); sgdbButton(); installedTags(); downloadsLayout(); }
@@ -773,7 +795,8 @@
     // Picture (a class on its body, which can arrive after this script).
     window.__drOnMain = () => { wear('library'); watch(); };
     if (window.__drMain) window.__drOnMain();
-    const big = () => document.body.classList.contains('GamepadUIPopupWindowBody');
+    // matches('.Name'), not classList: Millennium translates only names written as .Name
+    const big = () => document.body.matches('.GamepadUIPopupWindowBody');
     const bigPicture = () => {
       wear('bigpicture');
       setInterval(() => { if (!document.hidden) try { bpmViews(); } catch (e) { window.__drifterErr = String(e).slice(0, 300); } }, 2000);

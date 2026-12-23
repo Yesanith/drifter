@@ -23,6 +23,11 @@ html.dr-bpm-view body {
     border-top: 1px solid var(--dr-line);
   }
 
+  /* the game page: Steam's navy and the blurred copy of the picture behind it */
+  & .ScrollContainer.Glassy { background: var(--dr-bg) !important; }
+  & .Header .TopCapsule .HeaderBackgroundImage canvas,
+  & .Header .TopCapsule .ImgBlurBackdrop { display: none !important; }
+
   /* cards and placeholders */
   & .GreyBackground,
   & .ControllerSupportIcon,

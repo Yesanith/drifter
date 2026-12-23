@@ -11,14 +11,17 @@
 
   /* ─── shared helpers ─── */
   const root = document.documentElement;
-  const LANG = (location.href.match(/LANGUAGE=([a-z_]+)/i) || [])[1] || 'english';
+  // the address names the language only until the first page change; after that Steam is asked
+  const LANG = (location.href.match(/LANGUAGE=([a-z_]+)/i) || [])[1] || (() => {
+    try { return /^tr/.test(window.opener.LocalizationManager.m_rgLocalesToUse[0]) && 'turkish'; } catch (e) { return ''; }
+  })() || 'english';
   const TR = LANG === 'turkish';
   const S = TR ? {
     sale: 'İndirimde', people: 'Kişiler', steam: 'Steam', readAll: 'TÜMÜNÜ GÖRÜNTÜLE →', none: 'Yeni bildirim yok', noneSub: 'İndirimler, arkadaşlar ve Steam haberleri burada görünür.',
     open: 'AÇ', friendAsk: 'arkadaşın olmak istiyor', gift: 'sana bir hediye gönderdi', comment: 'yorum yaptı', playing: 'OYUNDA', online: 'ÇEVRİMİÇİ', message: 'MESAJ', ready: 'HAZIR', saved: 'KAYDEDİLDİ', ach: 'BAŞARIM', invite: 'DAVET', clip: 'KLİP',
     onDisk: 'DİSKTE', drive: 'SÜRÜCÜ', version: 'SÜRÜM', played: 'SON OYNAMA', hours: 'SÜRE', pub: 'Genel', notInst: 'YÜKLÜ DEĞİL',
     items: 'ÖĞE', clips: 'KLİP', shots: 'GÖRÜNTÜ', today: 'Bugün', yesterday: 'Dün', openClip: 'KLİBİ AÇ', openShot: 'GÖRÜNTÜYÜ AÇ', game: 'Oyun', len: 'Uzunluk', size: 'Boyut', res: 'Çözünürlük', when: 'Tarih', older: 'DAHA ESKİ GÜNLER', allGames: 'TÜM OYUNLAR', list: 'IZGARA', days: 'GÜNLER', noMedia: 'Henüz kayıt ya da ekran görüntüsü yok', shot: 'Ekran görüntüsü', clipOne: 'Klip',
-    servers: 'sunucu yanıt verdi', searching: 'aranıyor', search: 'ARA', stop: 'DUR', pick: 'Bir oyun seç', pickSub: 'Sunucuları görmek için yukarıdan bir oyun seç.', ping: 'ping', any: 'hepsi', full: 'dolu olmayan', empty: 'oyuncu olan', pass: 'parolasız', secure: 'VAC korumalı', name: 'sunucu adı_', map: 'harita_', join: 'BAĞLAN', info: 'AYRINTILAR', players: 'Oyuncular', noPlayers: 'Şu an kimse yok', locked: 'PAROLA', vac: 'VAC korumalı', noVac: 'VAC yok', more: 'DAHA FAZLA', sort: { ping: 'EN YAKIN', players: 'EN KALABALIK', name: 'AD' }, zero: 'Bu filtrelerle sunucu bulunamadı', loading: 'YÜKLENİYOR', andMore: (n) => 've ' + n + ' kişi daha',
+    servers: 'sunucu yanıt verdi', searching: 'aranıyor', search: 'ARA', stop: 'DUR', pick: 'Bir oyun seç', pickSub: 'Sunucuları görmek için yukarıdan bir oyun seç.', ping: 'ping', any: 'hepsi', full: 'dolu olmayan', empty: 'oyuncu olan', pass: 'parolasız', secure: 'VAC korumalı', name: 'sunucu adı_', map: 'harita_', join: 'BAĞLAN', info: 'AYRINTILAR', players: 'Oyuncular', noPlayers: 'Şu an kimse yok', locked: 'PAROLA', vac: 'VAC korumalı', noVac: 'VAC yok', more: 'DAHA FAZLA', sort: { ping: 'EN YAKIN', players: 'EN KALABALIK', name: 'AD' }, zero: 'Bu filtrelerle sunucu bulunamadı', unasked: 'Aramaya hazır', loading: 'YÜKLENİYOR', andMore: (n) => 've ' + n + ' kişi daha',
     playedToday: 'BUGÜN OYNANDI', lastPlayed: 'SON OYNANAN', friendsOn: (n) => n + ' arkadaş çevrimiçi', idle: 'BOŞTA', downloading: 'İNDİRİLİYOR', play: 'OYNA', install: 'YÜKLE',
     preview: 'Önizleme', by: 'Yapan:', customize: 'TEMA AYARLARI', inUse: 'KULLANIMDA', h: ' SA'
   } : {
@@ -26,7 +29,7 @@
     open: 'OPEN', friendAsk: 'wants to be friends', gift: 'sent you a gift', comment: 'left a comment', playing: 'PLAYING', online: 'ONLINE', message: 'MESSAGE', ready: 'READY', saved: 'SAVED', ach: 'ACHIEVEMENT', invite: 'INVITE', clip: 'CLIP',
     onDisk: 'ON DISK', drive: 'DRIVE', version: 'VERSION', played: 'LAST PLAYED', hours: 'PLAYTIME', pub: 'Public', notInst: 'NOT INSTALLED',
     items: 'ITEMS', clips: 'CLIPS', shots: 'SHOTS', today: 'Today', yesterday: 'Yesterday', openClip: 'OPEN CLIP', openShot: 'OPEN SCREENSHOT', game: 'Game', len: 'Length', size: 'Size', res: 'Resolution', when: 'Taken', older: 'OLDER DAYS', allGames: 'ALL GAMES', list: 'GRID', days: 'DAYS', noMedia: 'No recordings or screenshots yet', shot: 'Screenshot', clipOne: 'Clip',
-    servers: 'servers answered', searching: 'searching', search: 'SEARCH', stop: 'STOP', pick: 'Pick a game', pickSub: 'Choose a game above to see its servers.', ping: 'ping', any: 'any', full: 'not full', empty: 'has players', pass: 'no password', secure: 'VAC secured', name: 'server name_', map: 'map_', join: 'JOIN SERVER', info: 'DETAILS', players: 'Players', noPlayers: 'Nobody here right now', locked: 'PASSWORD', vac: 'VAC secured', noVac: 'no VAC', more: 'SHOW MORE', sort: { ping: 'CLOSEST', players: 'FULLEST', name: 'NAME' }, zero: 'No servers match these filters', loading: 'LOADING', andMore: (n) => 'and ' + n + ' more',
+    servers: 'servers answered', searching: 'searching', search: 'SEARCH', stop: 'STOP', pick: 'Pick a game', pickSub: 'Choose a game above to see its servers.', ping: 'ping', any: 'any', full: 'not full', empty: 'has players', pass: 'no password', secure: 'VAC secured', name: 'server name_', map: 'map_', join: 'JOIN SERVER', info: 'DETAILS', players: 'Players', noPlayers: 'Nobody here right now', locked: 'PASSWORD', vac: 'VAC secured', noVac: 'no VAC', more: 'SHOW MORE', sort: { ping: 'CLOSEST', players: 'FULLEST', name: 'NAME' }, zero: 'No servers match these filters', unasked: 'Ready to search', loading: 'LOADING', andMore: (n) => 'and ' + n + ' more',
     playedToday: 'PLAYED TODAY', lastPlayed: 'LAST PLAYED', friendsOn: (n) => n + (n === 1 ? ' friend online' : ' friends online'), idle: 'IDLE', downloading: 'DOWNLOADING', play: 'PLAY', install: 'INSTALL',
     preview: 'Preview', by: 'by', customize: 'THEME OPTIONS', inUse: 'IN USE', h: ' H'
   };
@@ -468,7 +471,7 @@
   }
 
   /* ═══════════ Game Servers: seats, not a table ═══════════ */
-  const srv = { sort: 'ping', show: 80 };
+  const srv = { sort: 'ping', show: 80, asked: new Set() }; // asked: lists searched since the window opened
   const plain = (s) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
   function servers() {
     const dlg = document.querySelector('.ServerBrowserDialog');
@@ -483,6 +486,8 @@
     const busy = !!quiet('busy', () => tab.BRequestActive());
     const sel = tab.selectedServer;
     const all = tab.filtered_servers;
+    const ask = tab.id + ':' + pr.appid;
+    if (busy || all.length) srv.asked.add(ask);
     let box = pane.querySelector(':scope > #dr-s-srv');
     const key = [tab.id, all.length, busy, sel && sel.ip + sel.port + sel.players, pr.appid, pr.ping, pr.NoFull, pr.NoEmpty, pr.NoPassword, pr.Secure, srv.sort, srv.show].join('|');
     if (box && box.dataset.key === key) return;
@@ -520,9 +525,9 @@
     const order = Object.keys(S.sort);
     const game = !!(pr.appid || quiet('fixed', () => st.BFixedAppID()));
     list.replaceChildren(
-      el('header', null, el('h1', null, all.length ? all.length.toLocaleString(locale) + ' ' + S.servers : busy ? S.searching + '…' : game || tab.id !== 'internet' ? S.zero : S.pick),
+      el('header', null, el('h1', null, all.length ? all.length.toLocaleString(locale) + ' ' + S.servers : busy ? S.searching + '…' : !game && tab.id === 'internet' ? S.pick : srv.asked.has(ask) ? S.zero : S.unasked),
         all.length > 0 && btn('', S.sort[srv.sort] + ' ▾', () => { srv.sort = order[(order.indexOf(srv.sort) + 1) % order.length]; again(); }),
-        !all.length && !busy && game && btn('', S.search + ' →', () => { tab.StartSearch(); again(); })),
+        !all.length && !busy && game && btn('', S.search + ' →', () => { srv.asked.add(ask); tab.StartSearch(); again(); })),
       ...(all.length || busy || game ? [] : [el('p', null, S.pickSub)]),
       ...rows.slice(0, srv.show).map((s) => {
         const b = btn('row' + (same(s, sel) ? ' on' : ''), null, () => { tab.SetSelectedServer(s); again(); });
@@ -531,7 +536,7 @@
           el('span', 'who', el('b', null, el('span', null, plain(s.name) || s.ip), s.bPassword && el('i', null, S.locked)), el('span', null, plain(s.map))), seats(s), el('span', 'n', s.players + '/' + s.maxPlayers));
         return b;
       }),
-      rows.length > srv.show && btn('more', S.more + ' · ' + (rows.length - srv.show).toLocaleString(locale), () => { srv.show += 120; again(); }));
+      ...(rows.length > srv.show ? [btn('more', S.more + ' · ' + (rows.length - srv.show).toLocaleString(locale), () => { srv.show += 120; again(); })] : []));
     list.scrollTop = y;
     const side = box.querySelector('aside');
     const id = (sel && sel.appid) || pr.appid;
@@ -549,7 +554,7 @@
   const fold = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
   const mini = { mode: 'recent', q: '', sel: 0, steam: false };
   function smallMode() {
-    if (!document.body.classList.contains('DesktopUI')) return;
+    if (!document.body.matches('.DesktopUI')) return;
     const o = shared();
     if (!o || !o.settingsStore) return;
     const on = !!(quiet('small', () => o.settingsStore.GetClientSetting('small_mode')) || [])[0];
