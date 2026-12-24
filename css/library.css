@@ -1235,6 +1235,11 @@ html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { disp
 .AppDetailsMain > .PlayBar.Container .PlayBar { --dr-bar: 48px; border-top: none; }
 .MainPanel .PlayBar .InnerContainer.Panel { padding: 0 !important; border: none !important; }
 .MainPanel .PlayBar .Row { height: var(--dr-bar) !important; }
+/* a line of text under the bar, such as a message about the game */
+.MainPanel .PlayBar .Row:not(:has(.PlayButtonContainer, .GameStatsSection)) {
+  height: auto !important; min-height: 32px !important; margin: 0 !important; padding: 0 20px !important;
+  align-items: center !important; border-top: 1px solid var(--dr-line); color: var(--dr-muted) !important; font-size: 13px !important;
+}
 .MainPanel .PlayBar .ActionSection { margin: 0 !important; height: auto !important; }
 .MainPanel .PlayBar .PlayButtonContainer,
 .MainPanel .PlayBar .PlayButtonContainer .PlayButton { height: var(--dr-bar) !important; min-width: 180px; min-height: 0; }
@@ -1246,6 +1251,19 @@ html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { disp
   border-left: none !important; border-right: 1px solid var(--dr-line) !important;
 }
 .MainPanel .PlayBar .GameStatsSection > :empty { display: none !important; }
+/* the cloud cell holds every state it can be in, one under the other, and shows one:
+   only that one takes room. The class of the shown state has no readable name; if
+   Steam renames it, the cell is as wide as its longest state */
+.MainPanel .PlayBar .GameStatsSection > :has(> .tool-tip-source + .tool-tip-source) { display: grid !important; align-content: center; flex: none; }
+.MainPanel .PlayBar .GameStatsSection > :has(> * > .JSJnzULAMjE-) > :not(:has(> .JSJnzULAMjE-)) { display: none !important; }
+/* whose copy it is (js/drifter.js): Steam's line about it becomes a cell */
+.MainPanel .PlayBar .Row[data-dr-family] { display: none !important; }
+.MainPanel .PlayBar .GameStatsSection > .dr-family { flex: none; flex-direction: column; align-items: flex-start !important; justify-content: center; }
+.dr-family .k { font-family: var(--dr-label-font); font-size: 11px; line-height: 16px; text-transform: var(--dr-label-case); color: var(--dr-dim); }
+.dr-family .v { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--dr-label-font); font-size: 14px; line-height: 18px; font-weight: 600; color: var(--dr-text); }
+.dr-family[role=button] { cursor: pointer; }
+.dr-family[role=button] .v::after { content: " ▾"; color: var(--dr-accent); }
+.dr-family[role=button]:is(:hover, :focus-visible) { background: var(--dr-raise); }
 .MainPanel .PlayBar .GameStatsSection .GameStat { align-items: center !important; }
 .MainPanel .PlayBar .GameStatsSection .GameStatRight { align-self: center; height: auto !important; }
 

@@ -179,8 +179,10 @@
     try { return /^tr/.test(window.opener.LocalizationManager.m_rgLocalesToUse[0]) && 'turkish'; } catch (e) { return ''; }
   })() || 'english';
   const T = {
-    turkish: { last: 'SON OYNANAN', open: 'OYUN SAYFASI →', play: 'OYNA', install: 'YÜKLE', playtime: 'OYNAMA SÜRESİ', lastPlayed: 'SON OYNAMA', ach: 'BAŞARIMLAR', two: 'SON 2 HAFTA', recent: 'SON AKTİVİTE', library: 'KÜTÜPHANE', never: 'HİÇ', today: 'BUGÜN', yesterday: 'DÜN', daysAgo: (n) => n + ' GÜN ÖNCE', h: ' S', installed: 'YÜKLÜ', downloads: 'İndirmeler', back: 'Geri', forward: 'İleri' },
-    english: { last: 'LAST PLAYED', open: 'OPEN GAME PAGE →', play: 'PLAY', install: 'INSTALL', playtime: 'PLAYTIME', lastPlayed: 'LAST PLAYED', ach: 'ACHIEVEMENTS', two: 'LAST 2 WEEKS', recent: 'RECENT_ACTIVITY', library: 'LIBRARY', never: 'NEVER', today: 'TODAY', yesterday: 'YESTERDAY', daysAgo: (n) => n + ' DAYS AGO', h: ' H', installed: 'INSTALLED', downloads: 'Downloads', back: 'Back', forward: 'Forward' }
+    turkish: { last: 'SON OYNANAN', open: 'OYUN SAYFASI →', play: 'OYNA', install: 'YÜKLE', playtime: 'OYNAMA SÜRESİ', lastPlayed: 'SON OYNAMA', ach: 'BAŞARIMLAR', two: 'SON 2 HAFTA', recent: 'SON AKTİVİTE', library: 'KÜTÜPHANE', never: 'HİÇ', today: 'BUGÜN', yesterday: 'DÜN', daysAgo: (n) => n + ' GÜN ÖNCE', h: ' S', installed: 'YÜKLÜ', downloads: 'İndirmeler', back: 'Geri', forward: 'İleri',
+      famFrom: 'KÜTÜPHANE', fam: 'AİLE', famMine: 'SENİN', famUsed: 'KULLANAN', famBy: 'PAYLAŞAN', famCopies: (n) => 'AİLE · ' + n + ' KOPYA' },
+    english: { last: 'LAST PLAYED', open: 'OPEN GAME PAGE →', play: 'PLAY', install: 'INSTALL', playtime: 'PLAYTIME', lastPlayed: 'LAST PLAYED', ach: 'ACHIEVEMENTS', two: 'LAST 2 WEEKS', recent: 'RECENT_ACTIVITY', library: 'LIBRARY', never: 'NEVER', today: 'TODAY', yesterday: 'YESTERDAY', daysAgo: (n) => n + ' DAYS AGO', h: ' H', installed: 'INSTALLED', downloads: 'Downloads', back: 'Back', forward: 'Forward',
+      famFrom: 'LIBRARY', fam: 'FAMILY', famMine: 'YOURS', famUsed: 'IN USE BY', famBy: 'SHARED BY', famCopies: (n) => 'FAMILY · ' + n + ' COPIES' }
   };
   const L = T[LANG] || T.english;
 
@@ -321,6 +323,58 @@
     box.append(hero, head, stats, recent);
   }
 
+  // Steam Families: whose copy this is. Steam writes it as a line under the play bar;
+  // here it is a cell with the numbers. The line is recognised by Steam's own texts,
+  // so it works in every language and any other message stays where it is.
+  let famTexts = null;
+  function familyTexts() {
+    if (famTexts) return famTexts;
+    const loc = window.opener.LocalizationManager;
+    const kinds = [
+      ['FamilyGroup_GameBorrowerLocked', (n) => [L.famUsed, n]],
+      ['FamilyGroup_GameAvailable_Plural', (n) => [L.famFrom, L.famCopies(n)]],
+      ['FamilyGroup_GameAvailable', () => [L.famFrom, L.fam]],
+      ['AppDetails_SharedPreferred_Owned', () => [L.famFrom, L.famMine]],
+      ['AppDetails_SharedPreferred', (n) => [L.famBy, n]]
+    ];
+    const found = [];
+    for (const [token, say] of kinds) {
+      const text = loc.m_mapTokens.get(token) || loc.m_mapFallbackTokens.get(token);
+      if (text) found.push([new RegExp('^' + text.trim().split('%1$s').map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.+?)') + '$'), say]);
+    }
+    return found.length ? (famTexts = found) : found;
+  }
+  function familyCell() {
+    const row = [...document.querySelectorAll('.MainPanel .GameStatsSection')].find((e) => !e.closest('.AppDetailsMain > .PlayBar.Container'));
+    if (!row) return;
+    let say = null, line = null;
+    for (const r of document.querySelectorAll('.MainPanel .PlayBar .Row')) {
+      if (r.querySelector('.GameStatsSection')) continue;
+      const text = [...r.childNodes].filter((n) => !(n.matches && n.matches('[role=button]'))).map((n) => n.textContent).join('').trim();
+      let hit = null;
+      for (const [re, words] of familyTexts()) { const m = text.match(re); if (m) { hit = words(m[1]); break; } }
+      if (hit) { r.dataset.drFamily = ''; say = hit; line = r; } else delete r.dataset.drFamily;
+    }
+    let cell = row.querySelector(':scope > .dr-family');
+    if (!say) { if (cell) cell.remove(); return; }
+    // more than one copy to choose from: the cell presses Steam's own "change" link
+    const change = line.querySelector('[role=button]');
+    const key = say.join('|') + (change ? '|' + change.textContent : '');
+    if (!cell) cell = el('div', 'dr-family');
+    if (cell.dataset.key !== key) {
+      cell.dataset.key = key;
+      cell.textContent = '';
+      cell.append(el('span', 'k', say[0]), el('span', 'v', say[1]));
+      cell.title = line.textContent.trim();
+      if (change) { cell.title = change.textContent.trim(); cell.tabIndex = 0; cell.setAttribute('role', 'button'); }
+      else { cell.removeAttribute('tabindex'); cell.removeAttribute('role'); }
+      const press = () => { const b = document.querySelector('.MainPanel .PlayBar [data-dr-family] [role=button]'); if (b) b.click(); };
+      cell.onclick = change ? press : null;
+      cell.onkeydown = change ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(); } } : null;
+    }
+    if (row.lastElementChild !== cell) row.append(cell);
+  }
+
   // the game page: store page, DLC, guides … go up into the play bar when there is
   // room, right after its numbers
   let linksAgain = null;
@@ -333,6 +387,8 @@
     const links = [...sec.querySelectorAll('.LinkInner')].map((e) => e.getBoundingClientRect()).filter((r) => r.width);
     if (!row || !ends || !links.length) { if (!sec.dataset.drLinks) sec.dataset.drLinks = 'down'; return; }
     if (linksAgain && !linksWatched.has(sec.parentElement)) { linksWatched.add(sec.parentElement); new ResizeObserver(linksAgain).observe(sec.parentElement); }
+    // the cloud cell changes its width with its state
+    if (linksAgain) for (const c of row.children) if (!linksWatched.has(c)) { linksWatched.add(c); new ResizeObserver(linksAgain).observe(c); }
     const need = Math.ceil(links.reduce((n, r) => n + r.width, 0)) + 4;
     const cells = [...row.children].filter((e) => e.textContent.trim()).map((e) => e.getBoundingClientRect().right);
     const from = Math.max(row.getBoundingClientRect().left, ...cells), to = ends.getBoundingClientRect().left;
@@ -635,6 +691,7 @@
     }
     if (!document.body.matches('.DesktopUI')) return;
     try { safeReload(); } catch (e) { window.__drifterErr = 'reload: ' + String(e).slice(0, 200); }
+    try { familyCell(); } catch (e) { window.__drifterErr = 'family: ' + String(e).slice(0, 200); }
     try { linksUp(); } catch (e) { window.__drifterErr = 'links: ' + String(e).slice(0, 200); const s = document.querySelector('.LinksSection'); if (s) s.dataset.drLinks = 'down'; }
     try { stuckLinks(); } catch (e) { window.__drifterErr = 'stuck links: ' + String(e).slice(0, 200); }
     try { navButtons(); homeHeader(); gameTitle(); sgdbButton(); installedTags(); downloadsLayout(); }
