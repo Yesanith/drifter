@@ -45,9 +45,11 @@ In Steam's top menu choose **View > Small Mode**. To go back, choose **View > La
 
 ## Install
 
+Drifter is in Millennium's theme library.
+
 1. Install [Millennium](https://steambrew.app).
-2. On this page choose **Code > Download ZIP**, unpack it into Steam's `millennium/themes` folder, and rename the folder to `drifter`.
-3. Restart Steam and choose **Drifter** under Themes in Millennium's settings.
+2. Find **Drifter** in the [theme library](https://steambrew.app/themes) and install it from there.
+3. Choose **Drifter** under Themes in Millennium's settings, and reload Steam if it asks.
 
 ## License
 
