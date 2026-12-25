@@ -82,7 +82,7 @@ html.dr-toast .DesktopToastTemplate { position: absolute !important; inset: 0 !i
 #dr-poster { position: fixed; inset: 0; pointer-events: none; overflow: hidden; border: 1px solid var(--dr-line-strong); background: var(--dr-panel); color: var(--dr-text); }
 #dr-poster .art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 #dr-poster.noart .art { left: auto; right: 0; width: 72px; height: 72px; object-position: 50% 50%; }
-#dr-poster .tag { position: absolute; left: 0; top: 0; padding: 5px 10px; background: var(--dr-accent); color: var(--dr-accent-ink); font-family: var(--dr-mono); font-size: 11px; line-height: 15px; font-weight: 700; text-transform: uppercase; }
+#dr-poster .tag { position: absolute; left: 0; top: 0; padding: 5px 10px; background: var(--dr-accent); color: var(--dr-accent-ink); font-family: var(--dr-label-font); font-size: 11px; line-height: 15px; font-weight: 700; text-transform: var(--dr-label-case); }
 #dr-poster .txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 9px 12px 11px; background: rgba(10, 10, 10, .9); display: flex; flex-direction: column; gap: 5px; }
 #dr-poster .txt > b { font-size: 17px; line-height: 22px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #dr-poster .txt > span { display: flex; align-items: center; gap: 8px; height: 22px; font-size: 12px; color: var(--dr-soft); }

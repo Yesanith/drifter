@@ -96,7 +96,7 @@
   }
   const friendName = (f) => (f && (f.display_name || (f.persona && f.persona.m_strPlayerName))) || '';
   const friendPic = (f) => (f && f.persona && (f.persona.avatar_url_medium || f.persona.avatar_url)) || '';
-  const hrs = (m) => (m ? (m >= 6000 ? Math.round(m / 60) + '' : (m / 60).toFixed(1)) : '0');
+  const hrs = (m) => (m ? (m >= 6000 ? Math.round(m / 60) + '' : Math.max(m / 60, 0.1).toFixed(1)) : '0');
 
   function ago(rt) {
     const d = new Date(rt * 1000), now = new Date();
@@ -278,7 +278,7 @@
     else if (type === 'c2' || type === 's5') { tag = S.invite; pic = friendPic(friend) || pics[0]; }
     else if (type === 's8') {
       const it = storeItem(o, app), b = it && quiet('price', () => it.GetBestPurchaseOption());
-      tag = b && b.discount_pct ? '−' + b.discount_pct + '%' : S.sale.toUpperCase();
+      tag = b && b.discount_pct ? '−' + b.discount_pct + '%' : S.sale.toLocaleUpperCase(locale);
       title = appName(o, app) || title; sub = b && b.discount_pct ? b.formatted_final_price : lines.filter((l) => l !== title).join(' · ');
     } else {
       app = app || get('appid') || get('gameid') || 0;
@@ -432,7 +432,7 @@
     const days = new Map();
     for (const x of list) { const k = dayKey(x.at); if (!days.has(k)) days.set(k, []); days.get(k).push(x); }
     const hour = (x) => x.at.getHours() + x.at.getMinutes() / 60;
-    const from = Math.floor(Math.min(...list.map(hour)) / 2) * 2;
+    const from = Math.min(Math.floor(Math.min(...list.map(hour)) / 2) * 2, 18); // six hours at least, none past 24:00
     const to = Math.max(from + 6, Math.min(24, Math.ceil(Math.max(...list.map((x) => hour(x) + x.ms / 3600000)) / 2) * 2));
     const at = (h) => ((h - from) / (to - from)) * 100;
     const ruler = [];
@@ -791,7 +791,7 @@
     const voice = !!quiet('voice', () => view.BVoiceActive());
     const name = f.primary_display_name || f.display_name || '';
     const status = game ? '' : (f.localized_online_status || '');
-    const key = [f.accountid, name, appid, game, rich, url, !!canInvite, status, voice, storeItem(o, appid || 0) ? 1 : 0].join('|');
+    const key = [f.accountid, name, appid, game, rich, url, !!canInvite, String(lobby), status, voice, storeItem(o, appid || 0) ? 1 : 0].join('|');
     if (head && head.dataset.key === key && head.nextElementSibling === dialogs) return;
     const press = (sel) => { const live = dlg.querySelector('[data-activechat=true] ' + sel); if (live) live.click(); };
     const menu = (e) => {

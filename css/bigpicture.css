@@ -206,7 +206,6 @@ html.dr-bpm-view body {
 
 /* ═══════════ LAYOUT - Big Picture game page board: the name as text ═══════════ */
 html.dr-title-on body.GamepadUIPopupWindowBody .Header .TopCapsule .TitleImageContainer { display: none !important; }
-body.GamepadUIPopupWindowBody .Header .TopCapsule .HeaderBackgroundImage img { filter: saturate(.55); }
 body.GamepadUIPopupWindowBody .Header .TopCapsule .TopGradient { background: linear-gradient(0deg, var(--dr-bg), transparent) !important; top: auto !important; bottom: 0 !important; height: 60% !important; }
 body.GamepadUIPopupWindowBody #dr-title {
   position: absolute;

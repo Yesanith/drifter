@@ -153,9 +153,10 @@
     }
     builtAt = Date.now();
     document.documentElement.classList.add('dr-hrs');
+    document.documentElement.style.setProperty('--dr-hrs-label', '"' + L.hrs + '"');
     return byName;
   }
-  const fmtHours = (mins) => (mins ? (mins / 60 >= 100 ? Math.round(mins / 60) + '' : (mins / 60).toFixed(1)) : '');
+  const fmtHours = (mins) => (mins ? (mins / 60 >= 100 ? Math.round(mins / 60) + '' : Math.max(mins / 60, 0.1).toFixed(1)) : '');
 
   function tagRows() {
     try { tagRowsInner(); } catch (e) { window.__drifterErr = String(e && e.stack || e).slice(0, 300); }
@@ -179,9 +180,9 @@
     try { return /^tr/.test(window.opener.LocalizationManager.m_rgLocalesToUse[0]) && 'turkish'; } catch (e) { return ''; }
   })() || 'english';
   const T = {
-    turkish: { last: 'SON OYNANAN', open: 'OYUN SAYFASI →', play: 'OYNA', install: 'YÜKLE', playtime: 'OYNAMA SÜRESİ', lastPlayed: 'SON OYNAMA', ach: 'BAŞARIMLAR', two: 'SON 2 HAFTA', recent: 'SON AKTİVİTE', library: 'KÜTÜPHANE', never: 'HİÇ', today: 'BUGÜN', yesterday: 'DÜN', daysAgo: (n) => n + ' GÜN ÖNCE', h: ' S', installed: 'YÜKLÜ', downloads: 'İndirmeler', back: 'Geri', forward: 'İleri',
+    turkish: { last: 'SON OYNANAN', open: 'OYUN SAYFASI →', play: 'OYNA', install: 'YÜKLE', playtime: 'OYNAMA SÜRESİ', lastPlayed: 'SON OYNAMA', ach: 'BAŞARIMLAR', two: 'SON 2 HAFTA', recent: 'SON AKTİVİTE', library: 'KÜTÜPHANE', never: 'HİÇ', today: 'BUGÜN', yesterday: 'DÜN', daysAgo: (n) => n + ' GÜN ÖNCE', h: ' SA', hrs: 'SAAT', installed: 'YÜKLÜ', downloads: 'İndirmeler', back: 'Geri', forward: 'İleri',
       famFrom: 'KÜTÜPHANE', fam: 'AİLE', famMine: 'SENİN', famUsed: 'KULLANAN', famBy: 'PAYLAŞAN', famCopies: (n) => 'AİLE · ' + n + ' KOPYA' },
-    english: { last: 'LAST PLAYED', open: 'OPEN GAME PAGE →', play: 'PLAY', install: 'INSTALL', playtime: 'PLAYTIME', lastPlayed: 'LAST PLAYED', ach: 'ACHIEVEMENTS', two: 'LAST 2 WEEKS', recent: 'RECENT_ACTIVITY', library: 'LIBRARY', never: 'NEVER', today: 'TODAY', yesterday: 'YESTERDAY', daysAgo: (n) => n + ' DAYS AGO', h: ' H', installed: 'INSTALLED', downloads: 'Downloads', back: 'Back', forward: 'Forward',
+    english: { last: 'LAST PLAYED', open: 'OPEN GAME PAGE →', play: 'PLAY', install: 'INSTALL', playtime: 'PLAYTIME', lastPlayed: 'LAST PLAYED', ach: 'ACHIEVEMENTS', two: 'LAST 2 WEEKS', recent: 'RECENT_ACTIVITY', library: 'LIBRARY', never: 'NEVER', today: 'TODAY', yesterday: 'YESTERDAY', daysAgo: (n) => n + ' DAYS AGO', h: ' H', hrs: 'HRS', installed: 'INSTALLED', downloads: 'Downloads', back: 'Back', forward: 'Forward',
       famFrom: 'LIBRARY', fam: 'FAMILY', famMine: 'YOURS', famUsed: 'IN USE BY', famBy: 'SHARED BY', famCopies: (n) => 'FAMILY · ' + n + ' COPIES' }
   };
   const L = T[LANG] || T.english;
@@ -197,11 +198,14 @@
   const hoursOf = (app) => { const m = app.minutes_playtime_forever || 0; return m ? fmtHours(m) + L.h : '-'; };
   function whenOf(rt) {
     if (!rt) return L.never;
-    const days = Math.floor((Date.now() / 1000 - rt) / 86400);
+    // calendar days: last night is yesterday, not today
+    const day = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const days = Math.round((day(new Date()) - day(new Date(rt * 1000))) / 86400000);
     if (days <= 0) return L.today;
     if (days === 1) return L.yesterday;
     if (days < 30) return L.daysAgo(days);
-    return new Date(rt * 1000).toLocaleDateString(LANG === 'turkish' ? 'tr-TR' : undefined, { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase();
+    const locale = LANG === 'turkish' ? 'tr-TR' : undefined;
+    return new Date(rt * 1000).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' }).toLocaleUpperCase(locale);
   }
   function achOf(o, id) {
     try {
@@ -254,7 +258,9 @@
     const games = recentGames(o, 17);
     if (!games.length) return;
     const app = games[0];
-    const key = games.map((g) => g.appid + ':' + (g.minutes_playtime_forever || 0)).join(',');
+    const ach = achOf(o, app.appid);
+    const achText = ach ? (ach.unlocked != null ? ach.unlocked : Math.round((ach.percentage || 0) * ach.total / 100)) + '/' + ach.total : '-';
+    const key = [app.installed ? 1 : 0, achText, whenOf(app.rt_last_time_played)].concat(games.map((g) => g.appid + ':' + (g.minutes_playtime_forever || 0))).join(',');
     let box = host.querySelector(':scope > #dr-home');
     if (box && box.dataset.key === key) return;
     if (!box) { box = el('section'); box.id = 'dr-home'; host.insertBefore(box, host.firstChild); }
@@ -289,11 +295,10 @@
     head.append(left, actions);
 
     const stats = el('div', 'dr-stats');
-    const ach = achOf(o, app.appid);
     const cells = [
       [L.playtime, hoursOf(app)],
       [L.lastPlayed, whenOf(app.rt_last_time_played)],
-      [L.ach, ach ? (ach.unlocked != null ? ach.unlocked : Math.round((ach.percentage || 0) * ach.total / 100)) + '/' + ach.total : '-'],
+      [L.ach, achText],
       [L.two, app.minutes_playtime_last_two_weeks ? fmtHours(app.minutes_playtime_last_two_weeks) + L.h : '-']
     ];
     for (const [k, v] of cells) {
@@ -406,6 +411,8 @@
     if (!bar) return;
     const texts = [...document.querySelectorAll('.MainPanel .LinksSection .LinkInner .Text')].filter((e) => e.textContent.trim());
     const name = bar.querySelector('.PlayBarGameName'), ends = bar.querySelector('.RightControls');
+    // shown in capitals: a Turkish Steam would write "FİREWATCH"
+    if (name && name.lang !== 'en') name.lang = 'en';
     let nav = bar.querySelector(':scope > .dr-links');
     if (!name || !ends || !texts.length) { if (nav) nav.remove(); return; }
     const key = texts.map((e) => e.textContent.trim()).join('|');

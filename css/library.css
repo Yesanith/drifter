@@ -607,7 +607,7 @@ body.DesktopUI :not(img) { border-radius: 0 !important; }
 }
 html.dr-hrs .SectionHeaderContent { position: relative; padding-right: 44px; }
 html.dr-hrs .SectionHeaderContent::after {
-  content: "HRS";
+  content: var(--dr-hrs-label, "HRS");
   position: absolute;
   right: 10px;
   top: 50%;

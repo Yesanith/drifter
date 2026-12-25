@@ -6,4 +6,8 @@ html body .avatarHolder.avatarHolder img,
 html body .currentUserAvatar.currentUserAvatar,
 html body .currentUserAvatar.currentUserAvatar img,
 html body .Avatar.Avatar img,
-html body .AvatarContainer.AvatarContainer img { border-radius: 50% !important; }
+html body .AvatarContainer.AvatarContainer img,
+html.dr-chat-on .chatHistory .ChatSpeaker .speakerAvatar.speakerAvatar,
+html.dr-chat-on .chatHistory .ChatSpeaker .speakerAvatar.speakerAvatar > img.avatar,
+#dr-lanes .dr-person .pic,
+#dr-s-mini .pals img { border-radius: 50% !important; }
