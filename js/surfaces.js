@@ -96,6 +96,8 @@
   }
   const friendName = (f) => (f && (f.display_name || (f.persona && f.persona.m_strPlayerName))) || '';
   const friendPic = (f) => (f && f.persona && (f.persona.avatar_url_medium || f.persona.avatar_url)) || '';
+  // the large picture first (184 px), for places wider than Steam's 64 px one
+  const friendPicBig = (f) => { const p = friendPic(f); return [f && f.persona && f.persona.avatar_url_full, /_medium\./.test(p) && p.replace('_medium.', '_full.'), p]; };
   const hrs = (m) => (m ? (m >= 6000 ? Math.round(m / 60) + '' : Math.max(m / 60, 0.1).toFixed(1)) : '0');
 
   function ago(rt) {
@@ -230,6 +232,8 @@
   const lanesSoon = () => { clearTimeout(laneT); laneT = setTimeout(() => quiet('lanes', lanes), 0); };
 
   /* ═══════════ pop-ups: posters ═══════════ */
+  // with game art: the art across the pop-up, the text on a strip below;
+  // without: the picture as a square on the left, name and text beside it
   const PW = 340, PH = 132, STEAM_W = 283;
 
   // Steam lines its pop-ups up from a list it keeps: the record for this window
@@ -272,9 +276,9 @@
       if (own) app = own.appid;
       tag = S.playing; title = game; sub = friendName(friend) || lines[0] || ''; pic = friendPic(friend) || pics[0];
     } else if (type === 'c4') { tag = S.online; title = friendName(friend) || lines[0] || ''; sub = lines.slice(1).join(' '); pic = friendPic(friend) || pics[0]; }
-    else if (type === 'c8' || type === 'c9') { tag = S.message; title = lines.slice(1).join(' ') || lines[0]; sub = lines[0]; pic = friendPic(friend) || pics[0]; }
+    else if (type === 'c8' || type === 'c9') { tag = S.message; title = lines.slice(1).join(type === 'c9' ? ': ' : ' ') || lines[0]; sub = lines[0]; pic = friendPic(friend) || pics[0]; }
     else if (type === 'c1') { tag = S.ready; app = get('appid') || 0; title = appName(o, app) || lines[1] || lines[0]; sub = lines.filter((l) => l !== title).join(' · '); }
-    else if (type === 'c5') { tag = S.ach; app = get('appid') || 0; pic = pics[0]; title = lines[0]; sub = lines.slice(1).join(' · '); }
+    else if (type === 'c5') { tag = S.ach; pic = pics[0]; title = lines[0]; sub = lines.slice(1).join(' · '); }
     else if (type === 'c2' || type === 's5') { tag = S.invite; pic = friendPic(friend) || pics[0]; }
     else if (type === 's8') {
       const it = storeItem(o, app), b = it && quiet('price', () => it.GetBestPurchaseOption());
@@ -289,10 +293,24 @@
 
     const box = el('div');
     box.id = 'dr-poster';
-    if (app) box.append(setImg(el('img', 'art'), wideArt(o, app)));
-    else if (pic) { box.classList.add('noart'); box.append(setImg(el('img', 'art'), [pic])); } else box.classList.add('noart');
-    if (tag) box.append(el('span', 'tag', tag));
-    box.append(el('div', 'txt', el('b', null, title), el('span', null, pic && setImg(el('img'), [pic]), el('span', null, sub))), el('i', 'bar'));
+    if (app) {
+      box.append(setImg(el('img', 'art'), wideArt(o, app)));
+      if (tag) box.append(el('span', 'tag', tag));
+      box.append(el('div', 'txt', el('b', null, title), el('span', null, pic && setImg(el('img'), [pic]), el('span', null, sub))));
+    } else {
+      // a message or a game is the text and the friend the name; elsewhere the title is the name
+      const said = type === 'c3' || type === 'c8' || type === 'c9' || type === 'c2' || type === 's5';
+      const name = el('b', null, said ? sub : title);
+      if (friend) name.lang = ''; // names keep a plain capital I in Turkish too
+      box.classList.add('noart');
+      if (pic) {
+        const img = el('img', 'art');
+        img.onload = () => img.classList.toggle('small', img.naturalWidth < 100); // icons are not blown up
+        box.append(setImg(img, [...friendPicBig(friend), pic]));
+      }
+      box.append(el('div', 'side', el('div', 'who', name, tag && el('span', null, tag)), el('p', null, said ? title : sub)));
+    }
+    box.append(el('i', 'bar'));
     box.style.setProperty('--dr-life', (n.nToastDurationMS || 5000) + 'ms');
     pop.parentElement.append(box);
     root.classList.add('dr-toast');
