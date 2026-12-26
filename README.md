@@ -50,6 +50,10 @@ Drifter is in Millennium's theme library.
 2. Find **Drifter** in the [theme library](https://steambrew.app/themes) and install it from there.
 3. Choose **Drifter** under Themes in Millennium's settings, and reload Steam if it asks.
 
+## Community
+
+Join the [Drifter Discord server](https://discord.gg/hVf8mFUQDZ) to get help, report bugs, suggest ideas and see updates.
+
 ## License
 
 [MIT](LICENSE). Drifter is a fan project, not affiliated with Valve or Millennium. Game art in the screenshots belongs to its owners.
