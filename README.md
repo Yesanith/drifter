@@ -4,6 +4,10 @@ A Steam theme for [Millennium](https://steambrew.app). Black ground, thin lines,
 
 > **Still in progress.** Drifter works, but it is not finished: some windows are still waiting for their own design. A roadmap will be added soon.
 
+[![Join the Discord](images/discord.svg)](https://discord.gg/hVf8mFUQDZ)
+
+Get help, report bugs, suggest ideas and see updates.
+
 ## Screenshots
 
 **Library home**
@@ -49,10 +53,6 @@ Drifter is in Millennium's theme library.
 1. Install [Millennium](https://steambrew.app).
 2. Find **Drifter** in the [theme library](https://steambrew.app/themes) and install it from there.
 3. Choose **Drifter** under Themes in Millennium's settings, and reload Steam if it asks.
-
-## Community
-
-Join the [Drifter Discord server](https://discord.gg/hVf8mFUQDZ) to get help, report bugs, suggest ideas and see updates.
 
 ## License
 
