@@ -157,7 +157,7 @@
   },
   "Patches": [
     {
-      "MatchRegexString": "^Steam$",
+      "MatchRegexString": "^(?!https?:)",
       "TargetCss": "css/base.css"
     },
     {
@@ -165,7 +165,7 @@
       "TargetCss": "css/library.css"
     },
     {
-      "MatchRegexString": "^Steam$",
+      "MatchRegexString": "^(?!https?:)",
       "TargetCss": "css/surfaces.css"
     },
     {

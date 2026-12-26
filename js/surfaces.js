@@ -641,10 +641,92 @@
   }
 
   /* ═══════════ Millennium's themes page: a workbench ═══════════ */
+  // the preview is the library home itself, drawn at its real sizes and scaled down as a
+  // whole; the names, sections and news are read from the library behind this page
+  function libraryPreview(o, H, games, saved) {
+    const yes = (c) => saved[c] === 'yes', L = H.L, app = games[0];
+    const words = (e) => ((e && e.textContent) || '').trim();
+    const all = (q) => [...document.querySelectorAll(q)].filter((e) => !e.closest('#dr-s-mil'));
+    // Steam's tabs hold their menus too: the label is the first text in them
+    const label = (e) => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.nodeValue.trim()) return n.nodeValue.trim(); return ''; };
+    const thumb = (src) => el('span', 'ico', src && setImg(el('img'), [src]));
+    const row = (src, name, h) => el('div', 'row', thumb(src), el('span', 'nm', name), el('span', 'hr', h));
+    const sect = (name, n) => el('div', 'sec', el('i'), el('span', null, name), el('em', null, n), el('s'), el('span', 'hr', L.hrs));
+
+    const live = all('.ReactVirtualized__Grid__innerScrollContainer').find((e) => e.querySelector('.GameListEntryContainer'));
+    let rows = live ? [...live.children].sort((a, b) => parseFloat(a.style.top) - parseFloat(b.style.top)).map((r) => {
+      const g = r.querySelector('.GameListEntryContainer');
+      if (g) { const pic = g.querySelector('img'); return row(pic && pic.src, words(g.lastElementChild), g.dataset.drHrs || ''); }
+      const s = r.querySelector('span'), n = s && s.nextElementSibling;
+      return s && sect(words(s), words(n));
+    }).filter(Boolean) : [];
+    if (!rows.length) rows = [sect(L.last, '(' + games.length + ')'), ...games.map((a) => row(a.icon_hash && '/assets/' + a.appid + '/' + a.icon_hash + '.jpg', a.display_name, H.hoursOf(a).replace(L.h, '')))];
+
+    // Steam's own icons, copied from the bars around this page
+    const copy = (s) => { if (!s) return null; const k = s.cloneNode(true); k.removeAttribute('style'); return k; };
+    const homeLink = all('.GameListHomeAndSearch a[href="/library/home"]')[0], bar = homeLink && homeLink.parentElement.parentElement;
+    const kind = bar && bar.nextElementSibling;
+    const search = all('.SearchInput')[0], filter = search && search.parentElement.querySelector(':scope > :not(.SearchInput) svg');
+    const menu = all('.RootMenuButton').map(label).filter(Boolean), tabs = all('.SuperNavMenu .MenuButton').map(label).filter(Boolean);
+    const me = all('.TopBar img').map((i) => i.src).find((s) => /avatar/i.test(s));
+    const news = all('.PartnerEventRowCapsule.Panel').slice(0, 4).map((c) => {
+      const kids = [...c.children], at = kids.findIndex((k) => k.querySelector('img')), pic = at >= 0 && kids[at].querySelector('img');
+      const game = c.querySelector('.GameIconAndName'), own = game && game.querySelector('img');
+      return pic && el('div', 'card', el('div', 'when', words(c.querySelector('.EventTime'))), setImg(el('img', game ? 'tall' : ''), [pic.src]),
+        el('div', 'ttl', words(kids[at + 1])), game && el('div', 'gm', own && setImg(el('img'), [own.src]), el('span', null, words(game))));
+    }).filter(Boolean);
+    const stat = (k, v) => el('div', null, el('span', 'k', k), el('span', 'v', v));
+    const two = app && app.minutes_playtime_last_two_weeks;
+    const foot = [['.BottomBar .AddGameButton', '.Text'], ['.BottomBar .DownloadStatusContent', '.Queue'], ['.BottomBar .FriendsButton', '.Text']]
+      .map(([q, t]) => { const e = all(q)[0]; return el('span', null, e && copy(e.querySelector('svg')), words(e && e.querySelector(t))); });
+
+    const newsRow = () => (news.length ? [el('div', 'cap2', words(all('.UpdatesContainer .HeaderPageControls .Name')[0])), el('div', 'news', ...news)] : []);
+    const banner = () => [
+      el('div', 'hero', setImg(el('img'), H.heroUrls(app))),
+      el('div', 'head', el('div', null, el('div', 'kick', '// ' + L.last + ' · ' + L.open), el('div', 'ttl', app.display_name)), el('span', 'play', '▶ ' + (app.installed ? L.play : L.install)), el('span', 'more', '≡')),
+      el('div', 'stats', stat(L.playtime, H.hoursOf(app)), stat(L.lastPlayed, H.whenOf(app.rt_last_time_played)), stat(L.ach, H.achText(o, app.appid)), stat(L.two, two ? H.hoursOf({ minutes_playtime_forever: two }) : '-')),
+      el('div', 'cap2', L.recent),
+      el('div', 'cov', ...games.slice(1, 8).map((a) => el('div', 'card', setImg(el('img'), H.portraitUrls(o, a)), el('div', 'nm', a.display_name), el('div', 'hr', H.hoursOf(a))))),
+      ...newsRow()
+    ];
+    // without the banner Steam's own home shows: the news, the last games with the first one wide, then the next shelf
+    const steamHome = () => {
+      const shelves = all('.ShowcaseOuter'), title = (s) => words(s && s.querySelector('.DialogDropDown_CurrentDisplay'));
+      // the banner hides Steam's shelf of last games (css/library.css); without it that shelf is the first
+      const last = shelves.find((s) => getComputedStyle(s).display === 'none') || shelves[0], next = shelves.find((s) => s !== last);
+      const pics = next ? [...new Set([...next.querySelectorAll('.LibraryItemBox img')].map((i) => i.src))].filter(Boolean).slice(0, 5) : [];
+      return [
+        ...newsRow(),
+        el('div', 'cap2', title(last) || L.recent),
+        el('div', 'last', ...games.slice(0, 5).map((a, i) => el('div', i ? '' : 'wide', el('div', 'when', H.whenOf(a.rt_last_time_played)),
+          setImg(el('img'), i ? H.portraitUrls(o, a) : [...capsuleArt(o, a.appid).slice(1)]), !i && el('div', 'tm', el('span', 'k', L.playtime), el('span', null, H.hoursOf(a)))))),
+        ...(pics.length ? [el('div', 'cap2', title(next)), el('div', 'last big', ...pics.map((u) => setImg(el('img'), [u])))] : [])
+      ];
+    };
+
+    const lib = el('div', 'lib',
+      el('div', 'top', el('div', 'menu', ...menu.map((t) => el('span', null, t))), ...tabs.map((t, i) => el('span', 'tab' + (i === 1 ? ' on' : ''), '[0' + (i + 1) + '] ' + t)), el('span', 'me', el('span', 'bx', copy(all('.TitleBarControls .AnnouncementsButton svg')[0])), el('span', 'bx', icon('<path d="M4 14h12l-1.6-2.4V8a4.4 4.4 0 0 0-8.8 0v3.6zM8.5 16.5h3" fill="currentColor"/>')), el('span', 'bx', me && setImg(el('img'), [me]), tabs[3] || ''), el('span', 'bx', icon('<path d="M3 4.5h14v9H3zM7.5 16.5h5"/>')))),
+      el('div', 'side',
+        el('div', 'nav', el('span', 'ar', icon('<path d="M16 10H4M9 5l-5 5 5 5"/>')), el('span', 'ar off', icon('<path d="M4 10h12M11 5l5 5-5 5"/>')), el('span', 'hm', words(homeLink) || L.library), el('span', 'gr', el('i'), el('i'), el('i'), el('i'))),
+        kind && el('div', 'kind', el('span', 'dd', el('span', null, label(kind)), copy(kind.querySelector('svg'))), icon('<circle cx="10" cy="10" r="7"/><path d="M10 6v4.5h3"/>'), icon('<circle cx="10" cy="10" r="7"/><path d="M8.5 7l4.5 3-4.5 3z" fill="currentColor"/>')),
+        el('div', 'find', el('span', null, all('.SearchInput input').map((e) => e.placeholder).find(Boolean) || (TR ? 'İsme göre ara' : 'Search by name')), copy(filter)),
+        el('div', 'rows', ...rows)),
+      el('div', 'home',
+        ...(yes('Home banner') && app ? banner() : steamHome())),
+      el('div', 'foot', ...foot));
+    const view = el('div', 'mini' + (yes('Monochrome artwork') ? ' grey' : '') + (yes('Mono labels') ? '' : ' plain') + (yes('Game list icons') ? '' : ' noicons') + (yes('Round avatars') ? ' round' : '') + ' ' + String(saved.Density || 'Default').toLowerCase(), lib);
+    view.setAttribute('aria-hidden', 'true');
+    new ResizeObserver(() => { if (view.clientWidth) lib.style.zoom = view.clientWidth / 1600; }).observe(view);
+    return view;
+  }
+
   const mil = { data: null, colors: null, asked: false, changed: false };
   const ACCENTS = ['#C6F432', '#FF5C39', '#4DD7FA', '#F2F2F2', '#FFB627', '#FF7AC6'];
   function millennium() {
     const page = document.querySelector('.MillenniumSettings [role=tabpanel][id$="/themes_Content"] .DialogBody');
+    // Millennium's sections share one container: leave it when another section opens
+    const old = document.getElementById('dr-s-mil');
+    if (old && old.parentElement !== page) old.remove();
     if (!page) return;
     const o = shared();
     const M = o && o.Millennium;
@@ -662,7 +744,7 @@
     const saved = (core.conditionals && core.conditionals[name]) || {};
     const accent = ((mil.colors || []).find((c) => c.color === '--dr-accent') || {}).hex || '#C6F432';
     const vals = Object.keys(conds).map((c) => saved[c]);
-    const key = JSON.stringify([vals, accent, mil.changed]);
+    const key = JSON.stringify([vals, accent, mil.changed, !!document.querySelector('.GameListEntryContainer'), !!document.querySelector('.PartnerEventRowCapsule')]);
     let box = page.querySelector(':scope > #dr-s-mil');
     if (box && box.dataset.key === key) return;
     if (!box) { box = el('div'); box.id = 'dr-s-mil'; page.append(box); }
@@ -683,14 +765,11 @@
     }).catch((e) => { window.__drSurfErr = 'colour: ' + e; });
 
     const yes = (c) => saved[c] === 'yes';
-    const games = (o.appStore.allApps || []).filter((a) => a && a.rt_last_time_played && a.app_type === 1).sort((a, b) => b.rt_last_time_played - a.rt_last_time_played).slice(0, 13);
-    const cover = (a) => setImg(el('img'), ['/assets/' + a.appid + '/library_600x900.jpg', CDN(a.appid) + '/library_600x900.jpg', CDN(a.appid) + '/header.jpg']);
-    const grey = yes('Monochrome artwork') ? ' grey' : '';
-    const view = el('div', 'mini' + grey + (yes('Mono labels') ? ' mono' : '') + ' ' + String(saved.Density || 'Default').toLowerCase(),
-      el('div', 'top', el('span'), el('span'), el('span', 'on'), el('span')),
-      el('div', 'side', ...games.slice(0, 12).map((a) => el('span', null, yes('Game list icons') && el('i'), a.display_name))),
-      el('div', 'main', yes('Home banner') && games[0] && el('div', 'ban', setImg(el('img'), wideArt(o, games[0].appid)), el('b', null, games[0].display_name), el('i')), el('div', 'cov', ...games.slice(1).map(cover))));
-    view.lang = 'en';
+    const H = window.__drHome;
+    if (!H) { setTimeout(again, 500); delete box.dataset.key; return; }
+    const games = H.recentGames(o, 17);
+    const cover = (a) => setImg(el('img'), H.portraitUrls(o, a));
+    const view = libraryPreview(o, H, games, saved);
     const pics = {
       'Monochrome artwork': () => el('span', 'pc grey', ...games.slice(0, 3).map(cover)), 'Mono labels': () => el('span', 'pc aa', el('b', null, 'AA'), el('span', null, 'Aa')),
       'Game list icons': () => el('span', 'pc rows', ...[62, 44, 54].map((w) => { const s = el('s'); s.style.width = w + 'px'; return el('span', null, el('i'), s); })),

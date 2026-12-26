@@ -340,7 +340,7 @@
     box-shadow: none !important;
     transform: scale(.64);
   }
-  & .Toggle.On .ToggleSwitch { background: var(--dr-accent-ink) !important; }
+  & .Toggle.On .ToggleSwitch { background: var(--dr-accent-ink) !important; transform: translate(16px) scale(.64); }
   & .Toggle.Disabled { opacity: .45; }
 }
 

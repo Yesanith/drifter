@@ -317,6 +317,7 @@
       return e && e.total > 0 ? e : null;
     } catch (e) { return null; }
   }
+  const achText = (o, id) => { const a = achOf(o, id); return a ? (a.unlocked != null ? a.unlocked : Math.round((a.percentage || 0) * a.total / 100)) + '/' + a.total : '-'; };
   const CDN = (id) => 'https://shared.steamstatic.com/store_item_assets/steam/apps/' + id;
   function setImg(img, urls) {
     let i = 0;
@@ -351,6 +352,9 @@
       .slice(0, n);
   }
 
+  // the preview on the theme's settings page (js/surfaces.js) shows the same home
+  window.__drHome = { L, recentGames, hoursOf, whenOf, achText, portraitUrls, heroUrls };
+
   // the home header: banner, title, play, stats strip, recent grid
   // switches are CSS files: a switch turned off sets a variable the script reads
   const isOff = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() === 'off';
@@ -362,9 +366,7 @@
     const games = recentGames(o, 17);
     if (!games.length) return;
     const app = games[0];
-    const ach = achOf(o, app.appid);
-    const achText = ach ? (ach.unlocked != null ? ach.unlocked : Math.round((ach.percentage || 0) * ach.total / 100)) + '/' + ach.total : '-';
-    const key = [app.installed ? 1 : 0, achText, whenOf(app.rt_last_time_played)].concat(games.map((g) => g.appid + ':' + (g.minutes_playtime_forever || 0))).join(',');
+    const key = [app.installed ? 1 : 0, achText(o, app.appid), whenOf(app.rt_last_time_played)].concat(games.map((g) => g.appid + ':' + (g.minutes_playtime_forever || 0))).join(',');
     let box = host.querySelector(':scope > #dr-home');
     if (box && box.dataset.key === key) return;
     if (!box) { box = el('section'); box.id = 'dr-home'; host.insertBefore(box, host.firstChild); }
@@ -402,7 +404,7 @@
     const cells = [
       [L.playtime, hoursOf(app)],
       [L.lastPlayed, whenOf(app.rt_last_time_played)],
-      [L.ach, achText],
+      [L.ach, achText(o, app.appid)],
       [L.two, app.minutes_playtime_last_two_weeks ? fmtHours(app.minutes_playtime_last_two_weeks) + L.h : '-']
     ];
     for (const [k, v] of cells) {
