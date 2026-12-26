@@ -1,4 +1,4 @@
-# Drifter
+![Drifter, a Steam theme for Millennium](images/header.png)
 
 A Steam theme for [Millennium](https://steambrew.app). Black ground, thin lines, square corners, monospace labels and one lime accent. It changes the layout of several Steam windows as well as the colours.
 
@@ -26,8 +26,8 @@ Get help, report bugs, suggest ideas and see updates.
 
 - **Library:** your last played game as a banner, with playtime, achievements, recent games and news below. The game list shows hours played.
 - **Game pages:** the game's name in large text, and one play bar that also holds the store, guide and support links.
-- **Chat:** open chats as a strip of avatars, your friend's current game as the header, and messages in columns.
-- **Notifications:** the bell menu sorted into lanes, and pop-ups drawn as posters.
+- **Chat:** numbered tabs on top and messages on a dot grid. Beside them, your friend's picture and current game, or a group's channels, voice chat and members.
+- **Notifications:** the bell menu sorted into lanes, game pop-ups drawn as posters, and message pop-ups built around your friend's picture.
 - **Small Mode:** a compact launcher. Type to find a game and press Enter to play it.
 - **Other windows:** downloads, game properties, recordings, game servers, settings and menus.
 - **Store and Big Picture:** the same colours and type.
@@ -44,7 +44,6 @@ In Steam's top menu choose **View > Small Mode**. To go back, choose **View > La
 - Another pass over Big Picture
 - The in-game overlay
 - The sign-in window
-- Group chats with several channels (also chat boxes looks a bit weird will also work on that.)
 
 ## Install
 

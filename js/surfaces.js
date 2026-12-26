@@ -809,16 +809,18 @@
     );
   }
 
-  /* ═══════════ chat: avatars down the side, the game as the header, messages as a script ═══════════ */
-  const C = TR ? { play: 'Oynuyor:', join: 'OYUNA KATIL', invite: 'OYUNA DAVET ET', call: 'Sesli sohbet', add: 'Grup sohbeti oluştur', more: 'Diğer seçenekler', fresh: 'Arkadaş listesini aç', write: 'Bir mesaj yaz', you: 'sen', send: 'GÖNDER', of: (a, b) => b + ' kişiden ' + a + ' çevrimiçi', unread: 'okunmamış' }
-    : { play: 'Playing', join: 'JOIN GAME', invite: 'INVITE TO GAME', call: 'Voice chat', add: 'Make a group chat', more: 'More', fresh: 'Open the friends list', write: 'Write a message', you: 'you', send: 'SEND', of: (a, b) => a + ' of ' + b + ' online', unread: 'unread' };
-  const icon = (d) => { const t = document.createElement('template'); t.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' + d + '</svg>'; return t.content.firstChild; };
+  /* ═══════════ chat: numbered tabs on top, who it is on the left, messages on a dot grid ═══════════ */
+  const C = TR ? { play: 'Oynuyor:', join: 'OYUNA KATIL', invite: 'OYUNA DAVET ET', call: 'Sesli sohbet', add: 'Grup sohbeti oluştur', more: 'Diğer seçenekler', fresh: 'Arkadaş listesini aç', write: 'Bir mesaj yaz', you: 'sen', send: 'GÖNDER', voice: 'SESLİ SOHBET BAŞLAT', leave: 'AYRIL', channels: 'Kanallar', room: 'Sesli', unread: 'okunmamış' }
+    : { play: 'Playing', join: 'JOIN GAME', invite: 'INVITE TO GAME', call: 'Voice chat', add: 'Make a group chat', more: 'More', fresh: 'Open the friends list', write: 'Write a message', you: 'you', send: 'SEND', voice: 'START VOICE CHAT', leave: 'LEAVE', channels: 'Channels', room: 'Voice', unread: 'unread' };
+  const icon = (d) => { const t = document.createElement('template'); t.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' + d + '</svg>'; return t.content.firstChild; };
   const IC = {
     call: '<path d="M3 8v4M6.5 5v10M10 2.5v15M13.5 6v8M17 8.5v3"/>', plus: '<path d="M10 4v12M4 10h12"/>',
     more: '<path d="M4 10h.1M10 10h.1M16 10h.1" stroke-width="3" stroke-linecap="square"/>',
     add: '<circle cx="8" cy="6.5" r="3"/><path d="M2.5 17c0-3.6 2.4-5.5 5.5-5.5 1.2 0 2.3.3 3.2.9M15 11v6M12 14h6"/>'
   };
+  const BARS = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 26 16\'%3E%3Cpath d=\'M1 6v4M5 3v10M9 0v16M13 4v8M17 1v14M21 5v6M25 3v10\' stroke=\'%23000\' stroke-width=\'2\'/%3E%3C/svg%3E")';
   const ibtn = (cls, d, label, fn) => { const b = btn('ic ' + cls, icon(d), fn); b.title = label; b.setAttribute('aria-label', label); return b; };
+  const mark = (node, key, val) => { if ((node.dataset[key] || '') === val) return; if (val) node.dataset[key] = val; else delete node.dataset[key]; };
 
   function joinUrl(p) {
     // the same address Steam's own "join game" uses; games that need a password go through Steam's menu
@@ -830,28 +832,70 @@
     return '';
   }
 
+  // group chats: the people list starts where the channels end
+  let sideObs = null, sideSeen = '';
+  function stack(win, head) {
+    const nav = win.querySelector('.chatRoomGroupNavColumn');
+    const put = () => {
+      const h = (e) => (e && e.isConnected ? Math.ceil(e.getBoundingClientRect().height) : 0);
+      const top = h(head), low = nav && !nav.matches('.defaultChatOnly') ? h(nav) : 0;
+      const now = top + 'px ' + low + 'px';
+      if (win.dataset.drStack === now) return;
+      win.dataset.drStack = now;
+      win.style.setProperty('--dr-top', top + 'px');
+      win.style.setProperty('--dr-nav', low + 'px');
+    };
+    if (!sideObs) sideObs = new ResizeObserver(() => { if (sideObs.put) sideObs.put(); });
+    sideObs.put = put;
+    if (sideSeen !== nav || sideObs.head !== head) { sideObs.disconnect(); if (nav) sideObs.observe(nav); if (head) sideObs.observe(head); sideSeen = nav; sideObs.head = head; }
+    put();
+  }
+
+  // how long the running call lasts; it ticks only while one is on screen
+  let ticking = 0;
+  function callTime(o, app) {
+    clearTimeout(ticking);
+    const row = document.querySelector('[data-activechat=true] .ActiveVoiceChannel .chatRoomVoiceChannelNameContainer');
+    if (!row) return;
+    const from = quiet('call', () => app.VoiceStore.m_VoiceCallState.m_timeFinishedConnecting) || 0;
+    const ms = Math.max(0, o.performance.now() - from), s = Math.floor(ms / 1000), two = (x) => String(x).padStart(2, '0');
+    mark(row, 'drTime', from ? (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + two(Math.floor(s / 60) % 60) + ':' + two(s % 60) : '');
+    if (from && !document.hidden) ticking = setTimeout(() => quiet('call time', () => callTime(o, app)), 1010 - ms % 1000);
+  }
+
   function chat() {
     const dlg = document.querySelector('.multiChatDialog');
     if (!dlg) return;
     const o = shared(), app = o && o.g_FriendsUIApp;
     const win = dlg.querySelector('[data-activechat=true]'), dialogs = win && win.parentElement;
     const p = win && app && propsUp(win, (x) => x.chatView || x.groupView, 12);
-    if (!p || dialogs.parentElement !== dlg) { root.classList.remove('dr-chat-on'); return; }
-    const group = !!p.groupView, view = p.chatView;
+    // a broadcast watched together keeps Steam's own layout
+    if (!p || dialogs.parentElement !== dlg || (p.groupView && quiet('broadcast', () => { const b = p.groupView.isBroadcastShown; return typeof b === 'function' ? b.call(p.groupView) : b; }))) {
+      root.classList.remove('dr-chat-on', 'dr-chat-group', 'dr-chat-few');
+      document.querySelectorAll('#dr-chat, #dr-chat-new').forEach((e) => e.remove());
+      return;
+    }
+    const group = p.groupView ? quiet('group', () => p.groupView.GetGroup()) : null, view = p.chatView;
     if (!root.classList.contains('dr-chat-on')) {
       root.classList.add('dr-chat-on');
       root.style.setProperty('--dr-you', '"' + C.you + '"');
       root.style.setProperty('--dr-send', '"' + C.send + '"');
+      root.style.setProperty('--dr-leave', '"' + C.leave + '"');
+      root.style.setProperty('--dr-channels', '"' + C.channels + '"');
+      root.style.setProperty('--dr-voice', '"' + C.room + '"');
+      root.style.setProperty('--dr-bars', BARS);
     }
-    root.classList.toggle('dr-chat-group', group);
+    root.classList.toggle('dr-chat-group', !!group);
 
-    // the strip of open chats: unread counts on Steam's own tabs
+    // Steam's own tabs: the name, what is unread and a running call
     for (const t of dlg.querySelectorAll('.ChatTab')) {
-      const tp = propsUp(t, (x) => x.tab && x.selectTab, 8);
-      if (!tp) continue;
+      const tp = propsUp(t, (x) => x.tab && x.selectTab, 8), row = t.querySelector('.ChatTabRow');
+      if (!tp || !row) continue;
       const n = quiet('unread', () => tp.tab.GetUnreadMessageCount()) || 0, name = quiet('tab', () => tp.tab.GetTabName()) || '';
-      const mark = n > 99 ? '99+' : n ? String(n) : '';
-      if ((t.dataset.drN || '') !== mark) { if (mark) t.dataset.drN = mark; else delete t.dataset.drN; }
+      const talk = quiet('tab call', () => tp.tab.IsVoiceActive());
+      mark(t, 'drN', n > 99 ? '99+' : n ? String(n) : '');
+      mark(row, 'drName', name);
+      mark(row, 'drVoice', talk ? '1' : '');
       const label = name + (n ? ', ' + n + ' ' + C.unread : '');
       if (t.title !== label) { t.title = label; t.setAttribute('aria-label', label); }
     }
@@ -859,25 +903,44 @@
     if (tabs && !document.getElementById('dr-chat-new')) {
       const plus = ibtn('', IC.plus, C.fresh, () => openUrl(o, 'steam://open/friends'));
       plus.id = 'dr-chat-new';
-      dlg.append(plus);
+      tabs.append(plus);
+      const strip = tabs.querySelector('.HorizontalMiniSliderScroll');
+      if (strip) strip.addEventListener('wheel', (e) => { if (e.deltaY && !e.deltaX) strip.scrollLeft += e.deltaY; }, { passive: true });
     }
+    // capitals of a name do not follow the language of the window (Turkish i)
+    for (const sp of win.querySelectorAll('.ChatSpeaker:not([lang])')) sp.lang = '';
     for (const ta of win.querySelectorAll('.chatTextarea')) if (ta.placeholder !== C.write) ta.placeholder = C.write;
 
-    let head = document.getElementById('dr-chat');
+    const head = document.getElementById('dr-chat');
+    const press = (sel) => { const live = dlg.querySelector('[data-activechat=true] ' + sel); if (live) live.click(); };
+    const show = (next, key) => {
+      next.id = 'dr-chat';
+      next.dataset.key = key;
+      if (head) head.replaceWith(next); else dlg.append(next);
+      return next;
+    };
+
     if (group) {
-      if (head) head.remove();
-      const st = win.querySelector('.chatRoomHeader'), nums = st && [...st.querySelectorAll('.statMemberStat')];
-      const num = (c) => { const e = nums && nums.find((x) => x.classList.contains(c)); return e ? parseInt(e.textContent, 10) || 0 : 0; };
-      const tag = st && st.querySelector('.chatRoomGroupHeaderTagline');
-      const all = quiet('members', () => p.groupView.GetGroup().memberCountTotal) || num('statMembersTotal');
-      const on = num('statMembersOnline') + num('statMembersInGame');
-      const line = all ? C.of(Math.min(on, all), all) : '';
-      if (tag && tag.dataset.dr !== line) tag.dataset.dr = line;
+      // both lists have room here, so they are open in this window; the saved setting stays as it is
+      quiet('lists', () => {
+        if (p.groupView.isChannelListCollapsed) p.groupView.m_bChannelListCollapsedOverride = false;
+        if (!p.groupView.isMemberListExpanded) p.groupView.m_bMemberListCollapsedOverride = false;
+      });
+      const nav = win.querySelector('.chatRoomGroupNavColumn'), bare = !nav || nav.matches('.defaultChatOnly');
+      const about = group.tagline || '', few = (group.memberCountTotal || 0) <= 10;
+      root.classList.toggle('dr-chat-few', few);
+      const key = ['group', group.GetGroupID(), about, bare].join('|');
+      const box = head && head.dataset.key === key ? head : show(el('div', 'dr-side grp',
+        about ? el('p', null, about) : null,
+        bare ? el('div', 'voice', btn('line', C.voice, () => press('.VoiceToggle'))) : null), key);
+      if (about) box.firstChild.title = about;
+      callTime(o, app);
+      stack(win, box);
       return;
     }
 
     const f = view.chat.chat_partner, ps = f && f.persona;
-    if (!ps) return;
+    if (!ps) { if (head) head.remove(); return; }
     const self = app.FriendStore.self.persona;
     const appid = ps.is_ingame ? ps.m_unGamePlayedAppID : 0;
     const game = ps.is_ingame ? (f.current_game_name || (appid && appName(o, appid)) || '') : '';
@@ -886,30 +949,31 @@
     const lobby = self.m_game_lobby_id && String(self.m_game_lobby_id) !== '0' ? self.m_game_lobby_id : '';
     const canInvite = !url && ps.is_online && self.is_ingame && self.m_unGamePlayedAppID && (lobby || self.connect_string);
     const voice = !!quiet('voice', () => view.BVoiceActive());
-    const name = f.primary_display_name || f.display_name || '';
-    const status = game ? '' : (f.localized_online_status || '');
-    const key = [f.accountid, name, appid, game, rich, url, !!canInvite, String(lobby), status, voice, storeItem(o, appid || 0) ? 1 : 0].join('|');
-    if (head && head.dataset.key === key && head.nextElementSibling === dialogs) return;
-    const press = (sel) => { const live = dlg.querySelector('[data-activechat=true] ' + sel); if (live) live.click(); };
+    const name = f.primary_display_name || f.display_name || '', pic = ps.avatar_url_full || ps.avatar_url_medium || '';
+    const status = game ? S.playing : (f.localized_online_status || '');
+    const key = [f.accountid, name, pic, appid, game, rich, url, !!canInvite, String(lobby), status, voice, storeItem(o, appid || 0) ? 1 : 0].join('|');
+    if (head && head.dataset.key === key) return;
     const menu = (e) => {
       // Steam's own friend menu, from the friend's tab
       const at = dlg.querySelector('.ChatTab.Active .friend') || dlg.querySelector('.ChatTab.Active');
       const r = e.currentTarget.getBoundingClientRect();
       if (at) at.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, view: window, button: 2, clientX: r.left, clientY: r.bottom, screenX: window.screenX + r.left, screenY: window.screenY + r.bottom }));
     };
-    const next = el('div', appid ? 'art' : 'flat',
-      appid ? setImg(el('img'), wideArt(o, appid)) : null,
-      el('div', 'bar',
-        el('div', 'who', el('h1', null, name),
-          game ? el('p', null, C.play + ' ', el('b', null, game), rich && rich !== game ? ' · ' + rich : null) : el('p', null, status)),
-        url ? btn('fill', C.join, () => openUrl(o, url)) : canInvite ? btn('line', C.invite, () => quiet('invite', () => (lobby ? app.FriendStore.InviteToLobby(f, self.m_unGamePlayedAppID, lobby) : app.FriendStore.InviteToGame(f, self.m_unGamePlayedAppID, self.connect_string)))) : null,
+    const act = url ? btn('fill', C.join, () => openUrl(o, url)) : canInvite ? btn('line', C.invite, () => quiet('invite', () => (lobby ? app.FriendStore.InviteToLobby(f, self.m_unGamePlayedAppID, lobby) : app.FriendStore.InviteToGame(f, self.m_unGamePlayedAppID, self.connect_string)))) : null;
+    const face = el('img');
+    face.alt = '';
+    const line = el('div', 'st' + (ps.is_online ? ' on' : ''), el('span', null, status));
+    line.title = status;
+    const played = game || act ? el('div', 'play', appid ? setImg(el('img'), wideArt(o, appid)) : null, game ? el('p', null, game) : null, rich && rich !== game ? el('p', null, rich) : null, act) : null;
+    if (played && game) played.title = game + (rich && rich !== game ? ' · ' + rich : '');
+    show(el('div', 'dr-side one',
+      el('div', 'por' + (ps.is_online ? '' : ' off'), setImg(face, [pic])),
+      el('div', 'who', el('h1', null, name), line),
+      played,
+      el('div', 'acts',
         ibtn(voice ? 'on' : '', IC.call, C.call, () => press('.VoiceToggle')),
-        ibtn('add', IC.add, C.add, () => press('.inviteAnotherFriendButton')),
-        ibtn('', IC.more, C.more, menu)));
-    next.id = 'dr-chat';
-    next.dataset.key = key;
-    if (head) head.replaceWith(next);
-    if (next.nextElementSibling !== dialogs) dlg.insertBefore(next, dialogs);
+        ibtn('', IC.add, C.add, () => press('.inviteAnotherFriendButton')),
+        ibtn('', IC.more, C.more, menu))), key);
     if (appid && !storeItem(o, appid)) askStore(o, appid).then(() => run(), () => {});
   }
 
@@ -943,7 +1007,8 @@
       document.removeEventListener('visibilitychange', later);
       quiet('unhook', () => trayHook && trayHook.Unregister && trayHook.Unregister());
       document.querySelectorAll('[id^=dr-s-], #dr-lanes, #dr-poster, #dr-chat, #dr-chat-new').forEach((e) => e.remove());
-      root.classList.remove('dr-chat-on', 'dr-chat-group');
+      root.classList.remove('dr-chat-on', 'dr-chat-group', 'dr-chat-few');
+      if (sideObs) sideObs.disconnect();
     }
   };
   start();
