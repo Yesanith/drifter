@@ -158,6 +158,18 @@
   "Patches": [
     {
       "MatchRegexString": "^Steam$",
+      "TargetCss": "css/base.css"
+    },
+    {
+      "MatchRegexString": "^Steam$",
+      "TargetCss": "css/library.css"
+    },
+    {
+      "MatchRegexString": "^Steam$",
+      "TargetCss": "css/surfaces.css"
+    },
+    {
+      "MatchRegexString": "^Steam$",
       "TargetJs": "js/library.js"
     },
     {

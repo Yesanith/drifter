@@ -1333,3 +1333,13 @@ html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { disp
   color: var(--dr-muted); cursor: pointer;
 }
 .dr-links button:hover { background: var(--dr-raise); color: var(--dr-text); }
+
+/* "back to top" at the foot of long pages */
+.ScrollToTopButton div {
+  background: var(--dr-panel) !important; border: 1px solid var(--dr-line-strong); border-radius: 0 !important; box-shadow: none !important;
+  font-family: var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-text) !important;
+}
+.ScrollToTopButton div:hover { background: var(--dr-raise) !important; border-color: var(--dr-line-hover); }
+
+/* the award icon under community posts carries its blue in the drawing */
+.MainPanel path[fill="#2A83CF" i] { fill: var(--dr-muted) !important; }

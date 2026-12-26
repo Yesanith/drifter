@@ -5,6 +5,7 @@
 //     (data-dr-bg / data-dr-fg); css/webkit.css paints the marks.
 //  3. The stylesheets: fetched once per session, made quick to match, and shared
 //     by every window (see «styles»). Web pages get none of them.
+//  4. Steam's blue is taken out of Steam's own stylesheets (see «Steam's blue»).
 // Nothing is sent anywhere and nothing is stored.
 (function () {
   if (window.__drifterLoaded) return;
@@ -96,7 +97,11 @@
   function sheets() {
     let hub = window;
     try { if (window.opener && window.opener.document) hub = window.opener; } catch (e) { /* another origin */ }
-    if (!hub.__drSheets) hub.__drSheets = new hub.Function('return ' + sheetStore.toString())()(BASE);
+    if (!hub.__drSheets) {
+      hub.__drSheets = new hub.Function('return ' + sheetStore.toString())()(BASE);
+      // the main window is about to ask for this one: fetch them all together
+      Promise.resolve(hub.__drSheets('library')).catch(() => { /* wear() tries again */ });
+    }
     return hub.__drSheets;
   }
   function putSheet(name, node) {
@@ -106,19 +111,118 @@
     const next = ORDER.slice(ORDER.indexOf(name) + 1).map((n) => document.querySelector('[data-dr-css="' + n + '"]')).find(Boolean);
     const at = next || (self && self.isConnected ? self : null);
     if (at) at.before(node); else document.head.append(node);
+    // skin.json gives the main window the plain files, so it is dressed at once; the
+    // quicker text takes over from them here
+    if (node.nodeName === 'STYLE') for (const l of document.querySelectorAll('link[href*="/css/' + name + '.css"]')) if (l.href.startsWith(BASE)) l.remove();
   }
   const asText = (name, css) => { const st = document.createElement('style'); st.textContent = css; putSheet(name, st); };
+  let worn = Promise.resolve();
   function wear(name) {
     if (onWeb) return;
     // the slow way, if the quick one fails: the file itself
     const plain = (e) => { window.__drifterErr = 'styles: ' + String(e).slice(0, 200); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + name + '.css'; putSheet(name, l); };
     try {
       const css = sheets()(name);
-      if (typeof css === 'string') asText(name, css); else css.then((t) => asText(name, t)).catch(plain);
+      if (typeof css === 'string') asText(name, css);
+      else { const put = css.then((t) => asText(name, t)).catch(plain); worn = worn.then(() => put); }
     } catch (e) { plain(e); }
   }
   wear('base');
   wear('surfaces');
+
+  /* ─── Steam's blue, at the source ───
+     Steam's stylesheets hold blue in hundreds of rules, hover and drag states among
+     them. They are recoloured where they stand: bright blue becomes the accent, blue
+     greys become plain greys of the same lightness. No class names are involved, so a
+     renamed class changes nothing. A file is worked out once per session; the other
+     windows get the finished list. */
+  function blueStore() {
+    const plans = {};
+    function read(s) {
+      if (s[0] === '#') {
+        let h = s.slice(1);
+        if (h.length < 5) h = h.replace(/./g, '$&$&');
+        if (h.length !== 6 && h.length !== 8) return null;
+        const n = (i) => parseInt(h.slice(i, i + 2), 16);
+        return [n(0), n(2), n(4), h.length === 8 ? n(6) / 255 : 1];
+      }
+      const v = s.match(/[\d.]+%?/g);
+      if (!v || v.length < 3) return null;
+      const a = v[3] === undefined ? 1 : v[3].endsWith('%') ? parseFloat(v[3]) / 100 : +v[3];
+      return [+v[0], +v[1], +v[2], a];
+    }
+    // '' for a colour that stays
+    function plain(s, bright) {
+      const c = read(s);
+      if (!c) return '';
+      const [r, g, b, a] = c, max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+      if (b !== max || d < 5 || d / max < 0.06) return '';
+      const hue = 240 + 60 * (r - g) / d;
+      if (hue < 183 || hue > 252) return '';
+      if (max >= 150 && d / max >= 0.5) {
+        return a > 0.98 ? bright : 'color-mix(in srgb, ' + bright + ' ' + Math.round(a * 100) + '%, transparent)';
+      }
+      const l = Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b);
+      return 'rgba(' + l + ', ' + l + ', ' + l + ', ' + +a.toFixed(3) + ')';
+    }
+    function work(rules, path, plan) {
+      for (let i = 0; i < rules.length; i++) {
+        const r = rules[i];
+        if (r.style && r.style.length) {
+          const old = r.style.cssText;
+          if (old.includes('#') || old.includes('rgb') || old.includes('workshopbackground')) {
+            let button = false;
+            // a friend who is online: blue at Steam, plain here (the accent means «in game»)
+            const bright = /\.online\b/.test(r.selectorText || '') ? 'var(--dr-text)' : 'var(--dr-accent)';
+            const now = old.replace(/([\w-]+)(\s*:\s*)((?:url\([^)]*\)|[^;])*)/g, (all, prop, mid, value) => {
+              const v = value.replace(/url\([^)]*\)|#[0-9a-f]{3,8}\b|rgba?\([\d.,\s%\/]+\)/gi, (x) => (x[0] !== 'u' ? plain(x, bright) || x : x.includes('workshopbackground') ? 'none' : x));
+              if (v !== value && /^background(-color|-image)?$/.test(prop) && v.includes('var(--dr-accent)') && !v.includes('color-mix')) button = true;
+              return prop + mid + v;
+            });
+            // white text would be lost on the accent
+            if (now !== old) plan.push([path.concat(i), button && !/::?(before|after)/.test(r.selectorText || '') ? now + '; color: var(--dr-accent-ink);' : now]);
+          }
+        }
+        if (r.cssRules && r.cssRules.length) work(r.cssRules, path.concat(i), plan);
+      }
+      return plan;
+    }
+    return (sheet) => {
+      const plan = plans[sheet.href] || (plans[sheet.href] = work(sheet.cssRules, [], []));
+      for (const [path, text] of plan) {
+        let r = sheet;
+        for (const i of path) r = r && r.cssRules[i];
+        if (r && r.style) r.style.cssText = text;
+      }
+      return plan.length;
+    };
+  }
+  function noBlue() {
+    if (onWeb) return;
+    let hub = window;
+    try { if (window.opener && window.opener.document) hub = window.opener; } catch (e) { /* another origin */ }
+    if (!hub.__drBlue) hub.__drBlue = new hub.Function('return ' + blueStore.toString())()();
+    const done = new WeakSet();
+    const paint = (link) => {
+      const sheet = link.sheet;
+      if (!sheet || done.has(sheet)) return;
+      done.add(sheet);
+      try { hub.__drBlue(sheet); } catch (e) { window.__drifterErr = 'blue: ' + String(e).slice(0, 200); }
+    };
+    const own = (n) => n.nodeName === 'LINK' && n.rel === 'stylesheet' && n.href.startsWith('https://steamloopback.host/');
+    const take = (link) => { if (link.sheet) paint(link); else link.addEventListener('load', () => paint(link), { once: true }); };
+    // one file per quiet moment, so the window never waits for all of them
+    const all = () => {
+      const files = [...document.querySelectorAll('link[rel=stylesheet]')].filter(own);
+      const next = () => { const l = files.shift(); if (l) { take(l); requestIdleCallback(next, { timeout: 300 }); } };
+      next();
+    };
+    // the theme's own styles go on first: they cover nearly everything in view
+    worn.then(() => requestIdleCallback(all, { timeout: document.hidden ? 2000 : 500 }));
+    // parts of Steam bring their styles along when they are first opened
+    new MutationObserver((list) => { for (const m of list) for (const n of m.addedNodes) if (own(n)) take(n); }).observe(document.head, { childList: true });
+  }
+  noBlue();
 
   const throttle = (fn, ms) => {
     let t = 0;
@@ -393,15 +497,19 @@
     if (!row || !ends || !links.length) { if (!sec.dataset.drLinks) sec.dataset.drLinks = 'down'; return; }
     if (linksAgain && !linksWatched.has(sec.parentElement)) { linksWatched.add(sec.parentElement); new ResizeObserver(linksAgain).observe(sec.parentElement); }
     // the cloud cell changes its width with its state
-    if (linksAgain) for (const c of row.children) if (!linksWatched.has(c)) { linksWatched.add(c); new ResizeObserver(linksAgain).observe(c); }
+    if (linksAgain) for (const c of [row, ...row.children]) if (!linksWatched.has(c)) { linksWatched.add(c); new ResizeObserver(linksAgain).observe(c); }
     const need = Math.ceil(links.reduce((n, r) => n + r.width, 0)) + 4;
     const cells = [...row.children].filter((e) => e.textContent.trim()).map((e) => e.getBoundingClientRect().right);
     const from = Math.max(row.getBoundingClientRect().left, ...cells), to = ends.getBoundingClientRect().left;
     if (to - from < need + 24) { sec.dataset.drLinks = 'down'; return; }
     sec.style.setProperty('--dr-links-w', need + 'px');
     sec.style.setProperty('--dr-links-x', (from - sec.parentElement.getBoundingClientRect().left).toFixed(2) + 'px');
-    sec.style.setProperty('--dr-links-y', (row.getBoundingClientRect().top - sec.parentElement.getBoundingClientRect().top).toFixed(2) + 'px');
+    // from the frame, which keeps its height: the row grows for a moment while a cell loads
+    sec.style.setProperty('--dr-links-y', (row.parentElement.getBoundingClientRect().top - sec.parentElement.getBoundingClientRect().top).toFixed(2) + 'px');
     sec.dataset.drLinks = 'up';
+    // measured while the page was still settling? look once more after a change
+    const at = sec.style.cssText;
+    if (linksAgain && linksUp.last !== at) { linksUp.last = at; setTimeout(linksAgain, 500); }
   }
 
   // the bar that sticks to the top while the page scrolls has no links of its own:
@@ -717,7 +825,7 @@
     if (!c) return '';
     // Steam's see-through light blues (rgba(103, 193, 245, .1–.3)): secondary buttons, labels
     if (c.a >= 0.06 && c.a < 0.3 && c.b > 200 && c.b > c.r + 60) return 'tint';
-    if (c.a < 0.3) return '';
+    if (c.a < 0.3) return c.a >= 0.06 && blueish(c) ? 'panel' : '';
     // pale blue buttons (#c1e4f9 …)
     if (c.b > 200 && c.b > c.r + 30 && c.r > 120) return 'tint';
     const max = Math.max(c.r, c.g, c.b), min = Math.min(c.r, c.g, c.b);
@@ -727,8 +835,22 @@
     if ((blue || green) && max > 150 && sat > 0.45) return 'accent';
     if (blue && max <= 150) return 'panel';
     // Steam's slate navies (#171d25, #1b2838 …): dark, a little bluer than grey
-    if (max <= 90 && c.b >= c.r + 10 && c.b >= c.g) return 'panel';
+    if (max <= 150 && c.b >= c.r + 10 && c.b >= c.g) return 'panel';
     return '';
+  }
+  function blueish(c) {
+    const max = Math.max(c.r, c.g, c.b), d = max - Math.min(c.r, c.g, c.b);
+    if (c.b !== max || d < 8 || d / max < 0.08) return false;
+    const hue = 240 + 60 * (c.r - c.g) / d;
+    return hue > 183 && hue < 252;
+  }
+  // text, icons and lines: the accent, or a grey about as light as Steam's blue grey
+  function ink(c) {
+    if (!c || c.a < 0.06) return '';
+    if (kind(c) === 'accent') return 'accent';
+    if (!blueish(c)) return '';
+    const l = (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) * c.a;
+    return l > 165 ? 'soft' : l > 125 ? 'muted' : 'dim';
   }
 
   // A gradient: every colour stop is weighed. Mostly bright, saturated blue or green
@@ -752,13 +874,13 @@
   // page's styles, so mixing the two would make the browser work them out again
   // for each element.
   const seen = new WeakSet();
-  function scan(root) {
-    const els = root.querySelectorAll ? root.querySelectorAll('*') : [];
+  function scan(root, again) {
+    const els = Array.isArray(root) ? root : root === document.body ? root.querySelectorAll('*') : [root, ...root.querySelectorAll('*')];
     const marks = [];
     let n = 0;
     for (const el of els) {
+      if (!again && seen.has(el)) continue;
       if (++n > 6000) break;
-      if (seen.has(el)) continue;
       seen.add(el);
       const cs = getComputedStyle(el), m = {};
       const bgi = cs.backgroundImage;
@@ -776,9 +898,26 @@
           if (len > 2 && len < 60 && !el.closest('a, button, .apphub_AppName, #appHubAppName')) m.drH = '1';
         }
       }
-      if (!k && kind(rgb(cs.color)) === 'accent') m.drFg = 'accent';
+      if (!k) {
+        const fg = ink(rgb(cs.color));
+        // greys only where the text itself is, or every wrapper would be marked
+        if (fg === 'accent' || (fg && [...el.childNodes].some((c) => c.nodeType === 3 && c.nodeValue.trim()))) m.drFg = fg;
+      }
+      if (el instanceof SVGElement) {
+        if (el.localName !== 'svg') {
+          const fill = ink(rgb(cs.fill)), line = ink(rgb(cs.stroke));
+          if (fill) m.drFill = fill;
+          if (line) m.drStroke = line;
+        }
+      } else if (cs.borderWidth !== '0px') {
+        for (const side of ['Top', 'Left', 'Bottom', 'Right']) {
+          if (cs['border' + side + 'Width'] === '0px' || cs['border' + side + 'Style'] === 'none') continue;
+          const c = rgb(cs['border' + side + 'Color']);
+          if (c && c.a >= 0.06 && (blueish(c) || kind(c) === 'accent')) { m.drBd = kind(c) === 'accent' && c.a > 0.5 ? 'accent' : 'line'; break; }
+        }
+      }
       // bars and panels Steam paints on a pseudo-element (the store menu, carousels)
-      if (w > 300 && h > 30) {
+      if (w > 300 || (el.localName === 'a' && el.parentElement && el.parentElement.closest('nav, .supernav_container'))) {
         for (const [pseudo, key] of [['::before', 'drPb'], ['::after', 'drPa']]) {
           const ps = getComputedStyle(el, pseudo);
           if (ps.content === 'none' || ps.content === 'normal') continue;
@@ -791,10 +930,10 @@
     }
     // parents come before their children here, as they do in the page
     for (const [el, m] of marks) {
-      if (m.drFg || m.drBg) {
+      if (m.drFg || m.drBg || m.drFill || m.drStroke) {
         const up = el.parentElement && el.parentElement.closest('[data-dr-bg=accent], [data-dr-bg=tint]');
         // on a painted button the text takes the button's ink, and a plain part its ground
-        if (up && m.drFg) delete m.drFg;
+        if (up) { delete m.drFg; delete m.drFill; delete m.drStroke; }
         if (up && m.drBg && up.dataset.drBg === 'tint' && /^(SPAN|DIV)$/.test(el.tagName)) delete m.drBg;
       }
       for (const key in m) el.dataset[key] = m[key];
@@ -802,11 +941,28 @@
   }
 
   const pending = new Set();
-  const flush = throttle(() => {
+  let due = false;
+  function paintNew() {
+    due = false;
     const roots = [...pending];
     pending.clear();
     for (const r of roots) if (r.isConnected) scan(r);
-  }, 400);
+    // parts that load while scrolling can get their own styles a moment later
+    for (const r of roots) late.add(r);
+    scanLate();
+  }
+  // before the next frame is drawn, so new parts never show Steam's colours first
+  function flush() {
+    if (due) return;
+    due = true;
+    if (document.hidden) setTimeout(paintNew, 400); else requestAnimationFrame(paintNew);
+  }
+  const late = new Set();
+  const scanLate = throttle(() => requestIdleCallback(() => {
+    const roots = [...late];
+    late.clear();
+    for (const r of roots) if (r.isConnected) scan(r, true);
+  }), 1500);
 
   function markMenu() {
     const form = document.querySelector('form input[type=text], form input:not([type])');
@@ -848,6 +1004,17 @@
       scan(document.body);
       markMenu();
       setTimeout(markMenu, 1500);
+      // the store paints some buttons only once its scripts have run: everything once more
+      setTimeout(() => requestIdleCallback(() => scan(document.body, true), { timeout: 2000 }), 2500);
+      // big sections get their colours only once they come into view: when scrolling
+      // rests, look at what lies under a few points of the screen
+      let rest = 0;
+      const inView = () => {
+        const under = new Set();
+        for (const x of [0.3, 0.5, 0.7]) for (const y of [0.15, 0.4, 0.65, 0.9]) for (const e of document.elementsFromPoint(innerWidth * x, innerHeight * y)) under.add(e);
+        scan([...under], true);
+      };
+      addEventListener('scroll', () => { clearTimeout(rest); rest = setTimeout(inView, 250); }, { passive: true, capture: true });
       new MutationObserver((muts) => {
         for (const m of muts) for (const n of m.addedNodes) if (n.nodeType === 1) pending.add(n);
         if (pending.size) flush();
@@ -902,6 +1069,8 @@
     changed();
     tagRows();
     setInterval(seenOnly(hltbStrip), 1000);
+    // moves that no observer reports (animations) would leave the links out of line
+    setInterval(() => { if (!document.hidden) try { linksUp(); } catch (e) { /* layout() reports it */ } }, 1000);
     // the downloads page changes only text while it runs: refresh it on a clock
     setInterval(() => { if (!document.hidden && document.querySelector('.DownloadsPage')) layout(); }, 1500);
   }

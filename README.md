@@ -40,7 +40,6 @@ In Steam's top menu choose **View > Small Mode**. To go back, choose **View > La
 - Another pass over Big Picture
 - The in-game overlay
 - The sign-in window
-- Remaining blue spots on store pages
 - Group chats with several channels (also chat boxes looks a bit weird will also work on that.)
 
 ## Install
