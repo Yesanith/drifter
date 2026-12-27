@@ -1,0 +1,4 @@
+/* switch «Wallet balance → Hide» */
+body .AccountMenu .WalletBalance,
+body .AccountMenuPopup .WalletBalance,
+#header_wallet_balance { display: none !important; }

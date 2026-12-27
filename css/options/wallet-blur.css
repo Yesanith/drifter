@@ -1,0 +1,7 @@
+/* switch «Wallet balance → Blur»: readable again when pointed at */
+body .AccountMenu .WalletBalance,
+body .AccountMenuPopup .WalletBalance,
+#header_wallet_balance { filter: blur(6px) !important; transition: filter .15s; }
+body .AccountMenu:hover .WalletBalance,
+body .AccountMenuPopup .WalletBalance:hover,
+#header_wallet_balance:hover { filter: none !important; }

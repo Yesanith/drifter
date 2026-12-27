@@ -1,0 +1,3 @@
+/* switch «Store footer → no» */
+html [data-featuretarget="footer"],
+html #footer { display: none !important; }

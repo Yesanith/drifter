@@ -366,7 +366,7 @@
     const games = recentGames(o, 17);
     if (!games.length) return;
     const app = games[0];
-    const key = [app.installed ? 1 : 0, achText(o, app.appid), whenOf(app.rt_last_time_played)].concat(games.map((g) => g.appid + ':' + (g.minutes_playtime_forever || 0))).join(',');
+    const key = [app.installed ? 1 : 0, achText(o, app.appid), whenOf(app.rt_last_time_played)].concat(games.map((g) => g.appid + ':' + (g.minutes_playtime_forever || 0) + (g.installed ? '' : '-'))).join(',');
     let box = host.querySelector(':scope > #dr-home');
     if (box && box.dataset.key === key) return;
     if (!box) { box = el('section'); box.id = 'dr-home'; host.insertBefore(box, host.firstChild); }
@@ -420,6 +420,7 @@
     const grid = el('div', 'dr-grid');
     for (const g of games.slice(1)) {
       const card = el('button', 'dr-card');
+      if (!g.installed) card.dataset.drAway = '';
       if (grid.childElementCount > 5) card.tabIndex = -1; // may be past the end of the row
       const cimg = el('img');
       setImg(cimg, portraitUrls(o, g));
@@ -703,7 +704,8 @@
     cap.append(b);
   }
 
-  // covers: an INSTALLED tag, as on the Collections board; the cover's address names the game
+  // covers: an INSTALLED tag, as on the Collections board; the cover's address names the game.
+  // The others are marked for the switch «Dim games not installed»
   function installedTags() {
     if (!hoursIndex()) return;
     for (const box of document.querySelectorAll('.LibraryItemBox.Portrait')) {
@@ -713,6 +715,7 @@
       const tag = box.querySelector(':scope > .dr-tag');
       if (app && app.installed) { if (!tag) box.append(el('span', 'dr-tag', L.installed)); }
       else if (tag) tag.remove();
+      box.toggleAttribute('data-dr-away', !!app && !app.installed);
     }
   }
 

@@ -698,13 +698,13 @@
     const foot = [['.BottomBar .AddGameButton', '.Text'], ['.BottomBar .DownloadStatusContent', '.Queue'], ['.BottomBar .FriendsButton', '.Text']]
       .map(([q, t]) => { const e = all(q)[0]; return el('span', null, e && copy(e.querySelector('svg')), words(e && e.querySelector(t))); });
 
-    const newsRow = () => (news.length ? [el('div', 'cap2', words(all('.UpdatesContainer .HeaderPageControls .Name')[0])), el('div', 'news', ...news)] : []);
+    const newsRow = () => (news.length && saved["What's New"] !== 'Hide' ? [el('div', 'cap2', words(all('.UpdatesContainer .HeaderPageControls .Name')[0])), el('div', 'news' + (saved["What's New"] === 'Compact' ? ' small' : ''), ...news)] : []);
     const banner = () => [
       el('div', 'hero', setImg(el('img'), H.heroUrls(app))),
       el('div', 'head', el('div', null, el('div', 'kick', '// ' + L.last + ' · ' + L.open), el('div', 'ttl', app.display_name)), el('span', 'play', '▶ ' + (app.installed ? L.play : L.install)), el('span', 'more', '≡')),
       el('div', 'stats', stat(L.playtime, H.hoursOf(app)), stat(L.lastPlayed, H.whenOf(app.rt_last_time_played)), stat(L.ach, H.achText(o, app.appid)), stat(L.two, two ? H.hoursOf({ minutes_playtime_forever: two }) : '-')),
       el('div', 'cap2', L.recent),
-      el('div', 'cov', ...games.slice(1, 8).map((a) => el('div', 'card', setImg(el('img'), H.portraitUrls(o, a)), el('div', 'nm', a.display_name), el('div', 'hr', H.hoursOf(a))))),
+      el('div', 'cov', ...games.slice(1, 8).map((a) => el('div', 'card' + (yes('Dim games not installed') && !a.installed ? ' away' : ''), setImg(el('img'), H.portraitUrls(o, a)), el('div', 'nm', a.display_name), el('div', 'hr', H.hoursOf(a))))),
       ...newsRow()
     ];
     // without the banner Steam's own home shows: the news, the last games with the first one wide, then the next shelf
@@ -723,7 +723,7 @@
     };
 
     const lib = el('div', 'lib',
-      el('div', 'top', el('div', 'menu', ...menu.map((t) => el('span', null, t))), ...tabs.map((t, i) => el('span', 'tab' + (i === 1 ? ' on' : ''), '[0' + (i + 1) + '] ' + t)), el('span', 'me', el('span', 'bx', copy(all('.TitleBarControls .AnnouncementsButton svg')[0])), el('span', 'bx', icon('<path d="M4 14h12l-1.6-2.4V8a4.4 4.4 0 0 0-8.8 0v3.6zM8.5 16.5h3" fill="currentColor"/>')), el('span', 'bx', me && setImg(el('img'), [me]), tabs[3] || ''), el('span', 'bx', icon('<path d="M3 4.5h14v9H3zM7.5 16.5h5"/>')))),
+      el('div', 'top', el('div', 'menu', ...menu.map((t) => el('span', null, t))), ...tabs.map((t, i) => el('span', 'tab' + (i === 1 ? ' on' : ''), '[0' + (i + 1) + '] ' + t)), el('span', 'me', yes('News button') && el('span', 'bx', copy(all('.TitleBarControls .AnnouncementsButton svg')[0])), el('span', 'bx', icon('<path d="M4 14h12l-1.6-2.4V8a4.4 4.4 0 0 0-8.8 0v3.6zM8.5 16.5h3" fill="currentColor"/>')), el('span', 'bx', me && setImg(el('img'), [me]), tabs[3] || ''), yes('Big Picture button') && el('span', 'bx', icon('<path d="M3 4.5h14v9H3zM7.5 16.5h5"/>')))),
       el('div', 'side',
         el('div', 'nav', el('span', 'ar', icon('<path d="M16 10H4M9 5l-5 5 5 5"/>')), el('span', 'ar off', icon('<path d="M4 10h12M11 5l5 5-5 5"/>')), el('span', 'hm', words(homeLink) || L.library), el('span', 'gr', el('i'), el('i'), el('i'), el('i'))),
         kind && el('div', 'kind', el('span', 'dd', el('span', null, label(kind)), copy(kind.querySelector('svg'))), icon('<circle cx="10" cy="10" r="7"/><path d="M10 6v4.5h3"/>'), icon('<circle cx="10" cy="10" r="7"/><path d="M8.5 7l4.5 3-4.5 3z" fill="currentColor"/>')),
@@ -760,6 +760,8 @@
       Promise.resolve(call('Core_GetThemeColorOptions', { theme_name: name })).then((c) => { mil.colors = typeof c === 'string' ? JSON.parse(c) : c; millennium(); }).catch(() => {});
     }
     const saved = (core.conditionals && core.conditionals[name]) || {};
+    // a switch newer than the saved settings has its default
+    for (const c of Object.keys(conds)) if (saved[c] === undefined) saved[c] = conds[c].default;
     const accent = ((mil.colors || []).find((c) => c.color === '--dr-accent') || {}).hex || '#C6F432';
     const vals = Object.keys(conds).map((c) => saved[c]);
     const key = JSON.stringify([vals, accent, mil.changed, !!document.querySelector('.GameListEntryContainer'), !!document.querySelector('.PartnerEventRowCapsule')]);
@@ -792,18 +794,26 @@
       'Monochrome artwork': () => el('span', 'pc grey', ...games.slice(0, 3).map(cover)), 'Mono labels': () => el('span', 'pc aa', el('b', null, 'AA'), el('span', null, 'Aa')),
       'Game list icons': () => el('span', 'pc rows', ...[62, 44, 54].map((w) => { const s = el('s'); s.style.width = w + 'px'; return el('span', null, el('i'), s); })),
       'Home banner': () => el('span', 'pc wide', games[0] && setImg(el('img'), wideArt(o, games[0].appid))), 'Text game titles': () => el('span', 'pc tt', el('b', null, TR ? 'Başlık' : 'Title')),
-      'Round avatars': () => el('span', 'pc av', el('i', 'r'), el('i')), 'Reduce motion': () => el('span', 'pc tt', el('b', null, '→ ‖'))
+      'Round avatars': () => el('span', 'pc av', el('i', 'r'), el('i')), 'Reduce motion': () => el('span', 'pc tt', el('b', null, '→ ‖')),
+      'News button': () => el('span', 'pc ic', icon('<path d="M3 8v4h3l7 4V4L6 8zM16 8v4"/>')), 'Big Picture button': () => el('span', 'pc ic', icon('<path d="M2.5 4h15v10h-15zM7 17h6"/>')),
+      'Address bar': () => el('span', 'pc url', el('span', null, '← → store.steampowered.com')), 'Add shelf button': () => el('span', 'pc ic', icon('<path d="M10 4v12M4 10h12"/>')),
+      'Dim games not installed': () => el('span', 'pc away', ...games.slice(0, 3).map(cover)), 'Store broadcasts': () => el('span', 'pc ic', icon('<path d="M2.5 4.5h15v11h-15zM8.5 7.5v5l4-2.5z"/>')),
+      'Store footer': () => el('span', 'pc ic', icon('<path d="M3 3h14v14H3zM3 13h14M6 15h3"/>')), 'Blur mature images': () => el('span', 'pc blur', ...games.slice(0, 3).map(cover))
     };
     const toggles = Object.keys(conds).filter((c) => { const v = Object.keys(conds[c].values || {}); return v.length && v.every((x) => x === 'yes' || x === 'no'); });
     const picks = Object.keys(conds).filter((c) => !toggles.includes(c) && conds[c].values);
+    const tabs = [...new Set(Object.keys(conds).map((c) => conds[c].tab))];
+    const tabName = (t) => (TR && { Look: 'Görünüm', Library: 'Kütüphane', Store: 'Mağaza', Privacy: 'Gizlilik' }[t]) || t;
+    const inTab = (list, t) => list.filter((c) => conds[c].tab === t);
     const own = el('input'); own.type = 'color'; own.value = accent; own.setAttribute('aria-label', TR ? 'Başka renk' : 'Another colour');
     own.addEventListener('change', () => setAccent(own.value.toUpperCase()));
     box.replaceChildren(
       el('div', 'left', el('header', null, el('h1', null, theme.data.name), el('span', null, S.by + ' ' + theme.data.author + ' · v' + theme.data.version)), view),
       el('div', 'right',
         el('section', null, el('h2', null, TR ? 'Vurgu rengi' : 'Accent'), el('div', 'acc', ...ACCENTS.map((c) => { const b = btn(c.toLowerCase() === accent.toLowerCase() ? 'on' : '', null, () => setAccent(c)); b.style.background = c; b.setAttribute('aria-label', c); return b; }), own)),
-        el('section', null, el('h2', null, TR ? 'Parçalar' : 'Parts'), el('div', 'tiles', ...toggles.map((c) => { const b = btn(yes(c) ? 'on' : '', null, () => setCond(c, yes(c) ? 'no' : 'yes')); b.setAttribute('aria-pressed', String(yes(c))); b.title = conds[c].description || ''; b.append((pics[c] || (() => el('span', 'pc')))(), el('span', 'cap', el('span', null, c), el('i', null, yes(c) ? (TR ? 'AÇIK' : 'ON') : (TR ? 'KAPALI' : 'OFF')))); return b; }))),
-        ...picks.map((c) => el('section', null, el('h2', null, c), el('div', 'seg', ...Object.keys(conds[c].values).map((v) => btn(saved[c] === v ? 'on' : '', v, () => setCond(c, v)))))),
+        ...tabs.map((t) => el('section', null, el('h2', null, tabName(t)),
+          ...inTab(picks, t).map((c) => { const p = el('div', 'pick', el('span', null, c), el('div', 'seg', ...Object.keys(conds[c].values).map((v) => btn(saved[c] === v ? 'on' : '', v, () => setCond(c, v))))); p.title = conds[c].description || ''; return p; }),
+          inTab(toggles, t).length > 0 && el('div', 'tiles', ...inTab(toggles, t).map((c) => { const b = btn(yes(c) ? 'on' : '', null, () => setCond(c, yes(c) ? 'no' : 'yes')); b.setAttribute('aria-pressed', String(yes(c))); b.title = conds[c].description || ''; b.append((pics[c] || (() => el('span', 'pc')))(), el('span', 'cap', el('span', null, c), el('i', null, yes(c) ? (TR ? 'AÇIK' : 'ON') : (TR ? 'KAPALI' : 'OFF')))); return b; })))),
         el('div', 'acts', btn('fill' + (mil.changed ? '' : ' idle'), TR ? 'UYGULAMAK İÇİN ARAYÜZÜ YENİLE' : 'RELOAD STEAM TO APPLY', () => quiet('reload', () => o.SteamClient.Browser.RestartJSContext())),
           btn('', TR ? 'SIFIRLA' : 'RESET', async () => { for (const c of Object.keys(conds)) if (conds[c].default && saved[c] !== conds[c].default) await setCond(c, conds[c].default); await setAccent('#C6F432'); })))
     );

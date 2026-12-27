@@ -32,7 +32,7 @@ Get help, report bugs, suggest ideas and see updates.
 - **Other windows:** downloads, game properties, recordings, game servers, settings and menus.
 - **Store and Big Picture:** the same colours and type.
 
-The accent colour and eight switches, such as round avatars, monochrome artwork and game list icons, are in Millennium's theme settings. It also has styles for the HLTB for Steam, Size on Disk and Easy SteamGrid plugins.
+The accent colour and 18 options are in Millennium's theme settings, grouped as Look, Library, Store and Privacy. Among them: round avatars, monochrome artwork, the What's New row, the address bar and hiding your wallet balance. It also has styles for the HLTB for Steam, Size on Disk and Easy SteamGrid plugins.
 
 ### Turning on Small Mode
 

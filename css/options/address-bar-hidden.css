@@ -1,0 +1,11 @@
+/* switch «Address bar → no». Back and forward sit in that bar (css/library.css), so
+   on pages that have one Steam's own arrows come back beside the tabs */
+body .URLBar { display: none !important; }
+body:has(.URLBar) .SuperNavBar .Arrow {
+  display: block !important;
+  flex: none;
+  box-sizing: content-box !important;
+  width: 14px !important; height: 14px !important;
+  margin: 0 !important; padding: 15px 9px !important;
+  cursor: pointer;
+}

@@ -50,78 +50,6 @@
         }
       }
     },
-    "Density": {
-      "description": "Text size of the game list (Steam sets the row height itself).",
-      "tab": "Look",
-      "default": "Default",
-      "values": {
-        "Compact": {
-          "TargetCss": {
-            "affects": [
-              "^Steam$"
-            ],
-            "src": "css/options/density-compact.css"
-          }
-        },
-        "Default": {},
-        "Roomy": {
-          "TargetCss": {
-            "affects": [
-              "^Steam$"
-            ],
-            "src": "css/options/density-roomy.css"
-          }
-        }
-      }
-    },
-    "Game list icons": {
-      "description": "Show each game's icon in the game list. Off: names only.",
-      "tab": "Look",
-      "default": "no",
-      "values": {
-        "yes": {},
-        "no": {
-          "TargetCss": {
-            "affects": [
-              "^Steam$"
-            ],
-            "src": "css/options/list-icons-hidden.css"
-          }
-        }
-      }
-    },
-    "Home banner": {
-      "description": "A large banner of your last played game on the library home. Off: Steam's own home page.",
-      "tab": "Look",
-      "default": "yes",
-      "values": {
-        "yes": {},
-        "no": {
-          "TargetCss": {
-            "affects": [
-              ".*"
-            ],
-            "src": "css/options/home-banner-off.css"
-          }
-        }
-      }
-    },
-    "Text game titles": {
-      "description": "The game's name in large text on its page. Off: the game's own logo.",
-      "tab": "Look",
-      "default": "yes",
-      "values": {
-        "yes": {},
-        "no": {
-          "TargetCss": {
-            "affects": [
-              ".*"
-            ],
-            "src": "css/options/text-title-off.css"
-          }
-        }
-      }
-    },
     "Round avatars": {
       "description": "Round avatars instead of the theme's square ones.",
       "tab": "Look",
@@ -152,6 +80,254 @@
           }
         },
         "no": {}
+      }
+    },
+    "News button": {
+      "description": "The megaphone in the top bar.",
+      "tab": "Look",
+      "default": "yes",
+      "values": {
+        "yes": {},
+        "no": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/news-button-hidden.css"
+          }
+        }
+      }
+    },
+    "Big Picture button": {
+      "description": "The Big Picture button in the top bar. Big Picture still opens from the View menu.",
+      "tab": "Look",
+      "default": "yes",
+      "values": {
+        "yes": {},
+        "no": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/big-picture-button-hidden.css"
+          }
+        }
+      }
+    },
+    "Address bar": {
+      "description": "The address row above the store and other web pages. Off: back and forward move beside the tabs.",
+      "tab": "Look",
+      "default": "yes",
+      "values": {
+        "yes": {},
+        "no": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/address-bar-hidden.css"
+          }
+        }
+      }
+    },
+    "Density": {
+      "description": "Text size of the game list (Steam sets the row height itself).",
+      "tab": "Library",
+      "default": "Default",
+      "values": {
+        "Compact": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/density-compact.css"
+          }
+        },
+        "Default": {},
+        "Roomy": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/density-roomy.css"
+          }
+        }
+      }
+    },
+    "Game list icons": {
+      "description": "Show each game's icon in the game list. Off: names only.",
+      "tab": "Library",
+      "default": "no",
+      "values": {
+        "yes": {},
+        "no": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/list-icons-hidden.css"
+          }
+        }
+      }
+    },
+    "Home banner": {
+      "description": "A large banner of your last played game on the library home. Off: Steam's own home page.",
+      "tab": "Library",
+      "default": "yes",
+      "values": {
+        "yes": {},
+        "no": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "css/options/home-banner-off.css"
+          }
+        }
+      }
+    },
+    "Text game titles": {
+      "description": "The game's name in large text on its page. Off: the game's own logo.",
+      "tab": "Library",
+      "default": "yes",
+      "values": {
+        "yes": {},
+        "no": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "css/options/text-title-off.css"
+          }
+        }
+      }
+    },
+    "What's New": {
+      "description": "The news row on the library home. Compact: cards without pictures.",
+      "tab": "Library",
+      "default": "Show",
+      "values": {
+        "Show": {},
+        "Compact": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/news-compact.css"
+          }
+        },
+        "Hide": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/news-hidden.css"
+          }
+        }
+      }
+    },
+    "Add shelf button": {
+      "description": "The \"Add shelf\" row on the library home.",
+      "tab": "Library",
+      "default": "yes",
+      "values": {
+        "yes": {},
+        "no": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/add-shelf-hidden.css"
+          }
+        }
+      }
+    },
+    "Dim games not installed": {
+      "description": "Covers of games that are not installed are darker until you point at them.",
+      "tab": "Library",
+      "default": "no",
+      "values": {
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/dim-not-installed.css"
+          }
+        },
+        "no": {}
+      }
+    },
+    "Store broadcasts": {
+      "description": "The live stream box on store pages.",
+      "tab": "Store",
+      "default": "yes",
+      "values": {
+        "yes": {},
+        "no": {
+          "TargetCss": {
+            "affects": [
+              "^https://store\\.steampowered\\.com"
+            ],
+            "src": "css/options/store-broadcasts-hidden.css"
+          }
+        }
+      }
+    },
+    "Store footer": {
+      "description": "The links at the bottom of store pages.",
+      "tab": "Store",
+      "default": "yes",
+      "values": {
+        "yes": {},
+        "no": {
+          "TargetCss": {
+            "affects": [
+              "^https://store\\.steampowered\\.com"
+            ],
+            "src": "css/options/store-footer-hidden.css"
+          }
+        }
+      }
+    },
+    "Blur mature images": {
+      "description": "Pictures and videos on game pages with a mature content notice are blurred until you point at them.",
+      "tab": "Store",
+      "default": "no",
+      "values": {
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              "^https://store\\.steampowered\\.com"
+            ],
+            "src": "css/options/mature-blur.css"
+          }
+        },
+        "no": {}
+      }
+    },
+    "Wallet balance": {
+      "description": "Your Steam Wallet balance beside your name and in the account menu. Blur: readable when you point at it.",
+      "tab": "Privacy",
+      "default": "Show",
+      "values": {
+        "Show": {},
+        "Blur": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "css/options/wallet-blur.css"
+          }
+        },
+        "Hide": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "css/options/wallet-hidden.css"
+          }
+        }
       }
     }
   },

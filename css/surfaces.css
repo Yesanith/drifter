@@ -362,6 +362,7 @@ html.dr-mil-on .MillenniumThemes_Description { display: -webkit-box; -webkit-lin
 #dr-s-mil .lib .news .card { flex: 0 0 314px; box-sizing: border-box; padding-bottom: 8px; }
 #dr-s-mil .lib .when { padding: 4px 8px; font-size: 11px; color: var(--dr-muted); text-transform: none; }
 #dr-s-mil .lib .news .card > img { width: 100%; height: 135px; object-fit: cover; display: block; }
+#dr-s-mil .lib .news.small .card > img { display: none; }
 #dr-s-mil .lib .news .card > img.tall { height: 176px; }
 #dr-s-mil .lib .news .ttl { padding: 2px 10px 0; font-size: 15px; font-weight: 300; color: var(--dr-soft); white-space: normal; }
 #dr-s-mil .lib .gm { display: flex; align-items: center; gap: 6px; padding: 4px 10px 0; color: var(--dr-dim); }
@@ -391,6 +392,10 @@ html.dr-mil-on .MillenniumThemes_Description { display: -webkit-box; -webkit-lin
 #dr-s-mil .tiles .on { border-color: var(--dr-accent); }
 #dr-s-mil .pc { height: 62px; display: flex; align-items: center; justify-content: center; gap: 6px; overflow: hidden; background: var(--dr-panel); }
 #dr-s-mil .pc img { width: 30px; height: 42px; object-fit: cover; }
+#dr-s-mil :is(.pc.away img:not(:first-child), .cov .away img) { opacity: .4; }
+#dr-s-mil .pc.blur img { filter: blur(5px); }
+#dr-s-mil .pc.ic svg { width: 26px; height: 26px; color: var(--dr-muted); }
+#dr-s-mil .pc.url span { padding: 5px 10px; border: 1px solid var(--dr-line-strong); font: 10px var(--dr-mono); color: var(--dr-muted); white-space: nowrap; }
 #dr-s-mil .pc.wide img { width: 110px; height: 40px; }
 #dr-s-mil .pc.aa { font-size: 18px; color: var(--dr-dim); }
 #dr-s-mil .pc.aa b { font-family: var(--dr-mono); font-weight: 400; color: var(--dr-text); }
@@ -404,6 +409,7 @@ html.dr-mil-on .MillenniumThemes_Description { display: -webkit-box; -webkit-lin
 #dr-s-mil .cap { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; font-size: 13px; }
 #dr-s-mil .cap i { font: 11px var(--dr-label-font); color: var(--dr-dim); }
 #dr-s-mil .on .cap i { color: var(--dr-accent); }
+#dr-s-mil .pick { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
 #dr-s-mil .seg { display: flex; border: 1px solid var(--dr-line-strong); }
 #dr-s-mil .seg button { flex: 1; height: 36px; text-align: center; font: 11px var(--dr-label-font); text-transform: uppercase; color: var(--dr-muted); }
 #dr-s-mil .seg button:hover { color: var(--dr-text); }

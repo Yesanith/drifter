@@ -1,0 +1,2 @@
+/* switch «Store broadcasts → no»: the live stream box on game pages */
+html [data-featuretarget="broadcast-embed"] { display: none !important; }

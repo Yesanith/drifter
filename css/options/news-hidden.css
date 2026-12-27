@@ -1,0 +1,3 @@
+/* switch «What's New → Hide». Hidden, not removed: the preview on the
+   settings page (js/surfaces.js) still reads the cards */
+body .UpdatesContainer { display: none !important; }

@@ -1,0 +1,2 @@
+/* switch «Add shelf button → no» */
+body .AddShowcaseRow { display: none !important; }
