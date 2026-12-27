@@ -22,7 +22,7 @@ A dark, sharp Steam theme for [Millennium](https://steambrew.app), with its own 
 
 ![Game page](images/game.jpg)
 
-**Collections.** Your games as a plain grid of covers, with small square badges.
+**Collections.** One slim bar with filters for installed games, games you never played and games your friends are playing. Click a letter on the right to jump there, and point at a cover to see your hours and play. A lime line marks what is installed.
 
 ![Collection](images/collection.jpg)
 

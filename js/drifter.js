@@ -314,10 +314,12 @@
   const T = {
     turkish: { last: 'SON OYNANAN', open: 'OYUN SAYFASI →', play: 'OYNA', install: 'YÜKLE', playtime: 'OYNAMA SÜRESİ', lastPlayed: 'SON OYNAMA', ach: 'BAŞARIMLAR', two: 'SON 2 HAFTA', recent: 'SON AKTİVİTE', library: 'KÜTÜPHANE', never: 'HİÇ', today: 'BUGÜN', yesterday: 'DÜN', daysAgo: (n) => n + ' GÜN ÖNCE', h: ' SA', hrs: 'SAAT', installed: 'YÜKLÜ', downloads: 'İndirmeler', back: 'Geri', forward: 'İleri',
       famFrom: 'KÜTÜPHANE', fam: 'AİLE', famMine: 'SENİN', famUsed: 'KULLANAN', famBy: 'PAYLAŞAN', famCopies: (n) => 'AİLE · ' + n + ' KOPYA',
-      downloading: 'İNDİRİLİYOR', paused: 'DURAKLATILDI', pause: 'DURAKLAT', resume: 'DEVAM ET', min: 'DK', hr: 'SA', dayShort: 'GÜN', left: (t) => t + ' KALDI', online: (n) => n + ' çevrimiçi', unread: (n) => n + ' okunmamış mesaj' },
+      downloading: 'İNDİRİLİYOR', paused: 'DURAKLATILDI', pause: 'DURAKLAT', resume: 'DEVAM ET', min: 'DK', hr: 'SA', dayShort: 'GÜN', left: (t) => t + ' KALDI', online: (n) => n + ' çevrimiçi', unread: (n) => n + ' okunmamış mesaj',
+      coll_all: 'TÜMÜ', coll_installed: 'YÜKLÜ', coll_never: 'HİÇ OYNANMADI', coll_friends: 'ARKADAŞLAR OYNUYOR' },
     english: { last: 'LAST PLAYED', open: 'OPEN GAME PAGE →', play: 'PLAY', install: 'INSTALL', playtime: 'PLAYTIME', lastPlayed: 'LAST PLAYED', ach: 'ACHIEVEMENTS', two: 'LAST 2 WEEKS', recent: 'RECENT_ACTIVITY', library: 'LIBRARY', never: 'NEVER', today: 'TODAY', yesterday: 'YESTERDAY', daysAgo: (n) => n + ' DAYS AGO', h: ' H', hrs: 'HRS', installed: 'INSTALLED', downloads: 'Downloads', back: 'Back', forward: 'Forward',
       famFrom: 'LIBRARY', fam: 'FAMILY', famMine: 'YOURS', famUsed: 'IN USE BY', famBy: 'SHARED BY', famCopies: (n) => 'FAMILY · ' + n + ' COPIES',
-      downloading: 'DOWNLOADING', paused: 'PAUSED', pause: 'PAUSE', resume: 'RESUME', min: 'MIN', hr: 'H', dayShort: 'DAYS', left: (t) => t + ' LEFT', online: (n) => n + ' online', unread: (n) => n + (n === 1 ? ' unread message' : ' unread messages') }
+      downloading: 'DOWNLOADING', paused: 'PAUSED', pause: 'PAUSE', resume: 'RESUME', min: 'MIN', hr: 'H', dayShort: 'DAYS', left: (t) => t + ' LEFT', online: (n) => n + ' online', unread: (n) => n + (n === 1 ? ' unread message' : ' unread messages'),
+      coll_all: 'ALL', coll_installed: 'INSTALLED', coll_never: 'NEVER PLAYED', coll_friends: 'FRIENDS PLAYING' }
   };
   const L = T[LANG] || T.english;
 
@@ -969,6 +971,282 @@
     if (cap) mark(cap, document.body.matches('.DesktopUI') ? byId.get(hltbAppId(cap)) : gameOf(cap));
   }
 
+  /* ─── 1c. the page of one collection ───
+     One slim bar (name, count, filters, sorting), covers that fill the row with
+     even gaps, and the alphabet on the right.
+     Steam draws only the covers in view and works out the rest from a few sizes
+     (cover, gap, covers per row), so those are changed, not the styles alone. */
+
+  // Runs in the context all of Steam's windows share, because Steam's own page code
+  // lives there and outlives this window: uses nothing from outside itself.
+  function collectionCore() {
+    const GAP = 14, SHRINK = 0.8; // covers a little smaller than Steam's, so a row holds more
+    const core = { want: 'all', key: '', apps: [], grids: new Set(), err: '' };
+    const mine = (key) => typeof key === 'string' && key.startsWith('collection-');
+
+    // games friends are in right now
+    core.playing = () => {
+      const ids = new Set();
+      try { for (const f of friendStore.allFriends) { const id = f.persona && f.persona.m_unGamePlayedAppID; if (id) ids.add(id); } } catch (e) { /* no friends list */ }
+      return ids;
+    };
+    core.tests = () => {
+      const now = core.playing();
+      return {
+        installed: (a) => a.installed,
+        never: (a) => !a.minutes_playtime_forever && !a.rt_last_time_played,
+        friends: (a) => now.has(a.appid)
+      };
+    };
+    core.counts = () => {
+      const t = core.tests(), n = { all: core.apps.length, installed: 0, never: 0, friends: 0 };
+      for (const a of core.apps) for (const k in t) if (t[k](a)) n[k]++;
+      return n;
+    };
+
+    // the page hands its games down as one list: hand down the chosen ones instead
+    const swap = (node) => {
+      if (Array.isArray(node)) { const out = node.map(swap); return out.some((n, i) => n !== node[i]) ? out : node; }
+      const p = node && node.props;
+      if (!p) return node;
+      if (p.appOverviews && 'strCollectionId' in p) {
+        core.apps = p.appOverviews;
+        if (core.want === 'all') return node;
+        return { ...node, props: { ...p, appOverviews: p.appOverviews.filter(core.tests()[core.want]) } };
+      }
+      const kids = p.children && swap(p.children);
+      return kids === p.children ? node : { ...node, props: { ...p, children: kids } };
+    };
+    core.wearPage = (proto) => {
+      if (proto.__drPage) return;
+      proto.__drPage = true;
+      const render = proto.render;
+      proto.render = function () {
+        const out = render.apply(this, arguments), key = this.props.strRememberScrollKey;
+        if (!mine(key)) return out;
+        if (key !== core.key) { core.key = key; core.want = 'all'; }
+        try { return swap(out); } catch (e) { core.err = String(e); return out; }
+      };
+    };
+
+    // the sizes a grid works with, fitted to its width
+    const dress = (grid) => {
+      if (grid.__drFit) return;
+      grid.__drFit = true;
+      let raw = grid.props, last = null, lastRaw = null, lastW = 0;
+      Object.defineProperty(grid, 'props', {
+        configurable: true, enumerable: true,
+        set(v) { raw = v; },
+        get() {
+          const box = grid.m_elGrid.current, w = (box && box.clientWidth) || lastW;
+          if (!w) return raw;
+          if (raw !== lastRaw || w !== lastW) {
+            const own = raw.childWidth * raw.scaleGridItems;
+            const n = Math.max(1, Math.floor((w + GAP) / (own * SHRINK + GAP)));
+            const width = Math.floor((w - (n - 1) * GAP) / n * 100) / 100;
+            last = { ...raw, iItemsPerRow: n, childWidth: width, childHeight: width * raw.childHeight / raw.childWidth, scaleGridItems: 1, gridColumnGap: GAP, gridRowGap: GAP, paddingLeft: 0, paddingRight: 0 };
+            lastRaw = raw; lastW = w;
+          }
+          return last;
+        }
+      });
+      core.grids.add(grid);
+      grid.forceUpdate();
+    };
+    const onPage = (grid) => {
+      const sc = grid.props.scrollElement;
+      if (!sc || !sc.ownerDocument.defaultView.__drMain) return false;
+      for (let f = grid._reactInternals; f; f = f.return) {
+        const p = f.memoizedProps;
+        if (p && mine(p.strRememberScrollKey)) return true;
+      }
+      return false;
+    };
+    core.wearGrid = (proto) => {
+      if (proto.__drGrid) return;
+      proto.__drGrid = true;
+      const mount = proto.componentDidMount, gone = proto.componentWillUnmount;
+      proto.componentDidMount = function () { mount.apply(this, arguments); try { if (onPage(this)) dress(this); } catch (e) { core.err = String(e); } };
+      proto.componentWillUnmount = function () { core.grids.delete(this); return gone.apply(this, arguments); };
+    };
+    core.dress = (grid) => { if (onPage(grid)) dress(grid); };
+    core.refit = () => { for (const g of core.grids) g.forceUpdate(); };
+    return core;
+  }
+
+  const coll = { page: null, sc: null, core: null, key: '', order: null, marks: null };
+  const LETTERS = '#ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  // the React part a node belongs to, or the nearest one above it that fits
+  function partOf(node, fits) {
+    const key = Object.keys(node).find((k) => k.startsWith('__reactFiber'));
+    let f = key && node[key];
+    while (f && !(f.stateNode && !f.stateNode.nodeType && fits(f.stateNode))) f = f.return;
+    return f && f.stateNode;
+  }
+  // the game a cover was made for lies a few layers inside it
+  function appIn(cover) {
+    for (let n = 0; cover && cover.props && n < 6; n++, cover = cover.props.children) if (cover.props.app) return cover.props.app;
+    return null;
+  }
+  function letterOf(app) {
+    const c = (app.sort_as || app.display_name || '').trim().replace(/ı/g, 'i').normalize('NFD').charAt(0).toUpperCase();
+    return /[A-Z]/.test(c) ? c : c && c < 'A' ? '#' : '';
+  }
+  function collectionPage() {
+    const o = shared();
+    if (coll.sc && !coll.sc.isConnected) { coll.sc = coll.page = null; }
+    if (!coll.sc) {
+      let where = '';
+      try { where = o.MainWindowBrowserManager.m_lastLocation.pathname; } catch (e) { /* another kind of client */ }
+      if (!where.startsWith('/library/collection/')) return;
+      let view = null;
+      for (const n of document.querySelectorAll('.CSSGrid_Measure, .DialogDropDown')) if ((view = partOf(n, (s) => s.props && s.props.collectionId && s.state && 'elContainerRef' in s.state))) break;
+      const sc = view && view.state.elContainerRef;
+      if (!sc) return;
+      const core = coll.core = o.__drColl || (o.__drColl = o.Function('return (' + collectionCore + ')()')());
+      const page = partOf(sc, (s) => s.CheckScrollPosition && s.props.strRememberScrollKey);
+      if (!page) return;
+      core.wearPage(Object.getPrototypeOf(page));
+      // Big Picture has no bar to undo a filter with
+      if (!coll.leave) { coll.leave = true; addEventListener('pagehide', () => { core.want = 'all'; }); }
+      page.forceUpdate(); // the first page of a session was drawn before this ran
+      coll.sc = sc; coll.page = page;
+      sc.dataset.drColl = 'page';
+      sc.addEventListener('scroll', () => { if (!coll.tick) coll.tick = requestAnimationFrame(() => { coll.tick = 0; markLetter(); }); }, { passive: true });
+      sc.addEventListener('mouseover', coverFoot);
+      new ResizeObserver(throttle(() => { if (coll.sc === sc) { core.refit(); collectionPage(); } }, 60)).observe(sc);
+    }
+    const { sc, core } = coll;
+    for (const m of sc.querySelectorAll('.CSSGrid_Measure')) {
+      const grid = m.nextElementSibling && partOf(m.nextElementSibling, (s) => s.ComputeLayout && s.m_elGrid);
+      if (grid) { core.wearGrid(Object.getPrototypeOf(grid)); core.dress(grid); }
+    }
+    collectionBar();
+    letters();
+  }
+  function collectionBar() {
+    const { sc, core } = coll, inner = sc.firstElementChild, head = inner && inner.firstElementChild;
+    const drop = [...sc.querySelectorAll('.DialogDropDown')].find((d) => !head.contains(d));
+    if (!drop) return;
+    // the sorting row is a child of the list below the head
+    let sort = drop, list = inner.lastElementChild;
+    while (sort.parentElement !== list) { sort = sort.parentElement; if (!sort || sort === inner) return; }
+    head.dataset.drColl = 'head';
+    inner.dataset.drColl = 'inner';
+    sort.dataset.drColl = 'sort';
+    for (const c of head.children) {
+      if (c.classList.contains('dr-filters')) continue;
+      const m = c.textContent.match(/^\s*\((\d+)(?:\/(\d+))?\)\s*$/);
+      if (m) { c.dataset.drColl = 'count'; const t = m[2] ? m[1] + ' / ' + m[2] : m[1]; if (c.dataset.drN !== t) c.dataset.drN = t; }
+      else if (!c.childElementCount && !c.textContent) c.dataset.drColl = 'line';
+      else if (c.id) c.dataset.drColl = 'name';
+    }
+    // what lies between the head and the sorting row (rules of a dynamic collection)
+    // measured from the page, not from the head: that one moves along when scrolling
+    const up = Math.round(list.getBoundingClientRect().top - inner.getBoundingClientRect().top) - inner.clientTop;
+    if (up > 0 && sc.drUp !== up) { sc.drUp = up; sc.style.setProperty('--dr-coll-up', up + 'px'); }
+
+    let bar = head.querySelector(':scope > .dr-filters');
+    if (!bar) {
+      bar = el('div', 'dr-filters');
+      for (const k of ['all', 'installed', 'never', 'friends']) {
+        const b = el('button', null, L['coll_' + k]);
+        b.type = 'button';
+        b.dataset.k = k;
+        b.append(el('span'));
+        b.addEventListener('click', () => { if (core.want === k) return; core.want = k; coll.sc.scrollTop = 0; coll.page.forceUpdate(); collectionPage(); });
+        bar.append(b);
+      }
+      head.append(bar);
+    }
+    const n = core.counts();
+    for (const b of bar.children) {
+      const k = b.dataset.k, on = core.want === k;
+      b.classList.toggle('on', on);
+      b.hidden = !on && k !== 'all' && (!n[k] || n[k] === n.all); // a filter that would change nothing
+      const t = k === 'all' ? '' : String(n[k]);
+      if (b.lastChild.textContent !== t) b.lastChild.textContent = t;
+    }
+  }
+
+  // the alphabet: shown when the covers really are in its order
+  function letters() {
+    const { sc, core } = coll, grids = [...core.grids].filter((g) => g.m_elGrid.current && sc.contains(g.m_elGrid.current));
+    let nav = sc.parentElement.querySelector(':scope > .dr-az');
+    const kids = grids.length === 1 && grids[0].props.childElements;
+    if (kids && kids !== coll.order) {
+      coll.order = kids;
+      const first = {};
+      let at = 0, wrong = 0;
+      coll.of = kids.map((c, i) => {
+        const app = appIn(c), l = app ? letterOf(app) : '', r = LETTERS.indexOf(l);
+        if (!l) return '';
+        if (r < at) wrong++; else { at = r; if (!(l in first)) first[l] = i; }
+        return l;
+      });
+      coll.marks = wrong <= kids.length * 0.02 && Object.keys(first).length > 2 ? first : null;
+    }
+    const show = !!(kids && coll.marks && sc.scrollHeight > sc.clientHeight * 1.5);
+    if (sc.hasAttribute('data-dr-az') !== show) { sc.toggleAttribute('data-dr-az', show); core.refit(); } // the covers get its room, or make room
+    if (!show) { if (nav) nav.hidden = true; return; }
+    coll.grid = grids[0];
+    if (!nav) {
+      nav = el('nav', 'dr-az');
+      for (const l of LETTERS) {
+        const b = el('button', null, l);
+        b.type = 'button';
+        b.addEventListener('click', () => {
+          coll.jump = l;
+          const p = coll.grid.props, row = Math.floor(coll.marks[l] / p.iItemsPerRow);
+          const top = coll.grid.m_elGrid.current.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop;
+          sc.scrollTop = row ? top + row * (p.childHeight + p.gridRowGap) - 60 - p.gridRowGap : 0;
+        });
+        nav.append(b);
+      }
+      sc.parentElement.append(nav);
+    }
+    nav.hidden = false;
+    for (const b of nav.children) b.disabled = !(b.textContent in coll.marks);
+    markLetter();
+  }
+  function markLetter() {
+    const { sc, grid } = coll, nav = sc && sc.parentElement && sc.parentElement.querySelector(':scope > .dr-az');
+    if (!nav || nav.hidden || !grid || !grid.m_elGrid.current || !coll.of) return;
+    const p = grid.props, past = sc.getBoundingClientRect().top + 60 - grid.m_elGrid.current.getBoundingClientRect().top;
+    // the row that lies at the top for the most part
+    let i = Math.max(0, Math.round(past / (p.childHeight + p.gridRowGap))) * p.iItemsPerRow;
+    while (i > 0 && !coll.of[i]) i--;
+    const row = coll.of.slice(i, i + p.iItemsPerRow);
+    // a letter just jumped to may begin in the middle of this row
+    // or, at the very end of the page, further down than it can scroll
+    const end = sc.scrollTop + sc.clientHeight > sc.scrollHeight - 2;
+    const now = coll.jump && (row.includes(coll.jump) || (end && LETTERS.indexOf(coll.jump) > LETTERS.indexOf(row[0]))) ? coll.jump : row[0];
+    for (const b of nav.children) b.classList.toggle('on', b.textContent === now);
+  }
+
+  // pointing at a cover: hours and a play button on its foot
+  function coverFoot(e) {
+    const box = e.target.closest && e.target.closest('.LibraryItemBox');
+    if (!box || !coll.sc.contains(box)) return;
+    if (!coll.foot) {
+      const f = coll.foot = el('div', 'dr-foot'), b = el('button');
+      b.type = 'button';
+      f.append(el('span'), b);
+      for (const t of ['mousedown', 'pointerdown', 'dblclick']) b.addEventListener(t, (ev) => ev.stopPropagation());
+      b.addEventListener('click', (ev) => { ev.stopPropagation(); ev.preventDefault(); if (f.app) playGame(shared(), f.app); });
+    }
+    const f = coll.foot;
+    if (f.parentElement === box && f.box === box) return;
+    hoursIndex();
+    const app = byId && gameOf(box);
+    if (!app) { f.remove(); return; }
+    f.app = app; f.box = box;
+    f.firstChild.textContent = app.minutes_playtime_forever ? hoursOf(app) : L.never;
+    f.lastChild.textContent = app.installed ? L.play : L.install;
+    f.lastChild.className = app.installed ? 'on' : '';
+    box.append(f);
+  }
+
   // downloads: the board's title row (with free disk space) and the current
   // download's name, status and progress beside its cover
   let diskText = '';
@@ -1065,6 +1343,7 @@
     try { topCells(); } catch (e) { window.__drifterErr = 'cells: ' + String(e && e.stack || e).slice(0, 300); document.documentElement.classList.remove('dr-bar'); }
     try { linksUp(); } catch (e) { window.__drifterErr = 'links: ' + String(e).slice(0, 200); const s = document.querySelector('.LinksSection'); if (s) s.dataset.drLinks = 'down'; }
     try { stuckLinks(); } catch (e) { window.__drifterErr = 'stuck links: ' + String(e).slice(0, 200); }
+    try { collectionPage(); } catch (e) { window.__drifterErr = 'collection: ' + String(e && e.stack || e).slice(0, 300); }
     try { navButtons(); homeHeader(); gameTitle(); sgdbButton(); installedTags(); awayMarks(); downloadsLayout(); }
     catch (e) { window.__drifterErr = 'layout: ' + String(e && e.stack || e).slice(0, 300); }
   }

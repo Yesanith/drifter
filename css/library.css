@@ -1435,3 +1435,130 @@ html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { disp
 
 /* the award icon under community posts carries its blue in the drawing */
 .MainPanel path[fill="#2A83CF" i] { fill: var(--dr-muted) !important; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   LAYOUT - the page of one collection
+   one slim bar (name, count, filters | sorting, SGDB) that stays on top,
+   covers in even gaps, the alphabet on the right. js/drifter.js marks the
+   parts (Steam gives them no readable names) and sets the cover sizes
+   ═══════════════════════════════════════════════════════════════════ */
+[data-dr-coll=page] { container: dr-coll / inline-size; }
+[data-dr-coll=page] [data-dr-coll=inner] { padding: 0 24px 24px !important; margin: 0 !important; box-sizing: border-box; }
+[data-dr-coll=page][data-dr-az] [data-dr-coll=inner] { padding-right: 64px !important; }
+
+/* flow-root: otherwise lifting the sorting row lifts the whole list, and the script measures a wrong height */
+[data-dr-coll=inner] > :has(> [data-dr-coll=sort]) { display: flow-root !important; margin: 0 !important; padding: 0 !important; }
+[data-dr-coll=head] {
+  position: sticky; top: 0; z-index: 5;
+  display: flex !important; align-items: stretch !important; gap: 0 !important;
+  height: 60px !important; margin: 0 -24px !important; padding: 0 !important; box-sizing: border-box;
+  background: var(--dr-bg); border-bottom: 1px solid var(--dr-line);
+}
+[data-dr-az] [data-dr-coll=head] { margin-right: -64px !important; }
+[data-dr-coll=head] > * { order: 2; align-self: center; flex: none; margin: 0 !important; }
+[data-dr-coll=head] > [data-dr-coll=name] {
+  order: 1; flex: 0 1 auto; min-width: 60px; padding: 0 0 0 24px !important;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 26px !important; font-weight: 700 !important; line-height: 60px !important; letter-spacing: -.02em; text-transform: none !important;
+  color: var(--dr-text) !important;
+}
+[data-dr-coll=head] > [data-dr-coll=count] { order: 3; padding: 0 24px 0 12px !important; font-size: 0 !important; }
+[data-dr-coll=count]::after { content: attr(data-dr-n); font-family: var(--dr-label-font); font-size: 14px; color: var(--dr-accent); }
+[data-dr-coll=head] > .dr-filters { order: 4; align-self: stretch; display: flex; border-left: 1px solid var(--dr-line); }
+[data-dr-coll=head] > [data-dr-coll=line] { order: 5; flex: 1 0 0; background: none !important; }
+
+.dr-filters button {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0; padding: 0 20px; height: 100%;
+  background: transparent; border: none; border-right: 1px solid var(--dr-line); border-radius: 0;
+  font-family: var(--dr-label-font); font-size: 13px; text-transform: var(--dr-label-case); white-space: nowrap;
+  color: var(--dr-muted); cursor: pointer;
+}
+.dr-filters button[hidden] { display: none; }
+.dr-filters button span { color: var(--dr-faint); }
+.dr-filters button span:empty { display: none; }
+.dr-filters button:hover { background: var(--dr-raise); color: var(--dr-text); }
+.dr-filters button.on { background: var(--dr-accent); color: var(--dr-accent-ink); font-weight: 700; }
+.dr-filters button.on span { color: inherit; font-weight: 400; }
+
+/* the sorting row is lifted into the bar; it stays on top along with it */
+[data-dr-coll=sort] {
+  position: sticky !important; top: 0; z-index: 6;
+  display: flex !important; align-items: stretch !important;
+  width: fit-content !important; height: 59px; box-sizing: border-box;
+  margin: calc(-1 * var(--dr-coll-up)) -24px calc(var(--dr-coll-up) - 59px) auto !important; padding: 0 !important;
+}
+[data-dr-az] [data-dr-coll=sort] { margin-right: -64px !important; }
+[data-dr-coll=sort] > * { display: flex !important; align-items: center !important; height: auto !important; margin: 0 !important; padding: 0 !important; background: var(--dr-bg); border-left: 1px solid var(--dr-line); }
+[data-dr-coll=sort] > :last-child:not(.easygrid-button, :has(button)) { order: -1; padding: 0 20px !important; border: none; }
+[data-dr-coll=sort] > :last-child:not(.easygrid-button, :has(button)) * { font-family: var(--dr-label-font); font-size: 12px !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
+[data-dr-coll=sort] > :has(> .DialogDropDown) > :first-child:not(.DialogDropDown) { display: none; }
+[data-dr-coll=sort] .DialogDropDown,
+[data-dr-coll=sort] .easygrid-button .DialogButton {
+  display: flex !important; align-items: center; gap: 8px;
+  height: 59px !important; margin: 0 !important; padding: 0 20px !important; box-sizing: border-box;
+  background: transparent !important; border: none !important; border-radius: 0 !important;
+  font-family: var(--dr-label-font) !important; font-size: 13px !important; text-transform: var(--dr-label-case);
+  color: var(--dr-text) !important;
+}
+[data-dr-coll=sort] .DialogDropDown > * { height: auto !important; margin: 0 !important; padding: 0 !important; background: none !important; font-size: 13px !important; color: inherit !important; }
+[data-dr-coll=sort] .easygrid-button .DialogButton { color: var(--dr-muted) !important; }
+[data-dr-coll=sort] .DialogDropDown:hover,
+[data-dr-coll=sort] .easygrid-button .DialogButton:hover { background: var(--dr-raise) !important; color: var(--dr-text) !important; }
+
+/* covers start below the bar; the heads of sections (sorted by date…) stop under it */
+[data-dr-coll=page] .CSSGrid_Measure { margin-top: 12px; }
+[data-dr-coll=page] div:has(> :first-child:empty) + .CSSGrid_Measure { margin-top: 18px; }
+[data-dr-coll=page] div:has(+ .CSSGrid_Measure):has(> :first-child:empty) { height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden; }
+[data-dr-coll=page] div:has(+ .CSSGrid_Measure) { top: 60px !important; }
+
+/* Steam hangs the sort label (date, score…) below the cover: the gaps are too small for it */
+[data-dr-coll=page] .LibraryItemBoxSubscript { transform: translateY(-16px); }
+
+/* installed: a line on the cover's foot instead of the tag */
+[data-dr-coll=page] .LibraryItemBox > .dr-tag { top: auto; right: 0; bottom: 0; left: 0; height: 4px; padding: 0; background: var(--dr-accent); font-size: 0; }
+[data-dr-coll=page] .LibraryItemBox:hover { border-color: var(--dr-accent); }
+.LibraryItemBox > .dr-foot {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
+  display: none; align-items: center; justify-content: space-between; gap: 8px;
+  height: 42px; padding: 0 8px 0 12px; box-sizing: border-box;
+  background: rgba(10, 10, 10, .93);
+  font-family: var(--dr-label-font); font-size: 12px; text-transform: var(--dr-label-case); white-space: nowrap; color: var(--dr-text);
+}
+.LibraryItemBox:hover > .dr-foot { display: flex; }
+.dr-foot button {
+  height: 28px; margin: 0; padding: 0 12px;
+  background: transparent; border: 1px solid var(--dr-line-hover); border-radius: 0;
+  font: inherit; font-weight: 700; text-transform: inherit; color: var(--dr-text); cursor: pointer;
+}
+.dr-foot button.on { background: var(--dr-accent); border-color: var(--dr-accent); color: var(--dr-accent-ink); }
+.dr-foot button:hover { filter: brightness(1.12); }
+
+/* the alphabet */
+.dr-az {
+  position: absolute; top: 60px; right: 0; bottom: 0; z-index: 4;
+  display: flex; flex-direction: column; justify-content: space-between;
+  width: 40px; padding: 8px 0; box-sizing: border-box;
+  background: var(--dr-bg); border-left: 1px solid var(--dr-line);
+}
+.dr-az[hidden] { display: none; }
+.dr-az button {
+  flex: 1 1 0; min-height: 0; margin: 0; padding: 0;
+  background: transparent; border: none; border-radius: 0;
+  font-family: var(--dr-label-font); font-size: 13px; line-height: 1; color: var(--dr-muted); cursor: pointer;
+}
+.dr-az button:hover { background: var(--dr-raise); color: var(--dr-text); }
+.dr-az button.on { color: var(--dr-accent); font-weight: 700; }
+.dr-az button:disabled { background: none; color: var(--dr-line-strong); cursor: default; }
+
+/* smaller windows: the least needed parts go first */
+@container dr-coll (max-width: 1500px) {
+  [data-dr-coll=sort] > :last-child:not(.easygrid-button, :has(button)) { display: none !important; }
+}
+@container dr-coll (max-width: 1150px) {
+  .dr-filters button[data-k=friends]:not(.on) { display: none; }
+  .dr-filters button { padding: 0 14px; font-size: 12px; }
+  [data-dr-coll=head] > [data-dr-coll=name] { font-size: 20px !important; }
+}
+@container dr-coll (max-width: 860px) { .dr-filters button[data-k=never]:not(.on), .dr-filters button span { display: none; } }
+@container dr-coll (max-width: 680px) { .dr-filters { display: none !important; } }
