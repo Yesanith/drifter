@@ -18,22 +18,6 @@
   "RootColors": "css/colors.css",
   "Steam-WebKit": "css/webkit.css",
   "Conditions": {
-    "Monochrome artwork": {
-      "description": "Game art and covers are desaturated until you point at them, in the library and in Big Picture.",
-      "tab": "Look",
-      "default": "no",
-      "values": {
-        "yes": {
-          "TargetCss": {
-            "affects": [
-              ".*"
-            ],
-            "src": "css/options/mono-art.css"
-          }
-        },
-        "no": {}
-      }
-    },
     "Mono labels": {
       "description": "Tabs, headings and small labels in a monospace face, in capitals.",
       "tab": "Look",
@@ -240,6 +224,22 @@
             "src": "css/options/add-shelf-hidden.css"
           }
         }
+      }
+    },
+    "Monochrome artwork": {
+      "description": "Art and covers of games that are not installed are desaturated until you point at them, in the library and in Big Picture.",
+      "tab": "Library",
+      "default": "no",
+      "values": {
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "css/options/mono-art.css"
+          }
+        },
+        "no": {}
       }
     },
     "Dim games not installed": {

@@ -1,25 +1,13 @@
-/* switch «Monochrome artwork»: covers and game art desaturated until pointed at */
-.LibraryItemBox img,
-#dr-home .dr-hero img,
-#dr-home .dr-card img,
-.DownloadSectionActiveItem .HeroAndLogo img,
-.Header .TopCapsule .HeaderBackgroundImage img.ImgSrc,
-.CommunityItem img,
-.PartnerEvent img,
-.PartnerEventRowCapsule img,
-.AppGameInfoContainer .PortraitImage img,
-body.GamepadUIPopupWindowBody .BasicGameCarouselItem img,
-body.GamepadUIPopupWindowBody .GameCapsule img {
+/* switch «Monochrome artwork»: art of games that are not installed is desaturated until
+   pointed at; installed games keep their colours. js/drifter.js marks what is not
+   installed (data-dr-away) */
+[data-dr-away]:is(.LibraryItemBox, .dr-hero, .dr-card, .BasicGameCarouselItem, .GameCapsule) img,
+.Header .TopCapsule[data-dr-away] .HeaderBackgroundImage img.ImgSrc {
   filter: saturate(.2) !important;
-  transition: filter .2s;
+  transition: filter .2s, opacity .2s;
 }
-.LibraryItemBox:hover img,
-#dr-home .dr-hero:hover img,
-#dr-home .dr-card:hover img,
-.DownloadSectionActiveItem .HeroAndLogo:hover img,
-.Header .TopCapsule:hover .HeaderBackgroundImage img.ImgSrc,
-.CommunityItem:hover img,
-.PartnerEvent:hover img,
-.PartnerEventRowCapsule:hover img,
+[data-dr-away]:is(.LibraryItemBox, .dr-hero, .dr-card):hover img,
+.dr-card[data-dr-away]:focus-visible img,
+.Header .TopCapsule[data-dr-away]:hover .HeaderBackgroundImage img.ImgSrc,
 body.GamepadUIPopupWindowBody .gpfocus img,
 body.GamepadUIPopupWindowBody .gpfocuswithin img { filter: none !important; }

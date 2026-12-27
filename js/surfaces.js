@@ -700,11 +700,11 @@
 
     const newsRow = () => (news.length && saved["What's New"] !== 'Hide' ? [el('div', 'cap2', words(all('.UpdatesContainer .HeaderPageControls .Name')[0])), el('div', 'news' + (saved["What's New"] === 'Compact' ? ' small' : ''), ...news)] : []);
     const banner = () => [
-      el('div', 'hero', setImg(el('img'), H.heroUrls(app))),
+      el('div', 'hero' + (app.installed ? '' : ' away'), setImg(el('img'), H.heroUrls(app))),
       el('div', 'head', el('div', null, el('div', 'kick', '// ' + L.last + ' · ' + L.open), el('div', 'ttl', app.display_name)), el('span', 'play', '▶ ' + (app.installed ? L.play : L.install)), el('span', 'more', '≡')),
       el('div', 'stats', stat(L.playtime, H.hoursOf(app)), stat(L.lastPlayed, H.whenOf(app.rt_last_time_played)), stat(L.ach, H.achText(o, app.appid)), stat(L.two, two ? H.hoursOf({ minutes_playtime_forever: two }) : '-')),
       el('div', 'cap2', L.recent),
-      el('div', 'cov', ...games.slice(1, 8).map((a) => el('div', 'card' + (yes('Dim games not installed') && !a.installed ? ' away' : ''), setImg(el('img'), H.portraitUrls(o, a)), el('div', 'nm', a.display_name), el('div', 'hr', H.hoursOf(a))))),
+      el('div', 'cov', ...games.slice(1, 8).map((a) => el('div', 'card' + (a.installed ? '' : ' away'), setImg(el('img'), H.portraitUrls(o, a)), el('div', 'nm', a.display_name), el('div', 'hr', H.hoursOf(a))))),
       ...newsRow()
     ];
     // without the banner Steam's own home shows: the news, the last games with the first one wide, then the next shelf
@@ -716,7 +716,7 @@
       return [
         ...newsRow(),
         el('div', 'cap2', title(last) || L.recent),
-        el('div', 'last', ...games.slice(0, 5).map((a, i) => el('div', i ? '' : 'wide', el('div', 'when', H.whenOf(a.rt_last_time_played)),
+        el('div', 'last', ...games.slice(0, 5).map((a, i) => el('div', (i ? '' : 'wide') + (a.installed ? '' : ' away'), el('div', 'when', H.whenOf(a.rt_last_time_played)),
           setImg(el('img'), i ? H.portraitUrls(o, a) : [...capsuleArt(o, a.appid).slice(1)]), !i && el('div', 'tm', el('span', 'k', L.playtime), el('span', null, H.hoursOf(a)))))),
         ...(pics.length ? [el('div', 'cap2', title(next)), el('div', 'last big', ...pics.map((u) => setImg(el('img'), [u])))] : [])
       ];
@@ -732,7 +732,7 @@
       el('div', 'home',
         ...(yes('Home banner') && app ? banner() : steamHome())),
       el('div', 'foot', ...foot));
-    const view = el('div', 'mini' + (yes('Monochrome artwork') ? ' grey' : '') + (yes('Mono labels') ? '' : ' plain') + (yes('Game list icons') ? '' : ' noicons') + (yes('Round avatars') ? ' round' : '') + ' ' + String(saved.Density || 'Default').toLowerCase(), lib);
+    const view = el('div', 'mini' + (yes('Monochrome artwork') ? ' grey' : '') + (yes('Dim games not installed') ? ' dim' : '') + (yes('Mono labels') ? '' : ' plain') + (yes('Game list icons') ? '' : ' noicons') + (yes('Round avatars') ? ' round' : '') + ' ' + String(saved.Density || 'Default').toLowerCase(), lib);
     view.setAttribute('aria-hidden', 'true');
     new ResizeObserver(() => { if (view.clientWidth) lib.style.zoom = view.clientWidth / 1600; }).observe(view);
     return view;

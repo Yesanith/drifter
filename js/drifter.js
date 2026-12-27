@@ -375,6 +375,7 @@
     document.documentElement.classList.add('dr-home-on');
 
     const hero = el('div', 'dr-hero');
+    if (!app.installed) hero.dataset.drAway = '';
     const himg = el('img');
     setImg(himg, heroUrls(app));
     hero.append(himg);
@@ -704,19 +705,31 @@
     cap.append(b);
   }
 
-  // covers: an INSTALLED tag, as on the Collections board; the cover's address names the game.
-  // The others are marked for the switch «Dim games not installed»
+  // the game a picture belongs to: its address names it, the user's own artwork included
+  function gameOf(node) {
+    const img = node.querySelector('img');
+    const m = img && (img.currentSrc || img.src).match(/\/(?:assets|apps|customimages)\/(\d+)/);
+    return m && byId.get(m[1]);
+  }
+  // covers: an INSTALLED tag, as on the Collections board
   function installedTags() {
     if (!hoursIndex()) return;
     for (const box of document.querySelectorAll('.LibraryItemBox.Portrait')) {
-      const img = box.querySelector('img');
-      const m = img && (img.currentSrc || img.src).match(/\/(?:assets|apps)\/(\d+)\//);
-      const app = m && byId.get(m[1]);
+      const app = gameOf(box);
       const tag = box.querySelector(':scope > .dr-tag');
       if (app && app.installed) { if (!tag) box.append(el('span', 'dr-tag', L.installed)); }
       else if (tag) tag.remove();
-      box.toggleAttribute('data-dr-away', !!app && !app.installed);
     }
+  }
+  // art of games that are not installed is marked for two switches: «Monochrome artwork»
+  // and «Dim games not installed»
+  function awayMarks() {
+    if (!hoursIndex()) return;
+    const mark = (node, app) => node.toggleAttribute('data-dr-away', !!app && !app.installed);
+    for (const box of document.querySelectorAll('.LibraryItemBox, .BasicGameCarouselItem, .GameCapsule')) mark(box, gameOf(box));
+    // the address of the page is the main window's; Big Picture has only the art to go by
+    const cap = document.querySelector('.Header .TopCapsule');
+    if (cap) mark(cap, document.body.matches('.DesktopUI') ? byId.get(hltbAppId(cap)) : gameOf(cap));
   }
 
   // downloads: the board's title row (with free disk space) and the current
@@ -806,7 +819,7 @@
     if (document.querySelector('.multiChatDialog')) return; // chat is drawn by js/surfaces.js
     // Big Picture shares the game page's title; the rest is the desktop window's
     if (document.body.matches('.GamepadUIPopupWindowBody')) {
-      try { gameTitle(); } catch (e) { window.__drifterErr = 'bpm title: ' + String(e).slice(0, 200); }
+      try { gameTitle(); awayMarks(); } catch (e) { window.__drifterErr = 'bpm title: ' + String(e).slice(0, 200); }
       return;
     }
     if (!document.body.matches('.DesktopUI')) return;
@@ -814,7 +827,7 @@
     try { familyCell(); } catch (e) { window.__drifterErr = 'family: ' + String(e).slice(0, 200); }
     try { linksUp(); } catch (e) { window.__drifterErr = 'links: ' + String(e).slice(0, 200); const s = document.querySelector('.LinksSection'); if (s) s.dataset.drLinks = 'down'; }
     try { stuckLinks(); } catch (e) { window.__drifterErr = 'stuck links: ' + String(e).slice(0, 200); }
-    try { navButtons(); homeHeader(); gameTitle(); sgdbButton(); installedTags(); downloadsLayout(); }
+    try { navButtons(); homeHeader(); gameTitle(); sgdbButton(); installedTags(); awayMarks(); downloadsLayout(); }
     catch (e) { window.__drifterErr = 'layout: ' + String(e && e.stack || e).slice(0, 300); }
   }
 
