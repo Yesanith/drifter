@@ -33,7 +33,7 @@
     playedToday: 'PLAYED TODAY', lastPlayed: 'LAST PLAYED', friendsOn: (n) => n + (n === 1 ? ' friend online' : ' friends online'), idle: 'IDLE', downloading: 'DOWNLOADING', play: 'PLAY', install: 'INSTALL',
     by: 'by', customize: 'THEME OPTIONS', inUse: 'IN USE', h: ' H'
   };
-  const locale = TR ? 'tr-TR' : undefined;
+  const locale = TR ? 'tr-TR' : 'en-GB'; // dates in the language of the labels
 
   // Steam's stores live in the context that opened this window
   function shared() {
@@ -659,13 +659,40 @@
   }
 
   /* ═══════════ Millennium's themes page: the theme's settings ═══════════ */
+  // the texts of skin.json are English; these are their Turkish versions. The names stay
+  // the keys: Millennium saves a switch under its English name
+  const COND_TR = {
+    'Mono labels': ['Eş aralıklı etiketler', 'Sekmeler, başlıklar ve küçük etiketler eş aralıklı yazı tipiyle ve büyük harfle yazılır.'],
+    'Round avatars': ['Yuvarlak avatarlar', 'Temanın kare avatarları yerine yuvarlak avatarlar.'],
+    'Reduce motion': ['Daha az hareket', 'Üzerine gelme ve panel animasyonlarını kapatır.'],
+    'News button': ['Haberler düğmesi', 'Üst çubuktaki megafon.'],
+    'Big Picture button': ['Big Picture düğmesi', 'Üst çubuktaki Big Picture düğmesi. Big Picture, Görünüm menüsünden yine açılır.'],
+    'Address bar': ['Adres çubuğu', 'Mağazanın ve diğer web sayfalarının üstündeki adres satırı. Kapalıyken geri ve ileri düğmeleri sekmelerin yanına geçer.'],
+    'Density': ['Yoğunluk', 'Oyun listesinin yazı boyutu (satır yüksekliğini Steam belirler).'],
+    'Game list icons': ['Oyun listesi simgeleri', 'Oyun listesinde her oyunun simgesini gösterir. Kapalıyken yalnızca adlar görünür.'],
+    'Home banner': ['Ana sayfa afişi', 'Kütüphane ana sayfasında son oynadığın oyunun büyük afişi. Kapalıyken Steam\'in kendi ana sayfası görünür.'],
+    'Text game titles': ['Yazıyla oyun başlıkları', 'Oyunun adı, sayfasında büyük yazıyla gösterilir. Kapalıyken oyunun kendi logosu görünür.'],
+    "What's New": ['Yenilikler', 'Kütüphane ana sayfasındaki haber satırı. Sıkışık: resimsiz kartlar.'],
+    'Add shelf button': ['Raf ekle düğmesi', 'Kütüphane ana sayfasındaki "Raf ekle" satırı.'],
+    'Monochrome artwork': ['Soluk oyun görselleri', 'Yüklü olmayan oyunların görselleri ve kapakları, üzerlerine gelene kadar soluk renkte görünür. Kütüphanede ve Big Picture\'da geçerlidir.'],
+    'Dim games not installed': ['Yüklü olmayanları karart', 'Yüklü olmayan oyunların kapakları, üzerlerine gelene kadar daha koyu görünür.'],
+    'Store broadcasts': ['Mağaza yayınları', 'Mağaza sayfalarındaki canlı yayın kutusu.'],
+    'Store footer': ['Mağaza alt bilgisi', 'Mağaza sayfalarının en altındaki bağlantılar.'],
+    'Blur mature images': ['Yetişkin görsellerini bulanıklaştır', 'Yetişkin içerik uyarısı olan oyun sayfalarındaki resimler ve videolar, üzerlerine gelene kadar bulanık görünür.'],
+    'Wallet balance': ['Cüzdan bakiyesi', 'Adının yanındaki ve hesap menüsündeki Steam Cüzdanı bakiyen. Bulanık: üzerine gelince okunur.']
+  };
+  const WORD_TR = { Look: 'Görünüm', Library: 'Kütüphane', Store: 'Mağaza', Privacy: 'Gizlilik', Show: 'Göster', Hide: 'Gizle', Blur: 'Bulanık', Compact: 'Sıkışık', Default: 'Varsayılan', Roomy: 'Geniş' };
+  const condName = (c) => (TR && COND_TR[c] ? COND_TR[c][0] : c);
+  const condText = (c, cond) => (TR && COND_TR[c] ? COND_TR[c][1] : cond.description || '');
+  const word = (w) => (TR && WORD_TR[w]) || w;
   const mil = { data: null, colors: null, asked: false, changed: false };
   const ACCENTS = ['#C6F432', '#FF5C39', '#4DD7FA', '#F2F2F2', '#FFB627', '#FF7AC6'];
   function millennium() {
     const page = document.querySelector('.MillenniumSettings [role=tabpanel][id$="/themes_Content"] .DialogBody');
     // Millennium's sections share one container: leave it when another section opens
     const old = document.getElementById('dr-s-mil');
-    if (old && old.parentElement !== page) old.remove();
+    const side = page && page.parentElement;
+    if (old && old.parentElement !== side) old.remove();
     if (!page) return;
     const o = shared();
     const M = o && o.Millennium;
@@ -685,10 +712,10 @@
     for (const c of Object.keys(conds)) if (saved[c] === undefined) saved[c] = conds[c].default;
     const accent = ((mil.colors || []).find((c) => c.color === '--dr-accent') || {}).hex || '#C6F432';
     const vals = Object.keys(conds).map((c) => saved[c]);
-    const key = JSON.stringify([vals, accent, mil.changed, !!document.querySelector('.GameListEntryContainer')]);
-    let box = page.querySelector(':scope > #dr-s-mil');
+    const key = JSON.stringify([vals, accent, mil.changed]);
+    let box = side.querySelector(':scope > #dr-s-mil');
     if (box && box.dataset.key === key) return;
-    if (!box) { box = el('div'); box.id = 'dr-s-mil'; page.append(box); }
+    if (!box) { box = el('div'); box.id = 'dr-s-mil'; box.lang = TR ? 'tr' : 'en'; side.append(box); }
     box.dataset.key = key;
     const again = () => quiet('millennium', millennium);
 
@@ -706,34 +733,19 @@
     }).catch((e) => { window.__drSurfErr = 'colour: ' + e; });
 
     const yes = (c) => saved[c] === 'yes';
-    const H = window.__drHome;
-    if (!H) { setTimeout(again, 500); delete box.dataset.key; return; }
-    const games = H.recentGames(o, 3);
-    const cover = (a) => setImg(el('img'), H.portraitUrls(o, a));
-    const pics = {
-      'Monochrome artwork': () => el('span', 'pc grey', ...games.map(cover)), 'Mono labels': () => el('span', 'pc aa', el('b', null, 'AA'), el('span', null, 'Aa')),
-      'Game list icons': () => el('span', 'pc rows', ...[62, 44, 54].map((w) => { const s = el('s'); s.style.width = w + 'px'; return el('span', null, el('i'), s); })),
-      'Home banner': () => el('span', 'pc wide', games[0] && setImg(el('img'), wideArt(o, games[0].appid))), 'Text game titles': () => el('span', 'pc tt', el('b', null, TR ? 'Başlık' : 'Title')),
-      'Round avatars': () => el('span', 'pc av', el('i', 'r'), el('i')), 'Reduce motion': () => el('span', 'pc tt', el('b', null, '→ ‖')),
-      'News button': () => el('span', 'pc ic', icon('<path d="M3 8v4h3l7 4V4L6 8zM16 8v4"/>')), 'Big Picture button': () => el('span', 'pc ic', icon('<path d="M2.5 4h15v10h-15zM7 17h6"/>')),
-      'Address bar': () => el('span', 'pc url', el('span', null, '← → store.steampowered.com')), 'Add shelf button': () => el('span', 'pc ic', icon('<path d="M10 4v12M4 10h12"/>')),
-      'Dim games not installed': () => el('span', 'pc away', ...games.map(cover)), 'Store broadcasts': () => el('span', 'pc ic', icon('<path d="M2.5 4.5h15v11h-15zM8.5 7.5v5l4-2.5z"/>')),
-      'Store footer': () => el('span', 'pc ic', icon('<path d="M3 3h14v14H3zM3 13h14M6 15h3"/>')), 'Blur mature images': () => el('span', 'pc blur', ...games.map(cover))
-    };
     const toggles = Object.keys(conds).filter((c) => { const v = Object.keys(conds[c].values || {}); return v.length && v.every((x) => x === 'yes' || x === 'no'); });
     const picks = Object.keys(conds).filter((c) => !toggles.includes(c) && conds[c].values);
     const tabs = [...new Set(Object.keys(conds).map((c) => conds[c].tab))];
-    const tabName = (t) => (TR && { Look: 'Görünüm', Library: 'Kütüphane', Store: 'Mağaza', Privacy: 'Gizlilik' }[t]) || t;
     const inTab = (list, t) => list.filter((c) => conds[c].tab === t);
     const own = el('input'); own.type = 'color'; own.value = accent; own.setAttribute('aria-label', TR ? 'Başka renk' : 'Another colour');
     own.addEventListener('change', () => setAccent(own.value.toUpperCase()));
     box.replaceChildren(
       el('header', null, el('h1', null, theme.data.name), el('span', null, S.by + ' ' + theme.data.author + ' · v' + theme.data.version)),
       el('section', null, el('h2', null, TR ? 'Vurgu rengi' : 'Accent'), el('div', 'acc', ...ACCENTS.map((c) => { const b = btn(c.toLowerCase() === accent.toLowerCase() ? 'on' : '', null, () => setAccent(c)); b.style.background = c; b.setAttribute('aria-label', c); return b; }), own)),
-      ...tabs.map((t) => el('section', null, el('h2', null, tabName(t)),
-        inTab(picks, t).length > 0 && el('div', 'picks', ...inTab(picks, t).map((c) => { const p = el('div', 'pick', el('span', null, c), el('div', 'seg', ...Object.keys(conds[c].values).map((v) => btn(saved[c] === v ? 'on' : '', v, () => setCond(c, v))))); p.title = conds[c].description || ''; return p; })),
-        inTab(toggles, t).length > 0 && el('div', 'tiles', ...inTab(toggles, t).map((c) => { const b = btn(yes(c) ? 'on' : '', null, () => setCond(c, yes(c) ? 'no' : 'yes')); b.setAttribute('aria-pressed', String(yes(c))); b.title = conds[c].description || ''; b.append((pics[c] || (() => el('span', 'pc')))(), el('span', 'cap', el('span', null, c), el('i', null, yes(c) ? (TR ? 'AÇIK' : 'ON') : (TR ? 'KAPALI' : 'OFF')))); return b; })))),
-      el('div', 'acts', btn('fill' + (mil.changed ? '' : ' idle'), TR ? 'UYGULAMAK İÇİN ARAYÜZÜ YENİLE' : 'RELOAD STEAM TO APPLY', () => quiet('reload', () => o.SteamClient.Browser.RestartJSContext())),
+      ...tabs.map((t) => el('section', null, el('h2', null, word(t)),
+        inTab(picks, t).length > 0 && el('div', 'picks', ...inTab(picks, t).map((c) => { const p = el('div', 'pick', el('span', null, condName(c)), el('div', 'seg', ...Object.keys(conds[c].values).map((v) => btn(saved[c] === v ? 'on' : '', word(v), () => setCond(c, v))))); p.title = condText(c, conds[c]); return p; })),
+        inTab(toggles, t).length > 0 && el('div', 'rows', ...inTab(toggles, t).map((c) => { const b = btn(yes(c) ? 'on' : '', null, () => setCond(c, yes(c) ? 'no' : 'yes')); b.setAttribute('aria-pressed', String(yes(c))); b.title = condText(c, conds[c]); b.append(el('span', null, condName(c)), el('i', 'sw')); return b; })))),
+      el('div', 'acts', btn('fill' + (mil.changed ? '' : ' idle'), TR ? 'YENİLE VE UYGULA' : 'RELOAD TO APPLY', () => quiet('reload', () => o.SteamClient.Browser.RestartJSContext())),
         btn('', TR ? 'SIFIRLA' : 'RESET', async () => { for (const c of Object.keys(conds)) if (conds[c].default && saved[c] !== conds[c].default) await setCond(c, conds[c].default); await setAccent('#C6F432'); }))
     );
   }

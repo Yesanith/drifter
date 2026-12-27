@@ -308,7 +308,7 @@
     if (days <= 0) return L.today;
     if (days === 1) return L.yesterday;
     if (days < 30) return L.daysAgo(days);
-    const locale = LANG === 'turkish' ? 'tr-TR' : undefined;
+    const locale = LANG === 'turkish' ? 'tr-TR' : 'en-GB'; // dates in the language of the labels
     return new Date(rt * 1000).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' }).toLocaleUpperCase(locale);
   }
   function achOf(o, id) {
@@ -351,9 +351,6 @@
       .sort((a, b) => b.rt_last_time_played - a.rt_last_time_played)
       .slice(0, n);
   }
-
-  // the theme's settings page (js/surfaces.js) shows covers beside its switches
-  window.__drHome = { recentGames, portraitUrls };
 
   // the home header: banner, title, play, stats strip, recent grid
   // switches are CSS files: a switch turned off sets a variable the script reads
