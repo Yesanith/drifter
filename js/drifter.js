@@ -352,8 +352,8 @@
       .slice(0, n);
   }
 
-  // the preview on the theme's settings page (js/surfaces.js) shows the same home
-  window.__drHome = { L, recentGames, hoursOf, whenOf, achText, portraitUrls, heroUrls };
+  // the theme's settings page (js/surfaces.js) shows covers beside its switches
+  window.__drHome = { recentGames, portraitUrls };
 
   // the home header: banner, title, play, stats strip, recent grid
   // switches are CSS files: a switch turned off sets a variable the script reads
