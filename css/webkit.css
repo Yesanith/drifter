@@ -1,5 +1,5 @@
-/* Drifter · Signal - web pages inside the client (Steam-WebKit).
-   The store gets the Signal look; community and profile pages are left alone.
+/* Drifter - web pages inside the client (Steam-WebKit).
+   The store gets the Drifter look; community and profile pages are left alone.
    html.dr-store and the data-dr-* marks come from js/drifter.js; until it has
    run, body.widestore (the store's own marker) stands in for the ground. */
 

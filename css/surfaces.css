@@ -1,4 +1,4 @@
-/* Drifter · Signal - the windows with a layout of their own (js/surfaces.js) */
+/* Drifter - the windows with a layout of their own (js/surfaces.js) */
 
 :where(:root:not(.MillenniumWindow_SteamBrowser)) {
   & :is(#dr-lanes, #dr-poster, [id^=dr-s-]),

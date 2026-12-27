@@ -1,4 +1,4 @@
-// Drifter · Signal - runtime for what CSS alone cannot reach.
+// Drifter - runtime for what CSS alone cannot reach.
 //  1. Game list: the playtime of each game at the end of its row (the HRS column).
 //  2. Store pages: Steam's store is a React app with generated class names, so its
 //     blue buttons and navy panels are found by their colour and marked
@@ -278,7 +278,7 @@
     }
   }
 
-  /* ─── 1b. the Signal board's layout in the library: home header, game title ─── */
+  /* ─── 1b. Drifter's layout in the library: home header, game title ─── */
   // the address names the language only until the first page change; after that Steam is asked
   const LANG = (location.href.match(/LANGUAGE=([a-z_]+)/i) || [])[1] || (() => {
     try { return /^tr/.test(window.opener.LocalizationManager.m_rgLocalesToUse[0]) && 'turkish'; } catch (e) { return ''; }

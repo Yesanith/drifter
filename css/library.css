@@ -1,4 +1,4 @@
-/* Drifter · Signal - the main window (title "Steam"): title bar, tabs,
+/* Drifter - the main window (title "Steam"): title bar, tabs,
    game list, library home, game page, downloads, collections, bottom bar.
    Only Steam's readable class names are used; the hashed ones change with
    client updates. */
@@ -375,7 +375,7 @@ body.DesktopUI :not(img) { border-radius: 0 !important; }
 .BottomBar .AlertButton { background: transparent !important; border: 1px solid var(--dr-line-strong); }
 
 /* ═══════════════════════════════════════════════════════════════════
-   Signal mockup, main window: the details the boards draw
+   Drifter look, main window: details
    ═══════════════════════════════════════════════════════════════════ */
 
 /* ─── root menu: STEAM / VIEW / FRIENDS / GAMES / HELP ─── */
@@ -788,7 +788,7 @@ html.dr-hrs .SectionHeaderContent::after {
 .HighlightDiv .ProgressRow .ProgressBar::after { background: var(--dr-accent) !important; border-radius: 0 !important; }
 
 /* ═══════════════════════════════════════════════════════════════════
-   LAYOUT - Signal board: one 44 px top row
+   LAYOUT - one 44 px top row
    [ STEAM / VIEW / FRIENDS / GAMES / HELP ][01] STORE[02] LIBRARY … ··· ■ account  _ □ ×
    Steam draws two rows (title bar, then the tabs); the title bar's box is
    dissolved so its parts and the tab row share one flex line.
@@ -902,7 +902,7 @@ html.dr-hrs .SectionHeaderContent::after {
 .TopBar .WindowControls .title-bar-actions { position: static !important; height: 32px !important; margin: 0 !important; display: flex !important; flex-direction: row-reverse; align-items: center; }
 .TopBar .WindowControls .windowControlButton { position: static !important; margin: 0 !important; }
 
-/* ─── game list: rows of names (Signal board); icons are the «Game list icons» switch ─── */
+/* ─── game list: rows of names; icons are the «Game list icons» switch ─── */
 /* each row: [friend playing] [icon] name, the marker in a slot right beside the icon */
 .GameListEntryContainer { padding-left: 8px !important; }
 .GameListEntryContainer .StatusIcon {
@@ -918,7 +918,7 @@ html.dr-hrs .SectionHeaderContent::after {
 .SearchInput .DialogInput { height: 40px !important; padding-left: 14px !important; }
 
 /* ═══════════════════════════════════════════════════════════════════
-   LAYOUT - Signal board: library home (js/drifter.js draws #dr-home)
+   LAYOUT - library home (js/drifter.js draws #dr-home)
    banner two fifths of the window · "// LAST PLAYED · OPEN GAME PAGE →" · 56 px title · PLAY
    · four-cell stats strip · one row of recent games · Steam's own news row
    ═══════════════════════════════════════════════════════════════════ */
@@ -998,7 +998,7 @@ html.dr-home-on .ShowcaseOuter:has(.RecentGames) { display: none !important; }
 #dr-home .dr-card-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #dr-home .dr-card-hrs { font-family: var(--dr-label-font); font-size: 11px; color: var(--dr-dim); }
 
-/* ═══════════ LAYOUT - Signal board: game page title ═══════════ */
+/* ═══════════ LAYOUT - game page title ═══════════ */
 html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { display: none !important; }
 #dr-title {
   position: absolute;
@@ -1021,7 +1021,7 @@ html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { disp
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   LAYOUT - Signal board: Downloads
+   LAYOUT - Downloads
    title row · current download card (cover | status, name, % ; speed bars
    underneath | 2×2 stats) · queue boxes with a header row and numbered rows
    ═══════════════════════════════════════════════════════════════════ */

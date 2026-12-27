@@ -1,4 +1,4 @@
-/* Drifter · Signal - Big Picture. Loaded from css/base.css's patch (every window)
+/* Drifter - Big Picture. Loaded from css/base.css's patch (every window)
    and scoped to body.GamepadUIPopupWindowBody: a patch matching that body class
    on its own did not load. Steam shows controller focus by animating backgrounds,
    so focus here is a ring, never a fill. */

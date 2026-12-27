@@ -1,4 +1,4 @@
-// Drifter · Signal - the windows with a layout of their own:
+// Drifter - the windows with a layout of their own:
 //   the bell menu (lanes), pop-ups (posters), game properties, Recordings,
 //   Game Servers, Small Mode, Millennium's themes page and chat.
 // Each one is drawn from the data Steam's own window already holds; Steam's
