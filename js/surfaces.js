@@ -18,20 +18,20 @@
   const TR = LANG === 'turkish';
   const S = TR ? {
     sale: 'İndirimde', people: 'Kişiler', steam: 'Steam', readAll: 'TÜMÜNÜ GÖRÜNTÜLE →', none: 'Yeni bildirim yok', noneSub: 'İndirimler, arkadaşlar ve Steam haberleri burada görünür.',
-    open: 'AÇ', friendAsk: 'arkadaşın olmak istiyor', gift: 'sana bir hediye gönderdi', comment: 'yorum yaptı', playing: 'OYUNDA', online: 'ÇEVRİMİÇİ', message: 'MESAJ', ready: 'HAZIR', saved: 'KAYDEDİLDİ', ach: 'BAŞARIM', invite: 'DAVET', clip: 'KLİP',
+    open: 'AÇ', friendAsk: 'arkadaşın olmak istiyor', gift: 'sana bir hediye gönderdi', comment: 'yorum yaptı', playing: 'OYUNDA', online: 'ÇEVRİMİÇİ', message: 'MESAJ', ready: 'HAZIR', ach: 'BAŞARIM', invite: 'DAVET', 
     onDisk: 'DİSKTE', drive: 'SÜRÜCÜ', version: 'SÜRÜM', played: 'SON OYNAMA', hours: 'SÜRE', pub: 'Genel', notInst: 'YÜKLÜ DEĞİL',
     items: 'ÖĞE', clips: 'KLİP', shots: 'GÖRÜNTÜ', today: 'Bugün', yesterday: 'Dün', openClip: 'KLİBİ AÇ', openShot: 'GÖRÜNTÜYÜ AÇ', game: 'Oyun', len: 'Uzunluk', size: 'Boyut', res: 'Çözünürlük', when: 'Tarih', older: 'DAHA ESKİ GÜNLER', allGames: 'TÜM OYUNLAR', list: 'IZGARA', days: 'GÜNLER', noMedia: 'Henüz kayıt ya da ekran görüntüsü yok', shot: 'Ekran görüntüsü', clipOne: 'Klip',
-    servers: 'sunucu yanıt verdi', searching: 'aranıyor', search: 'ARA', stop: 'DUR', pick: 'Bir oyun seç', pickSub: 'Sunucuları görmek için yukarıdan bir oyun seç.', ping: 'ping', any: 'hepsi', full: 'dolu olmayan', empty: 'oyuncu olan', pass: 'parolasız', secure: 'VAC korumalı', name: 'sunucu adı_', map: 'harita_', join: 'BAĞLAN', info: 'AYRINTILAR', players: 'Oyuncular', noPlayers: 'Şu an kimse yok', locked: 'PAROLA', vac: 'VAC korumalı', noVac: 'VAC yok', more: 'DAHA FAZLA', sort: { ping: 'EN YAKIN', players: 'EN KALABALIK', name: 'AD' }, zero: 'Bu filtrelerle sunucu bulunamadı', unasked: 'Aramaya hazır', loading: 'YÜKLENİYOR', andMore: (n) => 've ' + n + ' kişi daha',
-    playedToday: 'BUGÜN OYNANDI', lastPlayed: 'SON OYNANAN', friendsOn: (n) => n + ' arkadaş çevrimiçi', idle: 'BOŞTA', downloading: 'İNDİRİLİYOR', play: 'OYNA', install: 'YÜKLE',
-    by: 'Yapan:', customize: 'TEMA AYARLARI', inUse: 'KULLANIMDA', h: ' SA'
+    servers: 'sunucu yanıt verdi', searching: 'aranıyor', search: 'ARA', pick: 'Bir oyun seç', pickSub: 'Sunucuları görmek için yukarıdan bir oyun seç.', ping: 'ping', any: 'hepsi', full: 'dolu olmayan', empty: 'oyuncu olan', pass: 'parolasız', secure: 'VAC korumalı', name: 'sunucu adı_', map: 'harita_', join: 'BAĞLAN', players: 'Oyuncular', locked: 'PAROLA', vac: 'VAC korumalı', noVac: 'VAC yok', more: 'DAHA FAZLA', sort: { ping: 'EN YAKIN', players: 'EN KALABALIK', name: 'AD' }, zero: 'Bu filtrelerle sunucu bulunamadı', unasked: 'Aramaya hazır',
+    playedToday: 'BUGÜN OYNANDI', friendsOn: (n) => n + ' arkadaş çevrimiçi', idle: 'BOŞTA', play: 'OYNA', install: 'YÜKLE',
+    by: 'Yapan:', h: ' SA'
   } : {
     sale: 'On sale', people: 'People', steam: 'Steam', readAll: 'VIEW ALL →', none: 'Nothing new', noneSub: 'Sales, friends and Steam news show up here.',
-    open: 'OPEN', friendAsk: 'wants to be friends', gift: 'sent you a gift', comment: 'left a comment', playing: 'PLAYING', online: 'ONLINE', message: 'MESSAGE', ready: 'READY', saved: 'SAVED', ach: 'ACHIEVEMENT', invite: 'INVITE', clip: 'CLIP',
+    open: 'OPEN', friendAsk: 'wants to be friends', gift: 'sent you a gift', comment: 'left a comment', playing: 'PLAYING', online: 'ONLINE', message: 'MESSAGE', ready: 'READY', ach: 'ACHIEVEMENT', invite: 'INVITE', 
     onDisk: 'ON DISK', drive: 'DRIVE', version: 'VERSION', played: 'LAST PLAYED', hours: 'PLAYTIME', pub: 'Public', notInst: 'NOT INSTALLED',
     items: 'ITEMS', clips: 'CLIPS', shots: 'SHOTS', today: 'Today', yesterday: 'Yesterday', openClip: 'OPEN CLIP', openShot: 'OPEN SCREENSHOT', game: 'Game', len: 'Length', size: 'Size', res: 'Resolution', when: 'Taken', older: 'OLDER DAYS', allGames: 'ALL GAMES', list: 'GRID', days: 'DAYS', noMedia: 'No recordings or screenshots yet', shot: 'Screenshot', clipOne: 'Clip',
-    servers: 'servers answered', searching: 'searching', search: 'SEARCH', stop: 'STOP', pick: 'Pick a game', pickSub: 'Choose a game above to see its servers.', ping: 'ping', any: 'any', full: 'not full', empty: 'has players', pass: 'no password', secure: 'VAC secured', name: 'server name_', map: 'map_', join: 'JOIN SERVER', info: 'DETAILS', players: 'Players', noPlayers: 'Nobody here right now', locked: 'PASSWORD', vac: 'VAC secured', noVac: 'no VAC', more: 'SHOW MORE', sort: { ping: 'CLOSEST', players: 'FULLEST', name: 'NAME' }, zero: 'No servers match these filters', unasked: 'Ready to search', loading: 'LOADING', andMore: (n) => 'and ' + n + ' more',
-    playedToday: 'PLAYED TODAY', lastPlayed: 'LAST PLAYED', friendsOn: (n) => n + (n === 1 ? ' friend online' : ' friends online'), idle: 'IDLE', downloading: 'DOWNLOADING', play: 'PLAY', install: 'INSTALL',
-    by: 'by', customize: 'THEME OPTIONS', inUse: 'IN USE', h: ' H'
+    servers: 'servers answered', searching: 'searching', search: 'SEARCH', pick: 'Pick a game', pickSub: 'Choose a game above to see its servers.', ping: 'ping', any: 'any', full: 'not full', empty: 'has players', pass: 'no password', secure: 'VAC secured', name: 'server name_', map: 'map_', join: 'JOIN SERVER', players: 'Players', locked: 'PASSWORD', vac: 'VAC secured', noVac: 'no VAC', more: 'SHOW MORE', sort: { ping: 'CLOSEST', players: 'FULLEST', name: 'NAME' }, zero: 'No servers match these filters', unasked: 'Ready to search',
+    playedToday: 'PLAYED TODAY', friendsOn: (n) => n + (n === 1 ? ' friend online' : ' friends online'), idle: 'IDLE', play: 'PLAY', install: 'INSTALL',
+    by: 'by', h: ' H'
   };
   const locale = TR ? 'tr-TR' : 'en-GB'; // dates in the language of the labels
 
@@ -512,7 +512,7 @@
     const again = () => { const b = pane.querySelector(':scope > #dr-s-srv'); if (b) b.dataset.key = ''; quiet('servers', servers); };
     if (!box) {
       box = el('div'); box.id = 'dr-s-srv';
-      const field = (cls, ph, val, set) => { const i = el('input', cls); i.placeholder = ph; i.value = val || ''; i.spellcheck = false; i.setAttribute('aria-label', ph.replace('_', '')); i.addEventListener('input', () => { srv.show = 80; set(i.value); setTimeout(again, 400); }); return i; };
+      const field = (cls, ph, val, set) => { const i = el('input', cls); i.placeholder = ph; i.value = val || ''; i.spellcheck = false; i.setAttribute('aria-label', ph.replace('_', '')); let wait = 0; i.addEventListener('input', () => { srv.show = 80; set(i.value); clearTimeout(wait); wait = setTimeout(again, 400); }); return i; };
       const now = () => { const q = propsUp(pane, (x) => x.serverBrowserState) || p; const s = q.serverBrowserState; return s.GetTabState((s.m_activeTab && s.m_activeTab.id) || s.m_activeTab || 'internet'); };
       box.append(el('div', 'chips', el('span', 'gt', '>'), el('span', 'set'), field('nm', S.name, pr.name, (v) => now().SetFilterName(v)), field('mp', S.map, pr.map, (v) => now().SetFilterMap(v))), el('div', 'cols', el('div', 'list'), el('aside')));
       pane.prepend(box);
@@ -526,7 +526,7 @@
       chip(S.empty, !!pr.NoEmpty, () => tab.SetFilterNoEmpty(!pr.NoEmpty)), chip(S.full, !!pr.NoFull, () => tab.SetFilterNoFull(!pr.NoFull)),
       chip(S.pass, !!pr.NoPassword, () => tab.SetFilterNoPassword(!pr.NoPassword)), chip(S.secure, pr.Secure === 1, () => tab.SetFilterSecure(pr.Secure === 1 ? 0 : 1)));
 
-    const by = { ping: (a, b) => a.ping - b.ping, players: (a, b) => b.players - a.players || a.ping - b.ping, name: (a, b) => plain(a.name).localeCompare(plain(b.name)) }[srv.sort];
+    const by = { ping: (a, b) => a.ping - b.ping, players: (a, b) => b.players - a.players || a.ping - b.ping, name: (a, b) => byText(plain(a.name), plain(b.name)) }[srv.sort];
     const rows = all.slice().sort(by);
     const same = (a, b) => a && b && a.ip === b.ip && a.port === b.port;
     const seats = (s) => {
@@ -571,6 +571,7 @@
   // search without accents or case (a Turkish lower case would turn FINAL into fınal)
   const fold = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
   const mini = { mode: 'recent', q: '', sel: 0, steam: false };
+  const byText = new Intl.Collator().compare;
   function smallMode() {
     if (!document.body.matches('.DesktopUI')) return;
     const o = shared();
@@ -585,17 +586,17 @@
     const top = Math.round(area.getBoundingClientRect().top);
     const games = (o.appStore.allApps || []).filter((a) => a && a.visible_in_game_list !== false && a.app_type !== 4 && a.app_type !== 1073741824 && a.display_name);
     const q = fold(mini.q.trim());
-    const name = (a, b) => (a.sort_as || a.display_name).localeCompare(b.sort_as || b.display_name);
+    const name = (a, b) => byText(a.sort_as || a.display_name, b.sort_as || b.display_name);
     let list = q ? games.filter((a) => fold(a.display_name).includes(q)) : mini.mode === 'recent' ? games.filter((a) => a.rt_last_time_played) : mini.mode === 'installed' ? games.filter((a) => a.installed) : games;
     if (q) list.sort((a, b) => (fold(b.display_name).startsWith(q) - fold(a.display_name).startsWith(q)) || (b.rt_last_time_played || 0) - (a.rt_last_time_played || 0));
     else if (mini.mode === 'recent') list = list.sort((a, b) => b.rt_last_time_played - a.rt_last_time_played).slice(0, 40);
     else list.sort(name);
     const pals = quiet('pals', () => o.friendStore.allFriends.filter((f) => f.persona && f.persona.is_online)) || [];
-    const dl = quiet('dl', () => o.downloadsStore.m_DownloadOverview) || {};
-    const pct = dl.update_appid && dl.update_bytes_to_download ? Math.floor((dl.update_bytes_downloaded / dl.update_bytes_to_download) * 100) : 0;
+    const dl = quiet('dl', () => o.downloadsStore.LocalDownloadOverview || o.downloadsStore.m_DownloadOverview) || {};
+    const pct = dl.update_appid ? Math.floor(dl.overall_percent_complete || 0) : 0;
     const line = dl.update_appid && !dl.paused ? '↓ ' + pct + '%' : '↓ ' + S.idle;
     mini.sel = Math.max(0, Math.min(mini.sel, list.length - 1));
-    const key = [q, mini.mode, mini.sel, mini.steam, list.length, list[0] && list[0].appid + ':' + list[0].installed, pals.length, line, top].join('|');
+    const key = [q, mini.mode, mini.sel, mini.steam, list.length, list[0] && list[0].appid, list.reduce((n, a) => n + (a.installed ? 1 : 0), 0), list.reduce((n, a) => n + (a.minutes_playtime_forever || 0), 0), pals.length, line, top].join('|');
     if (box && box.dataset.key === key) return;
     const again = () => quiet('mini', smallMode);
     const play = (a) => { if (a) quiet('play', () => (a.installed ? o.SteamClient.Apps.RunGame(String(a.gameid || a.m_gameid || a.appid), '', -1, 100) : openUrl(o, 'steam://install/' + a.appid))); };
@@ -634,13 +635,22 @@
     box.querySelector('nav').replaceChildren(...modes.map(([m, t]) => btn((m === 'steam' ? mini.steam : !mini.steam && mini.mode === m) ? 'on' : '', t, () => { mini.steam = m === 'steam'; if (m !== 'steam') { mini.mode = m; mini.sel = 0; box.querySelector('.list').scrollTop = 0; } again(); })));
     const max = Math.max(1, ...list.map((a) => a.minutes_playtime_forever || 0));
     const wrap = box.querySelector('.list'), y = wrap.scrollTop;
-    wrap.replaceChildren(...list.map((a, i) => {
-      const b = btn('g' + (i === mini.sel ? ' on' : '') + (a.installed ? '' : ' away'), null, () => { mini.sel = i; again(); });
-      b.addEventListener('dblclick', () => play(a));
-      const bar = el('i'); bar.style.width = ((a.minutes_playtime_forever || 0) / max) * 100 + '%';
-      b.append(bar, el('span', 'n', String(i + 1)), el('span', 't', a.display_name), el('span', 'h', hrs(a.minutes_playtime_forever)));
-      return b;
-    }));
+    // the rows are drawn again only when the games change; picking one moves the mark
+    const rows = list.map((a) => a.appid + ':' + (a.installed ? 1 : 0) + ':' + (a.minutes_playtime_forever || 0)).join();
+    if (wrap.drRows !== rows) {
+      wrap.drRows = rows;
+      wrap.replaceChildren(...list.map((a, i) => {
+        const b = btn('g' + (i === mini.sel ? ' on' : '') + (a.installed ? '' : ' away'), null, () => { mini.sel = i; again(); });
+        b.addEventListener('dblclick', () => play(a));
+        const bar = el('i'); bar.style.width = ((a.minutes_playtime_forever || 0) / max) * 100 + '%';
+        b.append(bar, el('span', 'n', String(i + 1)), el('span', 't', a.display_name), el('span', 'h', hrs(a.minutes_playtime_forever)));
+        return b;
+      }));
+    } else {
+      const was = wrap.querySelector('.g.on'), now = wrap.children[mini.sel];
+      if (was && was !== now) was.classList.remove('on');
+      if (now) now.classList.add('on');
+    }
     wrap.scrollTop = y;
     const first = (a) => { const c = (a.sort_as || a.display_name).normalize('NFD')[0].toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
     const have = new Set(games.map(first));
@@ -751,8 +761,8 @@
   }
 
   /* ═══════════ chat: numbered tabs on top, who it is on the left, messages on a dot grid ═══════════ */
-  const C = TR ? { play: 'Oynuyor:', join: 'OYUNA KATIL', invite: 'OYUNA DAVET ET', call: 'Sesli sohbet', add: 'Grup sohbeti oluştur', more: 'Diğer seçenekler', fresh: 'Arkadaş listesini aç', write: 'Bir mesaj yaz', you: 'sen', send: 'GÖNDER', voice: 'SESLİ SOHBET BAŞLAT', leave: 'AYRIL', channels: 'Kanallar', room: 'Sesli', unread: 'okunmamış' }
-    : { play: 'Playing', join: 'JOIN GAME', invite: 'INVITE TO GAME', call: 'Voice chat', add: 'Make a group chat', more: 'More', fresh: 'Open the friends list', write: 'Write a message', you: 'you', send: 'SEND', voice: 'START VOICE CHAT', leave: 'LEAVE', channels: 'Channels', room: 'Voice', unread: 'unread' };
+  const C = TR ? { join: 'OYUNA KATIL', invite: 'OYUNA DAVET ET', call: 'Sesli sohbet', add: 'Grup sohbeti oluştur', more: 'Diğer seçenekler', fresh: 'Arkadaş listesini aç', write: 'Bir mesaj yaz', you: 'sen', send: 'GÖNDER', voice: 'SESLİ SOHBET BAŞLAT', leave: 'AYRIL', channels: 'Kanallar', room: 'Sesli', unread: 'okunmamış' }
+    : { join: 'JOIN GAME', invite: 'INVITE TO GAME', call: 'Voice chat', add: 'Make a group chat', more: 'More', fresh: 'Open the friends list', write: 'Write a message', you: 'you', send: 'SEND', voice: 'START VOICE CHAT', leave: 'LEAVE', channels: 'Channels', room: 'Voice', unread: 'unread' };
   const icon = (d) => { const t = document.createElement('template'); t.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' + d + '</svg>'; return t.content.firstChild; };
   const IC = {
     call: '<path d="M3 8v4M6.5 5v10M10 2.5v15M13.5 6v8M17 8.5v3"/>', plus: '<path d="M10 4v12M4 10h12"/>',
@@ -925,7 +935,8 @@
   // A pop-up or menu is redrawn before it is painted, so Steam's own version never
   // shows; when changes keep coming they are gathered, longer in the big main window.
   const later = () => {
-    if (queued) return;
+    // out of sight, the main window waits; coming back into view calls this again
+    if (queued || (window.__drMain && document.hidden)) return;
     queued = true;
     const wait = (window.__drMain ? 200 : 30) - (performance.now() - ranAt);
     if (wait > 0) setTimeout(run, wait); else Promise.resolve().then(run);

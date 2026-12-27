@@ -156,9 +156,6 @@
   & body.DesktopUI .Toggle > .ToggleRail.Highlight,
   & body.DesktopUI .Toggle > .ToggleRail.Highlight::before { background: var(--dr-accent) !important; }
   & body.DesktopUI .Toggle > .ToggleRail.Highlight ~ .ToggleSwitch.On { background: var(--dr-accent-ink) !important; }
-  & .DialogCheckbox { border-radius: 0 !important; }
-  & body.DesktopUI .DialogCheckbox.Active { background: var(--dr-accent) !important; border-color: var(--dr-accent) !important; }
-  & body.DesktopUI .DialogCheckbox.Active svg { fill: var(--dr-accent-ink) !important; color: var(--dr-accent-ink) !important; }
   & body.DesktopUI .SliderTrack::before { border-radius: 0 !important; }
   & body.DesktopUI .Shared_Radio_Group { border-radius: 0 !important; border: 1px solid var(--dr-line); background: transparent !important; }
   & body.DesktopUI .Shared_Radio_Group .RadioButton { border-radius: 0 !important; }
@@ -344,8 +341,7 @@
   & .Toggle.Disabled { opacity: .45; }
 }
 
-/* every desktop window square, like the main window (images keep their shape;
-   «Square avatars» squares those) */
+/* every desktop window square (pictures keep their shape) */
 :where(:root:not(.MillenniumWindow_SteamBrowser)) {
   & body.DesktopUI :not(img),
   & body.fullheight :not(img) { border-radius: 0 !important; }
@@ -477,10 +473,20 @@
   & body.ModalDialogBody .playerName { color: var(--dr-text) !important; }
 
   /* checkboxes in every window */
-  & .DialogCheckbox { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line-hover) !important; }
-  & .DialogCheckbox.Active { background: var(--dr-accent) !important; box-shadow: inset 0 0 0 1px var(--dr-accent) !important; }
-  & .DialogCheckbox.Active svg,
-  & .DialogCheckbox.Active path { fill: var(--dr-accent-ink) !important; color: var(--dr-accent-ink) !important; }
+  & .DialogCheckbox { position: relative; border-radius: 0 !important; border-color: transparent !important; background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line-hover) !important; }
+  & .DialogCheckbox_Container:hover .DialogCheckbox:not(.Active, .Disabled),
+  & .DialogCheckbox:hover:not(.Active, .Disabled) { background: var(--dr-raise) !important; box-shadow: inset 0 0 0 1px var(--dr-muted) !important; }
+  & .DialogCheckbox.Active { background: var(--dr-accent) padding-box !important; box-shadow: none !important; }
+  & .DialogCheckbox_Container:focus-visible .DialogCheckbox { outline: 1px solid var(--dr-accent); outline-offset: 2px; }
+  /* the tick: Steam draws a line with a blue gradient; this one is a flat shape */
+  & .DialogCheckbox > svg { visibility: hidden; }
+  & .DialogCheckbox.Active::after { content: ""; position: absolute; inset: 0; background: var(--dr-accent-ink); clip-path: polygon(26.6% 41.4%, 42% 56.8%, 73.4% 25.4%, 82.6% 34.6%, 42% 75.2%, 17.4% 50.6%); }
+  /* its round sister: a ring, with a dot when chosen */
+  & .DialogRoundCheckboxField_Control { background: transparent !important; }
+  & .DialogRoundCheckboxField_OuterCircle { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line-hover) !important; }
+  & .DialogRoundCheckboxField_Container:hover .DialogRoundCheckboxField_OuterCircle { box-shadow: inset 0 0 0 1px var(--dr-muted) !important; }
+  & .DialogRoundCheckboxField_Control.Active .DialogRoundCheckboxField_OuterCircle { box-shadow: inset 0 0 0 1px var(--dr-accent) !important; }
+  & .DialogRoundCheckboxField_InnerCircle { background: var(--dr-accent) !important; box-shadow: none !important; }
 
   /* ─── game Properties → Game Versions & Betas ─── */
   & .BetaHeaderRow {

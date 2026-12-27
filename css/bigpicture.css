@@ -163,7 +163,6 @@ html.dr-bpm-view body {
    class names are unknown to the theme, so the rules are general: dark panels,
    square corners, the accent on what is selected or focused. */
 html.dr-bpm-view body {
-  & :not(img) { border-radius: 0 !important; }
   & [class*=Panel],
   & [class*=Container]:not([class*=Image]) { border-radius: 0 !important; }
   & .gpfocus,

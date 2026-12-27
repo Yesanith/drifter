@@ -16,6 +16,9 @@
      files a rule under its last class, but it cannot file an :is() with several
      names, so it tries such a rule on every element of the window. The sheets are
      therefore rewritten once: «.a :is(.Name, ._hash)» → «.a .Name, .a ._hash».
+     A rule that ends in a tag or in * has no class to be filed under. The browser can
+     still drop it at a glance when an ancestor is named by one plain class, so there
+     the nearest ancestor is split the same way.
      Same matches, same weight. The work is done in the context all of Steam's
      windows share, so the next window gets finished text at once. */
   const onWeb = !!location.hostname && location.hostname !== 'steamloopback.host';
@@ -68,7 +71,32 @@
           i = end;
         }
       }
-      return pick ? pick.n.map((n) => head + last.slice(0, pick.from) + n + last.slice(pick.end)) : [sel];
+      return pick ? pick.n.map((n) => head + last.slice(0, pick.from) + n + last.slice(pick.end)) : ancestor(sel, at);
+    };
+    // sel[from..] is the last part, which has no class of its own
+    const ancestor = (sel, from) => {
+      for (let end = from; ;) {
+        const stop = end;
+        while (end > 0 && /[\s>+~]/.test(sel[end - 1])) end--;
+        if (end <= 0) return [sel];
+        let start = end, depth = 0;
+        for (; start > 0; start--) {
+          const c = sel[start - 1];
+          if (c === ')' || c === ']') depth++;
+          else if (c === '(' || c === '[') depth--;
+          else if (!depth && /[\s>+~]/.test(c)) break;
+        }
+        // what stands before + or ~ is a sibling, not an ancestor
+        if (!/[+~]/.test(sel.slice(end, stop))) {
+          const part = sel.slice(start, end), open = part.search(/[(.#]/);
+          if (open >= 0 && part[open] !== '(') return [sel]; // it has a plain name already
+          if (open >= 0 && part.slice(0, open).endsWith(':is')) {
+            const shut = closing(part, open), n = shut < 0 ? null : names(part.slice(open + 1, shut));
+            if (n) return n.map((x) => sel.slice(0, start) + part.slice(0, open - 3) + x + part.slice(shut + 1) + sel.slice(end));
+          }
+        }
+        end = start;
+      }
     };
     const quicken = (css) => {
       css = css.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -285,9 +313,11 @@
   })() || 'english';
   const T = {
     turkish: { last: 'SON OYNANAN', open: 'OYUN SAYFASI →', play: 'OYNA', install: 'YÜKLE', playtime: 'OYNAMA SÜRESİ', lastPlayed: 'SON OYNAMA', ach: 'BAŞARIMLAR', two: 'SON 2 HAFTA', recent: 'SON AKTİVİTE', library: 'KÜTÜPHANE', never: 'HİÇ', today: 'BUGÜN', yesterday: 'DÜN', daysAgo: (n) => n + ' GÜN ÖNCE', h: ' SA', hrs: 'SAAT', installed: 'YÜKLÜ', downloads: 'İndirmeler', back: 'Geri', forward: 'İleri',
-      famFrom: 'KÜTÜPHANE', fam: 'AİLE', famMine: 'SENİN', famUsed: 'KULLANAN', famBy: 'PAYLAŞAN', famCopies: (n) => 'AİLE · ' + n + ' KOPYA' },
+      famFrom: 'KÜTÜPHANE', fam: 'AİLE', famMine: 'SENİN', famUsed: 'KULLANAN', famBy: 'PAYLAŞAN', famCopies: (n) => 'AİLE · ' + n + ' KOPYA',
+      downloading: 'İNDİRİLİYOR', paused: 'DURAKLATILDI', pause: 'DURAKLAT', resume: 'DEVAM ET', min: 'DK', hr: 'SA', dayShort: 'GÜN', left: (t) => t + ' KALDI', online: (n) => n + ' çevrimiçi', unread: (n) => n + ' okunmamış mesaj' },
     english: { last: 'LAST PLAYED', open: 'OPEN GAME PAGE →', play: 'PLAY', install: 'INSTALL', playtime: 'PLAYTIME', lastPlayed: 'LAST PLAYED', ach: 'ACHIEVEMENTS', two: 'LAST 2 WEEKS', recent: 'RECENT_ACTIVITY', library: 'LIBRARY', never: 'NEVER', today: 'TODAY', yesterday: 'YESTERDAY', daysAgo: (n) => n + ' DAYS AGO', h: ' H', hrs: 'HRS', installed: 'INSTALLED', downloads: 'Downloads', back: 'Back', forward: 'Forward',
-      famFrom: 'LIBRARY', fam: 'FAMILY', famMine: 'YOURS', famUsed: 'IN USE BY', famBy: 'SHARED BY', famCopies: (n) => 'FAMILY · ' + n + ' COPIES' }
+      famFrom: 'LIBRARY', fam: 'FAMILY', famMine: 'YOURS', famUsed: 'IN USE BY', famBy: 'SHARED BY', famCopies: (n) => 'FAMILY · ' + n + ' COPIES',
+      downloading: 'DOWNLOADING', paused: 'PAUSED', pause: 'PAUSE', resume: 'RESUME', min: 'MIN', hr: 'H', dayShort: 'DAYS', left: (t) => t + ' LEFT', online: (n) => n + ' online', unread: (n) => n + (n === 1 ? ' unread message' : ' unread messages') }
   };
   const L = T[LANG] || T.english;
 
@@ -346,15 +376,29 @@
     } catch (e) { window.__drifterErr = 'play: ' + String(e).slice(0, 200); }
   }
   function recentGames(o, n) {
-    return (o.appStore.allApps || [])
-      .filter((a) => a && a.rt_last_time_played && a.visible_in_game_list !== false && a.app_type !== 1073741824)
-      .sort((a, b) => b.rt_last_time_played - a.rt_last_time_played)
-      .slice(0, n);
+    // one pass, not a sort: this runs often, and a library can hold thousands
+    const top = [];
+    for (const a of o.appStore.allApps || []) {
+      const t = a && a.rt_last_time_played;
+      if (!t || (top.length === n && t <= top[n - 1].rt_last_time_played)) continue;
+      if (a.visible_in_game_list === false || a.app_type === 1073741824) continue;
+      let i = top.length;
+      while (i && top[i - 1].rt_last_time_played < t) i--;
+      top.splice(i, 0, a);
+      if (top.length > n) top.pop();
+    }
+    return top;
   }
 
   // the home header: banner, title, play, stats strip, recent grid
   // switches are CSS files: a switch turned off sets a variable the script reads
-  const isOff = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() === 'off';
+  // asking makes the browser finish its styles first, so an answer is kept for a while
+  const switches = {};
+  const isOff = (name) => {
+    const s = switches[name] || (switches[name] = { at: -1e9 }), now = performance.now();
+    if (now - s.at > 5000) { s.at = now; s.off = getComputedStyle(document.documentElement).getPropertyValue(name).trim() === 'off'; }
+    return s.off;
+  };
   function homeHeader() {
     const lh = document.querySelector('.LibraryHome');
     const o = shared();
@@ -685,6 +729,202 @@
     });
   }
 
+  /* ─── the top bar's own cells: add a game, downloads, friends ───
+     Steam keeps these in a bar at the bottom. That bar is hidden once the cells are
+     drawn (html.dr-bar), but it stays in the page: a cell presses the button Steam
+     drew, so its menu and its parental lock still work. */
+  const ICON = {
+    add: '<path d="M10 4v12M4 10h12"/>',
+    down: '<path d="M10 3v9M6 8.5l4 4 4-4M3.5 16.5h13"/>',
+    pause: '<path d="M7 4v12M13 4v12" stroke-width="2.4"/>',
+    play: '<path d="M6 4l9 6-9 6z"/>',
+    people: '<circle cx="7.5" cy="7" r="2.7"/><path d="M2.5 16c0-3 2-4.6 5-4.6s5 1.6 5 4.6M13 4.6a2.5 2.5 0 0 1 0 4.9M15 11.8c1.6.6 2.5 2 2.5 4.2"/>',
+    news: '<path d="M3 8v4h3l7 4V4L6 8zM16 8v4"/>',
+    bell: '<path d="M4 14h12l-1.6-2.4V8a4.4 4.4 0 0 0-8.8 0v3.6zM8.5 16.8h3"/>',
+    screen: '<path d="M2.5 4h15v10h-15zM7 17h6"/>'
+  };
+  const svgText = (name, color) => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="' + color + '" stroke-width="1.6">' + ICON[name] + '</svg>';
+  const svgOf = (name) => { const t = document.createElement('template'); t.innerHTML = svgText(name, 'currentColor'); return t.content.firstChild; };
+  // only the text node changes: the window's observers look at elements, and stay asleep
+  const say = (n, v) => { if (!n.firstChild) n.append(''); if (n.firstChild.nodeValue !== v) n.firstChild.nodeValue = v; };
+  const show = (n, on) => { if (n.hidden === on) n.hidden = !on; };
+  const only = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  const cells = { box: null, tip: null, tick: 0, online: 0, fit: '', timer: 0, paused: false };
+  function pressBottom(sel, cell) {
+    const b = document.querySelector(sel);
+    if (!b) return;
+    // Steam opens a menu beside the button pressed: it is put under the cell first
+    const r = cell.getBoundingClientRect();
+    for (const [k, v] of [['position', 'fixed'], ['left', r.left + 'px'], ['top', r.top + 'px'], ['width', r.width + 'px'], ['height', r.height + 'px'], ['margin', '0'], ['padding', '0'], ['box-sizing', 'border-box']]) b.style.setProperty(k, v, 'important');
+    b.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: r.left + 4, clientY: r.bottom - 4, screenX: window.screenX + r.left + 4, screenY: window.screenY + r.bottom - 4 }));
+  }
+  function topCells() {
+    const host = document.querySelector('.TopBar .TitleBarControls');
+    const from = document.querySelector('.BottomBarContainer .BottomBar');
+    if (!host || !from) { // Small Mode has neither
+      if (cells.box) { cells.box.remove(); cells.tip.remove(); cells.box = cells.tip = null; }
+      document.documentElement.classList.remove('dr-bar');
+      return;
+    }
+    if (cells.box && cells.box.parentElement === host) return;
+    if (cells.box) { cells.box.remove(); cells.tip.remove(); }
+    const cell = (id, sel, icon, ...kids) => {
+      const b = el('button', 'dr-cell');
+      b.id = id; b.type = 'button';
+      b.append(svgOf(icon), ...kids);
+      b.addEventListener('click', () => { hideTip(0); pressBottom(sel, b); });
+      return b;
+    };
+    const box = el('div'); box.id = 'dr-cells';
+    const graph = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    graph.setAttribute('viewBox', '0 0 70 18'); graph.setAttribute('class', 'gr');
+    for (const k of ['polygon', 'polyline']) graph.append(document.createElementNS(graph.namespaceURI, k));
+    const down = cell('dr-c-down', '.BottomBar .DownloadStatusContent', 'down', el('span', 'pct', ''), graph, el('span', 'spd', ''));
+    box.append(
+      cell('dr-c-add', '.BottomBar .AddGameButton', 'add'), down,
+      cell('dr-c-pals', '.BottomBar .FriendsButton', 'people', el('span', 'cnt', ''), el('b', null, '')));
+    for (const [k, icon] of [['news', 'news'], ['bell', 'bell'], ['screen', 'screen']]) host.style.setProperty('--dr-i-' + k, 'url("data:image/svg+xml,' + encodeURIComponent(svgText(icon, '#000')) + '")');
+    host.prepend(box);
+
+    // resting on the download cell: the game, how far, how long, and pause
+    const tip = el('div'); tip.id = 'dr-dl-tip'; tip.hidden = true;
+    const line = el('div', 'bar'); line.append(el('i'));
+    const go = el('button', 'go'); go.type = 'button';
+    go.append(svgOf('pause'), svgOf('play'), el('span', null, ''));
+    go.addEventListener('click', () => {
+      try { shared().SteamClient.Downloads.EnableAllDownloads(cells.paused, '0'); } catch (e) { window.__drifterErr = 'pause: ' + String(e).slice(0, 200); }
+      setTimeout(refreshCells, 400);
+    });
+    tip.append(el('span', 'st', ''), el('span', 'nm', ''), line, el('span', 'sz', ''), el('span', 'le', ''), go);
+    document.body.append(tip);
+    for (const n of [down, tip]) {
+      n.addEventListener('mouseenter', () => { clearTimeout(cells.timer); cells.timer = setTimeout(showTip, tip.hidden ? 150 : 0); });
+      n.addEventListener('mouseleave', () => hideTip(250));
+    }
+    Object.assign(cells, { box, tip, fit: '', tick: 0 });
+    document.documentElement.classList.add('dr-bar');
+    refreshCells();
+  }
+  function hideTip(ms) {
+    clearTimeout(cells.timer);
+    cells.timer = setTimeout(() => { if (cells.tip) cells.tip.hidden = true; }, ms);
+  }
+  // Store pages are drawn over this window and would cover the box: there the cell has a
+  // plain tooltip. In the library the link bar is still in the page, in a box not shown.
+  function onWebPage() {
+    const bar = document.querySelector('.URLBar');
+    return !!bar && bar.parentElement.checkVisibility();
+  }
+  function showTip() {
+    const { box, tip } = cells;
+    if (!tip || !box.classList.contains('busy') || onWebPage()) return;
+    const c = box.querySelector('#dr-c-down').getBoundingClientRect();
+    tip.style.left = only(c.left, 0, innerWidth - 250) + 'px';
+    tip.style.top = c.bottom + 'px';
+    tip.hidden = false;
+  }
+
+  const sizeOf = (n) => (n >= 1e9 ? (n / 1073741824).toFixed(1) + ' GB' : Math.round(n / 1048576) + ' MB');
+  function speedOf(o, n) {
+    let bits = false; // the «show speed in bits» setting
+    try { bits = !!o.settingsStore.m_ClientSettings.download_rate_bits_per_s; } catch (e) { /* bytes */ }
+    const v = bits ? n * 8 : n, u = bits ? 'bps' : 'B/s';
+    return v >= 1e9 ? (v / 1e9).toFixed(1) + ' G' + u : v >= 1e6 ? (v / 1e6).toFixed(1) + ' M' + u : Math.round(v / 1e3) + ' K' + u;
+  }
+  function timeLeft(s) {
+    if (!(s > 0)) return '';
+    const m = Math.ceil(s / 60), h = Math.floor(m / 60);
+    if (s < 60) return L.left('<1 ' + L.min);
+    return L.left(h >= 24 ? Math.round(h / 24) + ' ' + L.dayShort : h ? h + ' ' + L.hr + (m % 60 ? ' ' + (m % 60) + ' ' + L.min : '') : m + ' ' + L.min);
+  }
+
+  function refreshCells() {
+    const { box, tip } = cells;
+    if (!box || !box.isConnected) return;
+    const o = shared();
+    if (!o) return;
+    const $ = (s) => box.querySelector(s);
+    if (!cells.bottom || !cells.bottom.isConnected) cells.bottom = document.querySelector('.BottomBar');
+    const bottom = cells.bottom || box;
+    const text = (sel) => { const n = bottom.querySelector(sel); return n ? n.textContent.trim() : ''; };
+    const name = (n, v) => { if (n.title !== v) n.title = v; if (n.getAttribute('aria-label') !== v) n.setAttribute('aria-label', v); };
+
+    // downloads
+    // Steam keeps one state for each device it can manage; '0' is this computer.
+    // Older clients have only the one
+    const ds = o.downloadsStore || {}, d = ds.LocalDownloadOverview || ds.m_DownloadOverview || {}, past = ds.m_DownloadHistory || {};
+    const busy = !!d.update_appid, paused = busy && !!d.paused, run = busy && !paused;
+    cells.paused = !!d.paused;
+    const pct = busy ? only(Math.floor(d.overall_percent_complete || 0), 0, 100) : 0;
+    box.classList.toggle('busy', busy);
+    box.classList.toggle('run', run);
+    const down = $('#dr-c-down'), rate = run ? d.update_network_bytes_per_second || 0 : 0;
+    say($('.pct'), busy ? pct + '%' : '');
+    say($('.spd'), run ? speedOf(o, rate) : paused ? L.paused : '');
+    for (const n of [down, tip]) if (n.style.getPropertyValue('--dr-pct') !== pct + '%') n.style.setProperty('--dr-pct', pct + '%');
+    const label = (!busy && text('.DownloadStatusContent')) || L.downloads;
+    let game = '', size = '', left = '';
+    if (busy) {
+      const app = o.appStore.GetAppOverviewByAppID(d.update_appid);
+      // Steam leaves the picture out for a game the parental lock hides: so is its name here
+      const locked = bottom.querySelector('.DetailedDownloadProgress') && !bottom.querySelector('.DetailedDownloadProgress .Icon');
+      game = app && !locked ? app.display_name : '';
+      const p = (d.progress || []).find((x) => x && x.bytes_total > 0 && x.bytes_in_progress < x.bytes_total) || (d.progress || []).find((x) => x && x.bytes_total > 0);
+      size = p ? sizeOf(p.bytes_in_progress) + ' / ' + sizeOf(p.bytes_total) : '';
+      left = run ? timeLeft(d.overall_estimated_time_remaining_sec) : '';
+      if (run) {
+        const h = ((past.get ? past.get('0') : past.historyItems) || []).slice(-36).map((x) => x.network_bytes_per_second || 0);
+        const top = Math.max(1, ...h), pts = h.map((v, i) => (i * 70 / Math.max(1, h.length - 1)).toFixed(1) + ',' + (17 - v / top * 15).toFixed(1)).join(' ');
+        $('.gr polyline').setAttribute('points', pts);
+        $('.gr polygon').setAttribute('points', '0,18 ' + pts + ' 70,18');
+      }
+      let state = paused ? L.paused : L.downloading;
+      if (run && !/^(Downloading|Updating|None)$/.test(d.update_state || '')) {
+        try { state = o.LocalizationManager.LocalizeString('#Downloads_State_' + d.update_state) || state; } catch (e) { /* the plain word */ }
+      }
+      const t = (s) => tip.querySelector(s);
+      say(t('.st'), state); say(t('.nm'), game); say(t('.sz'), size); say(t('.le'), left);
+      say(t('.go span'), paused ? L.resume : L.pause);
+      tip.classList.toggle('paused', paused);
+    } else if (!tip.hidden) tip.hidden = true;
+    const web = onWebPage();
+    if (web && !tip.hidden) tip.hidden = true;
+    name(down, !busy ? label : web ? [game, pct + '%', left].filter(Boolean).join(' · ') : '');
+    if (busy) down.setAttribute('aria-label', [label, game, pct + '%', left].filter(Boolean).join(', '));
+
+    // friends: who is online is counted every fifth time, it changes slowly
+    if (cells.tick++ % 5 === 0) cells.online = ((o.friendStore && o.friendStore.allFriends) || []).filter((f) => f.persona && f.persona.is_online).length;
+    let unread = 0;
+    try { unread = o.g_FriendsUIApp.ChatStore.FriendChatStore.GetUnreadFriendMessageCount() || 0; } catch (e) { /* the chat has not started */ }
+    const pals = $('#dr-c-pals'), num = (n) => (n > 99 ? '99+' : n ? String(n) : '');
+    say($('.cnt'), num(cells.online)); say($('b'), num(unread));
+    show($('.cnt'), cells.online > 0); show($('b'), unread > 0);
+    pals.classList.toggle('hot', unread > 0);
+    name(pals, [text('.FriendsButton .Text'), cells.online && L.online(cells.online), unread && L.unread(unread)].filter(Boolean).join(' · '));
+    name($('#dr-c-add'), text('.AddGameButton .Text'));
+
+    // the bell: how many are new
+    const bell = document.querySelector('.TopBar .NotificationsButton'), news = num((o.NotificationStore && o.NotificationStore.m_nUnviewedNotifications) || 0);
+    if (bell && (bell.dataset.drN || '') !== news) { if (news) bell.dataset.drN = news; else delete bell.dataset.drN; }
+    fitBar([busy, paused, num(cells.online).length, num(unread).length, news.length].join());
+  }
+
+  // a narrow window: details go one step at a time until the bar fits (css/library.css)
+  const STEPS = 7;
+  function fitBar(state) {
+    const bar = document.querySelector('.TopBar'), end = bar && bar.querySelector('.WindowControls');
+    if (!end || !cells.box) return;
+    if (state != null) cells.state = state;
+    const words = (s) => { const n = bar.querySelector(s); return n ? n.textContent.length : 0; };
+    const key = [innerWidth, cells.state, words('.RootMenuBar'), words('.SuperNav'), words('.AccountMenu')].join('|');
+    if (key === cells.fit) return;
+    cells.fit = key;
+    const c = document.documentElement.classList;
+    for (let i = 1; i <= STEPS; i++) c.remove('dr-f' + i);
+    for (let i = 1; i <= STEPS && end.getBoundingClientRect().right > innerWidth + 0.5; i++) c.add('dr-f' + i);
+  }
+
   // Easy SteamGrid: it opens its artwork window on a double click of the game
   // page header (.easygrid-header). An SGDB button in the header does the same.
   function sgdbButton() {
@@ -822,6 +1062,7 @@
     if (!document.body.matches('.DesktopUI')) return;
     try { safeReload(); } catch (e) { window.__drifterErr = 'reload: ' + String(e).slice(0, 200); }
     try { familyCell(); } catch (e) { window.__drifterErr = 'family: ' + String(e).slice(0, 200); }
+    try { topCells(); } catch (e) { window.__drifterErr = 'cells: ' + String(e && e.stack || e).slice(0, 300); document.documentElement.classList.remove('dr-bar'); }
     try { linksUp(); } catch (e) { window.__drifterErr = 'links: ' + String(e).slice(0, 200); const s = document.querySelector('.LinksSection'); if (s) s.dataset.drLinks = 'down'; }
     try { stuckLinks(); } catch (e) { window.__drifterErr = 'stuck links: ' + String(e).slice(0, 200); }
     try { navButtons(); homeHeader(); gameTitle(); sgdbButton(); installedTags(); awayMarks(); downloadsLayout(); }
@@ -885,6 +1126,13 @@
     return '';
   }
 
+  // a page has thousands of elements and a few dozen colours: each is weighed once
+  const once = (fn) => { const known = new Map(); return (s) => { let v = known.get(s); if (v === undefined) known.set(s, v = fn(s)); return v; }; };
+  const kindOf = once((s) => kind(rgb(s)));
+  const inkOf = once((s) => ink(rgb(s)));
+  const gradOf = once(gradKind);
+  const edgeOf = once((s) => { const c = rgb(s), k = kind(c); return !c || c.a < 0.06 || !(blueish(c) || k === 'accent') ? '' : k === 'accent' && c.a > 0.5 ? 'accent' : 'line'; });
+
   // First every element is read, then the marks are written: a mark changes the
   // page's styles, so mixing the two would make the browser work them out again
   // for each element.
@@ -892,19 +1140,21 @@
   function scan(root, again) {
     const els = Array.isArray(root) ? root : root === document.body ? root.querySelectorAll('*') : [root, ...root.querySelectorAll('*')];
     const marks = [];
-    let n = 0;
+    let n = 0, at = -1;
     for (const el of els) {
+      at++;
       if (!again && seen.has(el)) continue;
-      if (++n > 6000) break;
+      // a very long page: the rest in the next quiet moment
+      if (++n > 6000) { scanSlowly([...els].slice(at), again); break; }
       seen.add(el);
       const cs = getComputedStyle(el), m = {};
       const bgi = cs.backgroundImage;
-      let k = kind(rgb(cs.backgroundColor));
-      if (!k && bgi.includes('gradient')) k = gradKind(bgi);
+      let k = kindOf(cs.backgroundColor);
+      if (!k && bgi.includes('gradient')) k = gradOf(bgi);
       if (k) m.drBg = k;
-      const w = el.offsetWidth || 0, h = el.offsetHeight || 0;
+      const w = el.offsetWidth || 0;
       // big background pictures behind whole pages (the cart's pattern, a game's art)
-      if (!k && w > innerWidth * 0.6 && h > 300 && bgi.startsWith('url')) m.drBgimg = '1';
+      if (!k && bgi.startsWith('url') && w > innerWidth * 0.6 && el.offsetHeight > 300) m.drBgimg = '1';
       // headings of the store's own sections: short text, 18–24 px
       if (el.childElementCount === 0) {
         const fs = parseFloat(cs.fontSize);
@@ -914,21 +1164,21 @@
         }
       }
       if (!k) {
-        const fg = ink(rgb(cs.color));
+        const fg = inkOf(cs.color);
         // greys only where the text itself is, or every wrapper would be marked
         if (fg === 'accent' || (fg && [...el.childNodes].some((c) => c.nodeType === 3 && c.nodeValue.trim()))) m.drFg = fg;
       }
       if (el instanceof SVGElement) {
         if (el.localName !== 'svg') {
-          const fill = ink(rgb(cs.fill)), line = ink(rgb(cs.stroke));
+          const fill = inkOf(cs.fill), line = inkOf(cs.stroke);
           if (fill) m.drFill = fill;
           if (line) m.drStroke = line;
         }
       } else if (cs.borderWidth !== '0px') {
         for (const side of ['Top', 'Left', 'Bottom', 'Right']) {
           if (cs['border' + side + 'Width'] === '0px' || cs['border' + side + 'Style'] === 'none') continue;
-          const c = rgb(cs['border' + side + 'Color']);
-          if (c && c.a >= 0.06 && (blueish(c) || kind(c) === 'accent')) { m.drBd = kind(c) === 'accent' && c.a > 0.5 ? 'accent' : 'line'; break; }
+          const edge = edgeOf(cs['border' + side + 'Color']);
+          if (edge) { m.drBd = edge; break; }
         }
       }
       // bars and panels Steam paints on a pseudo-element (the store menu, carousels)
@@ -936,8 +1186,8 @@
         for (const [pseudo, key] of [['::before', 'drPb'], ['::after', 'drPa']]) {
           const ps = getComputedStyle(el, pseudo);
           if (ps.content === 'none' || ps.content === 'normal') continue;
-          let pk = kind(rgb(ps.backgroundColor));
-          if (!pk && ps.backgroundImage.includes('gradient')) pk = gradKind(ps.backgroundImage);
+          let pk = kindOf(ps.backgroundColor);
+          if (!pk && ps.backgroundImage.includes('gradient')) pk = gradOf(ps.backgroundImage);
           if (pk) m[key] = pk;
         }
       }
@@ -955,13 +1205,30 @@
     }
   }
 
+  // a long list in small pieces, one per quiet moment, so scrolling never waits for it
+  function scanSlowly(els, again) {
+    let at = 0;
+    const next = () => {
+      scan(els.slice(at, at + 600).filter((e) => e.isConnected), again);
+      at += 600;
+      if (at < els.length) requestIdleCallback(next, { timeout: 1000 });
+    };
+    requestIdleCallback(next, { timeout: 2000 });
+  }
+
+  // a part inside another part of the list is read with it
+  const outer = (set) => [...set].filter((r) => {
+    if (!r.isConnected) return false;
+    for (let p = r.parentElement; p; p = p.parentElement) if (set.has(p)) return false;
+    return true;
+  });
   const pending = new Set();
   let due = false;
   function paintNew() {
     due = false;
-    const roots = [...pending];
+    const roots = outer(pending);
     pending.clear();
-    for (const r of roots) if (r.isConnected) scan(r);
+    for (const r of roots) scan(r);
     // parts that load while scrolling can get their own styles a moment later
     for (const r of roots) late.add(r);
     scanLate();
@@ -974,9 +1241,9 @@
   }
   const late = new Set();
   const scanLate = throttle(() => requestIdleCallback(() => {
-    const roots = [...late];
+    const roots = outer(late);
     late.clear();
-    for (const r of roots) if (r.isConnected) scan(r, true);
+    for (const r of roots) scan(r, true);
   }), 1500);
 
   function markMenu() {
@@ -1020,7 +1287,7 @@
       markMenu();
       setTimeout(markMenu, 1500);
       // the store paints some buttons only once its scripts have run: everything once more
-      setTimeout(() => requestIdleCallback(() => scan(document.body, true), { timeout: 2000 }), 2500);
+      setTimeout(() => scanSlowly([...document.body.querySelectorAll('*')], true), 2500);
       // big sections get their colours only once they come into view: when scrolling
       // rests, look at what lies under a few points of the screen
       let rest = 0;
@@ -1084,6 +1351,10 @@
     changed();
     tagRows();
     setInterval(seenOnly(hltbStrip), 1000);
+    const cellsNow = seenOnly(() => { try { refreshCells(); } catch (e) { window.__drifterErr = 'cells: ' + String(e && e.stack || e).slice(0, 300); } });
+    setInterval(cellsNow, 1000);
+    addEventListener('resize', throttle(() => { hideTip(0); fitBar(); }, 60));
+    document.fonts.ready.then(() => { cells.fit = ''; fitBar(); });
     // moves that no observer reports (animations) would leave the links out of line
     setInterval(() => { if (!document.hidden) try { linksUp(); } catch (e) { /* layout() reports it */ } }, 1000);
     // the downloads page changes only text while it runs: refresh it on a clock
