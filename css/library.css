@@ -55,8 +55,6 @@ body.DesktopUI,
 .CollectionBar > .Bar.CollectionButton,
 .PartnerEventRowCapsule .GameIconAndName { background: var(--dr-panel) !important; }
 .EventTimeSpan { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
-.ScrollToTopButton > div { background: var(--dr-accent) !important; background-image: none !important; }
-.ScrollToTopButton svg { fill: var(--dr-accent-ink) !important; }
 .TitleBarControls .AnnouncementsButton.Active { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
 .TitleBarControls .AnnouncementsButton.Active svg { fill: var(--dr-accent-ink) !important; }
 .NotificationsButton,
@@ -242,8 +240,7 @@ body.DesktopUI,
    again after every small change in it */
 .PlayButtonContainer:has(.SVGIcon_X_Line) { --dr-play-ink: var(--dr-text); }
 
-.DetailsProgressContainer,
-.AchievementProgressContainer { background: var(--dr-line) !important; }
+.DetailsProgressContainer { background: var(--dr-line) !important; }
 .DetailsProgressBar { background: var(--dr-accent) !important; }
 
 /* sections and the activity feed: hairlines, no slabs */
@@ -543,10 +540,10 @@ body.DesktopUI,
 .SubsectionHeader { font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
 
 /* friends who play: white names, the game in the accent */
-.FriendsSection .playerName { color: var(--dr-text) !important; }
-.FriendsSection .LabelHolder.ingame .richPresenceLabel { color: var(--dr-accent) !important; }
-.FriendsSection .LabelHolder.online .richPresenceLabel,
-.FriendsSection .LabelHolder.offline .richPresenceLabel { color: var(--dr-dim) !important; }
+.MainPanel .playerName { color: var(--dr-text) !important; }
+.MainPanel .LabelHolder.ingame .richPresenceLabel { color: var(--dr-accent) !important; }
+.MainPanel .LabelHolder.online .richPresenceLabel,
+.MainPanel .LabelHolder.offline .richPresenceLabel { color: var(--dr-dim) !important; }
 
 /* activity feed: hairline cards */
 .AppActivityDay .Event.Panel { border: 1px solid var(--dr-line); background: transparent !important; }
@@ -733,8 +730,7 @@ html.dr-hrs .SectionHeaderContent::after {
 .TopSection .TopSectionInner { background: var(--dr-panel) !important; }
 
 /* achievements box */
-.UnachievedSection .Label,
-.AchievementsSection .Label { font-family: var(--dr-label-font) !important; text-transform: var(--dr-label-case); font-size: 11px !important; color: var(--dr-dim) !important; }
+.UnachievedSection .Label { font-family: var(--dr-label-font) !important; text-transform: var(--dr-label-case); font-size: 11px !important; color: var(--dr-dim) !important; }
 .RightColumn .AchievementProgressRow,
 .RightColumn [class*=AchievementProgress] { background: transparent !important; }
 /* a cell is the section's direct child; a .GameStat inside a tooltip wrapper
@@ -926,14 +922,15 @@ html.dr-bar .TopBar .TitleBarControls .NotificationsButton[data-dr-n]::before { 
 #dr-cells.busy #dr-c-down :is(.pct, .spd) { display: block; }
 #dr-cells.run #dr-c-down .gr { display: block; }
 #dr-c-down .pct { min-width: 3ch; }
-#dr-c-down .spd { min-width: 10ch; color: var(--dr-muted); text-transform: uppercase; }
+#dr-c-down .spd { min-width: 10ch; color: var(--dr-muted); }
 #dr-c-down .gr { width: 70px; height: 18px; }
 #dr-c-down polyline { fill: none; stroke: var(--dr-accent); stroke-width: 1.2; }
 #dr-c-down polygon { fill: var(--dr-accent); opacity: .22; }
 #dr-cells.busy #dr-c-down::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: var(--dr-pct, 0%); background: var(--dr-dim); }
 #dr-cells.run #dr-c-down::after { background: var(--dr-accent); }
 /* account: picture, name, status, arrow */
-html.dr-bar .TopBar .TitleBarControls > :has(.AccountMenu) { order: 1; }
+/* its box is marked in js/drifter.js: :has(.AccountMenu) cost 7 ms on every change on any page */
+html.dr-bar .TopBar .TitleBarControls > [data-dr-account] { order: 1; }
 html.dr-bar .TopBar .AccountMenu { padding: 0 14px !important; gap: 8px; }
 html.dr-bar .TopBar .AccountMenu > * { margin: 0 !important; }
 html.dr-bar .TopBar .AccountMenu::before { order: 1; margin: 0; }
@@ -947,7 +944,7 @@ html.dr-bar .TopBar .WindowControls { border-left: 1px solid var(--dr-line); }
 html.dr-bar .BottomBarContainer .BottomBar { position: fixed !important; left: 0; top: 0; width: 0 !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden; visibility: hidden; }
 
 /* resting on the download cell */
-#dr-dl-tip { position: fixed; z-index: 5000; width: 250px; box-sizing: border-box; padding: 14px; display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; background: var(--dr-panel); border: 1px solid var(--dr-line-strong); color: var(--dr-muted); font: 11px/16px var(--dr-label-font); -webkit-app-region: no-drag; }
+#dr-dl-tip { position: fixed; z-index: 5000; width: 290px; box-sizing: border-box; padding: 14px; display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; background: var(--dr-panel); border: 1px solid var(--dr-line-strong); color: var(--dr-muted); font: 11px/16px var(--dr-label-font); -webkit-app-region: no-drag; }
 #dr-dl-tip[hidden] { display: none; }
 #dr-dl-tip > * { grid-column: 1 / -1; min-width: 0; }
 #dr-dl-tip .st { color: var(--dr-accent); text-transform: var(--dr-label-case); }
@@ -1012,7 +1009,7 @@ html.dr-f7 .TopBar .RootMenuButton { padding: 0 3px !important; }
    banner two fifths of the window · "// LAST PLAYED · OPEN GAME PAGE →" · 56 px title · PLAY
    · four-cell stats strip · one row of recent games · Steam's own news row
    ═══════════════════════════════════════════════════════════════════ */
-html.dr-home-on .ShowcaseOuter:has(.RecentGames) { display: none !important; }
+html.dr-home-on .ShowcaseOuter:has(.RecentGame) { display: none !important; }
 
 #dr-home { position: relative; display: flex; flex-direction: column; color: var(--dr-text); margin-bottom: 8px; }
 #dr-home button { font: inherit; color: inherit; cursor: pointer; }
@@ -1124,7 +1121,6 @@ html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { disp
 .DownloadsPage .TopSection { margin: 0 !important; border: none !important; padding: 0 !important; }
 .DownloadsPage .Section { border: 1px solid var(--dr-line) !important; margin: 0 0 28px !important; background: transparent !important; }
 .DownloadsPage .ItemListWrapper { padding: 0 !important; }
-.DownloadsPage .ItemListScrollWrapper { padding: 0 !important; }
 .DownloadsPage .Section > .SectionTitle {
   display: flex !important;
   align-items: center;
@@ -1315,6 +1311,13 @@ html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { disp
 
 /* a long title wraps before it reaches the HLTB strip in the same corner row */
 .Header .TopCapsule:has(> #hltb-for-millennium) > #dr-title { right: 540px !important; }
+/* in a narrow window there is no room beside the strip: the title stands above it */
+@media (max-width: 1180px) {
+  .Header .TopCapsule:has(> #hltb-for-millennium) > #dr-title { right: 32px !important; bottom: 80px; }
+  #dr-title h1 { font-size: 48px; }
+  /* and the achievement bar would shrink to a dot */
+  .PlayBar .MiniAchievements .DetailsProgressContainer { display: none !important; }
+}
 
 /* ═══════════ LAYOUT - the play bar, built like the top row ═══════════
    [▶ PLAY][LAST PLAYED][PLAYTIME][STORE PAGE][DLC] …          [⚙][i][♥]
@@ -1399,7 +1402,7 @@ html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { disp
 
 /* the page links go on where the numbers end when they fit there (js/drifter.js
    measures and says "up"); otherwise they keep their own row below */
-.MainPanel .LinksSection:not([data-dr-links]) { position: absolute !important; top: 0; left: 0; right: 0; opacity: 0; }
+html.dr-bar .MainPanel .LinksSection:not([data-dr-links]) { position: absolute !important; top: 0; left: 0; right: 0; opacity: 0; }
 .MainPanel .LinksSection[data-dr-links=up] {
   position: absolute !important;
   top: var(--dr-links-y); left: var(--dr-links-x); width: var(--dr-links-w);
@@ -1414,6 +1417,12 @@ html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { disp
 .MainPanel .LinksSection[data-dr-links=up] .LinkInner { position: static !important; flex: none; height: 64px !important; }
 .MainPanel .LinksSection[data-dr-links=up] .LinkInner > * { display: flex !important; height: 64px !important; }
 .MainPanel .LinksSection[data-dr-links=up] .Link { display: flex !important; align-items: center; height: 64px !important; box-sizing: border-box; padding: 0 22px !important; }
+/* on their own row the frame goes round the links, not round the room left over */
+.MainPanel .LinksSection[data-dr-links=down] .Links.Panel { border-color: transparent transparent transparent var(--dr-line) !important; }
+.MainPanel .LinksSection[data-dr-links=down] .LinkInner::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  border: solid var(--dr-line); border-width: 1px 0;
+}
 
 /* the same links in the stuck bar (js/drifter.js: they press the real ones) */
 .dr-links { position: absolute; top: 0; left: var(--dr-links-x); height: 48px; display: flex; z-index: 3; }
@@ -1442,7 +1451,8 @@ html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { disp
    covers in even gaps, the alphabet on the right. js/drifter.js marks the
    parts (Steam gives them no readable names) and sets the cover sizes
    ═══════════════════════════════════════════════════════════════════ */
-[data-dr-coll=page] { container: dr-coll / inline-size; }
+/* no scroll anchoring: the covers are swapped while scrolling, and the browser would push the page along with them */
+[data-dr-coll=page] { container: dr-coll / inline-size; overflow-anchor: none; }
 [data-dr-coll=page] [data-dr-coll=inner] { padding: 0 24px 24px !important; margin: 0 !important; box-sizing: border-box; }
 [data-dr-coll=page][data-dr-az] [data-dr-coll=inner] { padding-right: 64px !important; }
 
@@ -1490,9 +1500,10 @@ html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { disp
 }
 [data-dr-az] [data-dr-coll=sort] { margin-right: -64px !important; }
 [data-dr-coll=sort] > * { display: flex !important; align-items: center !important; height: auto !important; margin: 0 !important; padding: 0 !important; background: var(--dr-bg); border-left: 1px solid var(--dr-line); }
-[data-dr-coll=sort] > :last-child:not(.easygrid-button, :has(button)) { order: -1; padding: 0 20px !important; border: none; }
-[data-dr-coll=sort] > :last-child:not(.easygrid-button, :has(button)) * { font-family: var(--dr-label-font); font-size: 12px !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
-[data-dr-coll=sort] > :has(> .DialogDropDown) > :first-child:not(.DialogDropDown) { display: none; }
+/* marked in js/drifter.js: with :has() here every change on any page restyled the window */
+[data-dr-coll=sort] > [data-dr-sort=note] { order: -1; padding: 0 20px !important; border: none; }
+[data-dr-coll=sort] > [data-dr-sort=note] * { font-family: var(--dr-label-font); font-size: 12px !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
+[data-dr-coll=sort] [data-dr-sort=label] { display: none; }
 [data-dr-coll=sort] .DialogDropDown,
 [data-dr-coll=sort] .easygrid-button .DialogButton {
   display: flex !important; align-items: center; gap: 8px;
@@ -1553,7 +1564,7 @@ html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { disp
 
 /* smaller windows: the least needed parts go first */
 @container dr-coll (max-width: 1500px) {
-  [data-dr-coll=sort] > :last-child:not(.easygrid-button, :has(button)) { display: none !important; }
+  [data-dr-coll=sort] > [data-dr-sort=note] { display: none !important; }
 }
 @container dr-coll (max-width: 1150px) {
   .dr-filters button[data-k=friends]:not(.on) { display: none; }

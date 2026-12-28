@@ -1,8 +1,9 @@
-/* switch «Reduce motion» */
+/* switch «Reduce motion». Not 0s: such a transition never reports its end, and
+   Steam waits for that report before it takes a closed panel away */
 :where(:root:not(.MillenniumWindow_SteamBrowser)) {
   & *, & *::before, & *::after {
-    transition-duration: 0s !important;
-    animation-duration: 0s !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
 }

@@ -100,15 +100,29 @@
     };
     const quicken = (css) => {
       css = css.replace(/\/\*[\s\S]*?\*\//g, '');
+      // «:where(:root:not(…SteamBrowser)) { & … }» keeps the plain files off web pages. This
+      // text never gets there, and the wrapper made the browser climb to the top of the
+      // window for each element and rule: its rules go out bare, its own values on :root.
+      const WRAP = /^:where\(:root:not\(\.MillenniumWindow_SteamBrowser\)\)$/;
+      const open = []; // the blocks around this place: 'wrap', 'at' or 'rule'
+      const bare = () => open[0] === 'wrap' && !open.includes('rule');
       let out = '', from = 0;
       for (let i = 0; i < css.length; i++) {
         const c = css[i];
         if (c === '"' || c === "'") { for (i++; i < css.length && css[i] !== c; i++) if (css[i] === '\\') i++; }
-        else if (c === ';' || c === '}') { out += css.slice(from, i + 1); from = i + 1; }
-        else if (c === '{') {
-          const pre = css.slice(from, i);
-          out += (pre.trim()[0] === '@' ? pre : '\n' + split(pre).flatMap(widen).join(',\n') + ' ') + '{';
+        else if (c === ';' || c === '}') {
+          const text = css.slice(from, i + 1);
           from = i + 1;
+          if (c === ';') out += open[open.length - 1] === 'wrap' ? '\n:where(:root) {' + text + ' }' : text;
+          else if (open.pop() !== 'wrap') out += text;
+          else if (text.trim() !== '}') out += '\n:where(:root) {' + text;
+        }
+        else if (c === '{') {
+          const pre = css.slice(from, i), at = pre.trim()[0] === '@';
+          from = i + 1;
+          if (WRAP.test(pre.trim())) { open.push('wrap'); continue; }
+          out += (at ? pre : '\n' + split(pre).map((x) => (bare() ? x.trim().replace(/^&\s+/, '') : x)).flatMap(widen).join(',\n') + ' ') + '{';
+          open.push(at ? 'at' : 'rule');
         }
       }
       return out + css.slice(from);
@@ -280,7 +294,7 @@
     byId = new Map();
     for (const a of list) {
       if (!a || !a.display_name) continue;
-      byName.set(a.display_name.trim(), a.minutes_playtime_forever || 0);
+      byName.set(a.display_name.trim(), a);
       byId.set(String(a.appid), a);
     }
     builtAt = Date.now();
@@ -288,20 +302,35 @@
     document.documentElement.style.setProperty('--dr-hrs-label', '"' + L.hrs + '"');
     return byName;
   }
-  const fmtHours = (mins) => (mins ? (mins / 60 >= 100 ? Math.round(mins / 60) + '' : Math.max(mins / 60, 0.1).toFixed(1)) : '');
+  const fmtHours = (mins) => (mins ? (mins >= 5997 ? Math.round(mins / 60) + '' : Math.max(mins / 60, 0.1).toFixed(1)) : '');
 
+  // The game a row of the list stands for. Its text is not enough: Steam adds the beta
+  // branch («Arma 3 [profiling]») or the state of an update to the name.
+  function rowApp(row) {
+    const key = Object.keys(row).find((k) => k.startsWith('__reactFiber')), text = row.textContent.trim();
+    let best = null;
+    // rows are reused and React keeps two versions of each, one of them out of date:
+    // the right one is the one whose name the row shows
+    for (let f of key ? [row[key], row[key].alternate] : []) {
+      for (let n = 0; f && n < 12; n++, f = f.return) {
+        const id = f.memoizedProps && f.memoizedProps.appid;
+        if (!id) continue;
+        const app = byId.get(String(id)), name = app && app.display_name.trim();
+        if (name && text.startsWith(name) && (!best || name.length > best.display_name.trim().length)) best = app;
+        break;
+      }
+    }
+    return best;
+  }
   function tagRows() {
     try { tagRowsInner(); } catch (e) { window.__drifterErr = String(e && e.stack || e).slice(0, 300); }
   }
   function tagRowsInner() {
     const idx = hoursIndex();
     if (!idx) return;
-    // A row's name has a readable class only while it updates (.GameListEntryName);
-    // otherwise the row's own text is the name.
     for (const row of document.querySelectorAll('.GameListEntryContainer')) {
-      const label = row.querySelector('.GameListEntryName');
-      const mins = idx.get((label ? label.textContent : row.textContent).trim());
-      const v = fmtHours(mins);
+      const app = rowApp(row) || idx.get(row.textContent.trim());
+      const v = fmtHours(app && app.minutes_playtime_forever);
       if (row.dataset.drHrs !== v) row.dataset.drHrs = v;
     }
   }
@@ -314,14 +343,26 @@
   const T = {
     turkish: { last: 'SON OYNANAN', open: 'OYUN SAYFASI →', play: 'OYNA', install: 'YÜKLE', playtime: 'OYNAMA SÜRESİ', lastPlayed: 'SON OYNAMA', ach: 'BAŞARIMLAR', two: 'SON 2 HAFTA', recent: 'SON AKTİVİTE', library: 'KÜTÜPHANE', never: 'HİÇ', today: 'BUGÜN', yesterday: 'DÜN', daysAgo: (n) => n + ' GÜN ÖNCE', h: ' SA', hrs: 'SAAT', installed: 'YÜKLÜ', downloads: 'İndirmeler', back: 'Geri', forward: 'İleri',
       famFrom: 'KÜTÜPHANE', fam: 'AİLE', famMine: 'SENİN', famUsed: 'KULLANAN', famBy: 'PAYLAŞAN', famCopies: (n) => 'AİLE · ' + n + ' KOPYA',
-      downloading: 'İNDİRİLİYOR', paused: 'DURAKLATILDI', pause: 'DURAKLAT', resume: 'DEVAM ET', min: 'DK', hr: 'SA', dayShort: 'GÜN', left: (t) => t + ' KALDI', online: (n) => n + ' çevrimiçi', unread: (n) => n + ' okunmamış mesaj',
+      downloading: 'İNDİRİLİYOR', paused: 'DURAKLATILDI', pause: 'DURAKLAT', resume: 'DEVAM ET', min: 'DK', hr: 'SA', dayShort: () => 'GÜN', left: (t) => t + ' KALDI', online: (n) => n + ' çevrimiçi', unread: (n) => n + ' okunmamış mesaj',
       coll_all: 'TÜMÜ', coll_installed: 'YÜKLÜ', coll_never: 'HİÇ OYNANMADI', coll_friends: 'ARKADAŞLAR OYNUYOR' },
     english: { last: 'LAST PLAYED', open: 'OPEN GAME PAGE →', play: 'PLAY', install: 'INSTALL', playtime: 'PLAYTIME', lastPlayed: 'LAST PLAYED', ach: 'ACHIEVEMENTS', two: 'LAST 2 WEEKS', recent: 'RECENT_ACTIVITY', library: 'LIBRARY', never: 'NEVER', today: 'TODAY', yesterday: 'YESTERDAY', daysAgo: (n) => n + ' DAYS AGO', h: ' H', hrs: 'HRS', installed: 'INSTALLED', downloads: 'Downloads', back: 'Back', forward: 'Forward',
-      famFrom: 'LIBRARY', fam: 'FAMILY', famMine: 'YOURS', famUsed: 'IN USE BY', famBy: 'SHARED BY', famCopies: (n) => 'FAMILY · ' + n + ' COPIES',
-      downloading: 'DOWNLOADING', paused: 'PAUSED', pause: 'PAUSE', resume: 'RESUME', min: 'MIN', hr: 'H', dayShort: 'DAYS', left: (t) => t + ' LEFT', online: (n) => n + ' online', unread: (n) => n + (n === 1 ? ' unread message' : ' unread messages'),
+      famFrom: 'LIBRARY', fam: 'FAMILY', famMine: 'YOURS', famUsed: 'IN USE BY', famBy: 'SHARED BY', famCopies: (n) => 'FAMILY · ' + n + (String(n) === '1' ? ' COPY' : ' COPIES'),
+      downloading: 'DOWNLOADING', paused: 'PAUSED', pause: 'PAUSE', resume: 'RESUME', min: 'MIN', hr: 'H', dayShort: (n) => (n === 1 ? 'DAY' : 'DAYS'), left: (t) => t + ' LEFT', online: (n) => n + ' online', unread: (n) => n + (n === 1 ? ' unread message' : ' unread messages'),
       coll_all: 'ALL', coll_installed: 'INSTALLED', coll_never: 'NEVER PLAYED', coll_friends: 'FRIENDS PLAYING' }
   };
-  const L = T[LANG] || T.english;
+  // «Mono labels → no»: the words below lose their capitals too. Millennium puts the
+  // switch's file into the page before the theme's scripts, so it is known at once
+  const TONGUE = LANG === 'turkish' ? 'tr' : 'en';
+  const PLAIN = !!document.querySelector('link[href*="/options/labels-plain.css"]');
+  const calm = (v) => {
+    if (!PLAIN) return v;
+    if (typeof v === 'function') return (...a) => calm(v(...a).toLocaleUpperCase(TONGUE));
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, calm(x)]));
+    if (typeof v !== 'string' || v !== v.toLocaleUpperCase(TONGUE)) return v;
+    const t = v.replace(/_/g, ' ').toLocaleLowerCase(TONGUE);
+    return t.charAt(0).toLocaleUpperCase(TONGUE) + t.slice(1);
+  };
+  const L = calm(T[LANG] || T.english);
 
   // Steam's own stores live in the shared context that opened this window
   function shared() {
@@ -341,7 +382,8 @@
     if (days === 1) return L.yesterday;
     if (days < 30) return L.daysAgo(days);
     const locale = LANG === 'turkish' ? 'tr-TR' : 'en-GB'; // dates in the language of the labels
-    return new Date(rt * 1000).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' }).toLocaleUpperCase(locale);
+    const date = new Date(rt * 1000).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+    return PLAIN ? date : date.toLocaleUpperCase(locale);
   }
   function achOf(o, id) {
     try {
@@ -377,13 +419,16 @@
       else o.SteamClient.URL.ExecuteSteamURL('steam://install/' + app.appid);
     } catch (e) { window.__drifterErr = 'play: ' + String(e).slice(0, 200); }
   }
+  // games the user has hidden, or a family view blocks, are in Steam's list of all
+  // games too: they must not turn up on the home page
+  const mayShow = (o, id) => { try { return o.collectionStore.BIsVisible(id) !== false; } catch (e) { return true; } };
   function recentGames(o, n) {
     // one pass, not a sort: this runs often, and a library can hold thousands
     const top = [];
     for (const a of o.appStore.allApps || []) {
       const t = a && a.rt_last_time_played;
       if (!t || (top.length === n && t <= top[n - 1].rt_last_time_played)) continue;
-      if (a.visible_in_game_list === false || a.app_type === 1073741824) continue;
+      if (a.visible_in_game_list === false || a.app_type === 1073741824 || !mayShow(o, a.appid)) continue;
       let i = top.length;
       while (i && top[i - 1].rt_last_time_played < t) i--;
       top.splice(i, 0, a);
@@ -404,12 +449,18 @@
   function homeHeader() {
     const lh = document.querySelector('.LibraryHome');
     const o = shared();
-    if (!lh || !o || isOff('--dr-home-banner')) return;
+    if (!lh || !o) return;
     const host = lh.parentElement;
-    const games = recentGames(o, 17);
-    if (!games.length) return;
+    // the switch's file can arrive after the first drawing: what is there goes again
+    const games = isOff('--dr-home-banner') ? [] : recentGames(o, 17);
+    if (!games.length) {
+      const old = host.querySelector(':scope > #dr-home');
+      if (old) old.remove();
+      document.documentElement.classList.remove('dr-home-on');
+      return;
+    }
     const app = games[0];
-    const key = [app.installed ? 1 : 0, achText(o, app.appid), whenOf(app.rt_last_time_played)].concat(games.map((g) => g.appid + ':' + (g.minutes_playtime_forever || 0) + (g.installed ? '' : '-'))).join(',');
+    const key = [app.display_name, app.installed ? 1 : 0, achText(o, app.appid), whenOf(app.rt_last_time_played)].concat(games.map((g) => g.appid + ':' + (g.minutes_playtime_forever || 0) + (g.installed ? '' : '-'))).join(',');
     let box = host.querySelector(':scope > #dr-home');
     if (box && box.dataset.key === key) return;
     if (!box) { box = el('section'); box.id = 'dr-home'; host.insertBefore(box, host.firstChild); }
@@ -570,12 +621,12 @@
     if (name && name.lang !== 'en') name.lang = 'en';
     let nav = bar.querySelector(':scope > .dr-links');
     if (!name || !ends || !texts.length) { if (nav) nav.remove(); return; }
-    const key = texts.map((e) => e.textContent.trim()).join('|');
+    const labels = texts.map((e) => e.textContent.trim()), key = JSON.stringify(labels);
     if (!nav) { nav = el('div', 'dr-links'); bar.append(nav); }
     if (nav.dataset.key !== key) {
       nav.dataset.key = key;
       nav.textContent = '';
-      for (const label of key.split('|')) {
+      for (const label of labels) {
         const b = el('button', null, label);
         b.type = 'button';
         b.onclick = () => { const t = [...document.querySelectorAll('.MainPanel .LinksSection .LinkInner .Text')].find((e) => e.textContent.trim() === label); if (t) t.click(); };
@@ -593,15 +644,22 @@
   function gameTitle() {
     const cap = document.querySelector('.Header .TopCapsule');
     const nameEl = document.querySelector('.PlayBarGameName');
-    if (!cap || !nameEl || isOff('--dr-text-title')) return;
-    const name = nameEl.textContent.trim();
-    if (!name) return;
+    if (!cap) return;
     let t = cap.querySelector(':scope > #dr-title');
+    if (isOff('--dr-text-title')) {
+      if (t) t.remove();
+      document.documentElement.classList.remove('dr-title-on');
+      return;
+    }
+    let name = nameEl ? nameEl.textContent.trim() : '';
+    // offline Steam draws no bar with the name in it: ask its list of games
+    if (!name) try { name = window.opener.appStore.GetAppOverviewByAppID(+hltbAppId(cap)).display_name; } catch (e) { /* not known yet */ }
+    if (!name) return;
     if (t && t.dataset.name === name) return;
     if (!t) { t = el('div'); t.id = 'dr-title'; cap.append(t); }
     t.dataset.name = name;
     t.textContent = '';
-    t.append(el('span', 'dr-path', L.library + ' / ' + name.toUpperCase()), el('h1', null, name));
+    t.append(el('span', 'dr-path', L.library + ' / ' + (PLAIN ? name : name.toUpperCase())), el('h1', null, name));
     document.documentElement.classList.add('dr-title-on');
   }
 
@@ -620,7 +678,10 @@
   }
   function hltbAppId(cap) {
     try {
-      const m = window.opener.MainWindowBrowserManager.m_lastLocation.pathname.match(/\/app\/(\d+)/);
+      // in Big Picture the desktop window's address is an old one: it has its own
+      const o = window.opener, big = document.body.matches('.GamepadUIPopupWindowBody');
+      const at = big ? o.SteamUIStore.WindowStore.GamepadUIMainWindowInstance.m_locationPathname : o.MainWindowBrowserManager.m_lastLocation.pathname;
+      const m = at.match(/\/app\/(\d+)/);
       if (m) return m[1];
     } catch (e) { /* not there: read it off the art */ }
     for (const i of cap.querySelectorAll('img')) { const m = i.src.match(/\/assets\/(\d+)/); if (m) return m[1]; }
@@ -769,6 +830,7 @@
       document.documentElement.classList.remove('dr-bar');
       return;
     }
+    for (const c of host.children) c.toggleAttribute('data-dr-account', !!c.querySelector('.AccountMenu'));
     if (cells.box && cells.box.parentElement === host) return;
     if (cells.box) { cells.box.remove(); cells.tip.remove(); }
     const cell = (id, sel, icon, ...kids) => {
@@ -822,12 +884,12 @@
     const { box, tip } = cells;
     if (!tip || !box.classList.contains('busy') || onWebPage()) return;
     const c = box.querySelector('#dr-c-down').getBoundingClientRect();
-    tip.style.left = only(c.left, 0, innerWidth - 250) + 'px';
+    tip.style.left = only(c.left, 0, innerWidth - 290) + 'px';
     tip.style.top = c.bottom + 'px';
     tip.hidden = false;
   }
 
-  const sizeOf = (n) => (n >= 1e9 ? (n / 1073741824).toFixed(1) + ' GB' : Math.round(n / 1048576) + ' MB');
+  const sizeOf = (n) => (n >= 1073741824 ? (n / 1073741824).toFixed(1) + ' GB' : Math.round(n / 1048576) + ' MB');
   function speedOf(o, n) {
     let bits = false; // the «show speed in bits» setting
     try { bits = !!o.settingsStore.m_ClientSettings.download_rate_bits_per_s; } catch (e) { /* bytes */ }
@@ -838,9 +900,23 @@
     if (!(s > 0)) return '';
     const m = Math.ceil(s / 60), h = Math.floor(m / 60);
     if (s < 60) return L.left('<1 ' + L.min);
-    return L.left(h >= 24 ? Math.round(h / 24) + ' ' + L.dayShort : h ? h + ' ' + L.hr + (m % 60 ? ' ' + (m % 60) + ' ' + L.min : '') : m + ' ' + L.min);
+    const days = Math.round(h / 24);
+    return L.left(h >= 24 ? days + ' ' + L.dayShort(days) : h ? h + ' ' + L.hr + (m % 60 ? ' ' + (m % 60) + ' ' + L.min : '') : m + ' ' + L.min);
   }
 
+  // What this computer downloads. Steam keeps one state for each device it can manage;
+  // '0' is this one, and older clients have only the one. While everything is paused the
+  // state names no game: the first one waiting in the queue is it
+  function downloadNow(o) {
+    const ds = o.downloadsStore || {}, all = ds.m_DownloadOverview;
+    const d = ds.LocalDownloadOverview || (all && all.get ? all.get('0') : all) || {};
+    if (d.update_appid || !d.paused) return d;
+    const items = ds.m_DownloadItems, list = (items && items.get ? items.get('0') : items) || [];
+    const it = [...list].find((x) => x && x.queue_index === 0 && !x.completed);
+    if (!it) return d;
+    const parts = it.update_type_info || [], u = parts.find((x) => x && x.has_update && !x.completed) || {};
+    return { update_appid: it.appid, paused: true, overall_percent_complete: u.overall_percent_complete, progress: u.progress };
+  }
   function refreshCells() {
     const { box, tip } = cells;
     if (!box || !box.isConnected) return;
@@ -853,9 +929,7 @@
     const name = (n, v) => { if (n.title !== v) n.title = v; if (n.getAttribute('aria-label') !== v) n.setAttribute('aria-label', v); };
 
     // downloads
-    // Steam keeps one state for each device it can manage; '0' is this computer.
-    // Older clients have only the one
-    const ds = o.downloadsStore || {}, d = ds.LocalDownloadOverview || ds.m_DownloadOverview || {}, past = ds.m_DownloadHistory || {};
+    const d = downloadNow(o), past = (o.downloadsStore || {}).m_DownloadHistory || {};
     const busy = !!d.update_appid, paused = busy && !!d.paused, run = busy && !paused;
     cells.paused = !!d.paused;
     const pct = busy ? only(Math.floor(d.overall_percent_complete || 0), 0, 100) : 0;
@@ -883,7 +957,7 @@
       }
       let state = paused ? L.paused : L.downloading;
       if (run && !/^(Downloading|Updating|None)$/.test(d.update_state || '')) {
-        try { state = o.LocalizationManager.LocalizeString('#Downloads_State_' + d.update_state) || state; } catch (e) { /* the plain word */ }
+        try { state = o.LocalizationManager.LocalizeString('#Downloads_State_' + d.update_state).trim() || state; } catch (e) { /* the plain word */ }
       }
       const t = (s) => tip.querySelector(s);
       say(t('.st'), state); say(t('.nm'), game); say(t('.sz'), size); say(t('.le'), left);
@@ -1050,6 +1124,13 @@
           return last;
         }
       });
+      // After every redraw Steam compares the sizes from before with those of now and
+      // measures again if they differ. React hands it its own copy of the old ones, never
+      // the fitted ones, so they always differed: one redraw set off the next until React
+      // gave up and took the library down. Compare fitted with fitted.
+      const updated = grid.componentDidUpdate;
+      let was = raw;
+      grid.componentDidUpdate = function () { const old = was; was = grid.props; return updated.call(grid, old); };
       core.grids.add(grid);
       grid.forceUpdate();
     };
@@ -1134,6 +1215,13 @@
     head.dataset.drColl = 'head';
     inner.dataset.drColl = 'inner';
     sort.dataset.drColl = 'sort';
+    // in it: the words before the menu, and at the end a note, unless that is a button
+    for (const c of sort.children) {
+      const note = c === sort.lastElementChild && !c.matches('.easygrid-button') && !c.querySelector('button');
+      if (note) c.dataset.drSort = 'note'; else delete c.dataset.drSort;
+      const word = c.firstElementChild;
+      if (word && !word.matches('.DialogDropDown') && [...c.children].some((x) => x.matches('.DialogDropDown'))) word.dataset.drSort = 'label';
+    }
     for (const c of head.children) {
       if (c.classList.contains('dr-filters')) continue;
       const m = c.textContent.match(/^\s*\((\d+)(?:\/(\d+))?\)\s*$/);
@@ -1186,7 +1274,7 @@
       });
       coll.marks = wrong <= kids.length * 0.02 && Object.keys(first).length > 2 ? first : null;
     }
-    const show = !!(kids && coll.marks && sc.scrollHeight > sc.clientHeight * 1.5);
+    const show = !!(kids && coll.marks && sc.scrollHeight > sc.clientHeight * (sc.hasAttribute('data-dr-az') ? 1.2 : 1.5)); // two limits: its own width changes the height
     if (sc.hasAttribute('data-dr-az') !== show) { sc.toggleAttribute('data-dr-az', show); core.refit(); } // the covers get its room, or make room
     if (!show) { if (nav) nav.hidden = true; return; }
     coll.grid = grids[0];
@@ -1235,34 +1323,37 @@
       for (const t of ['mousedown', 'pointerdown', 'dblclick']) b.addEventListener(t, (ev) => ev.stopPropagation());
       b.addEventListener('click', (ev) => { ev.stopPropagation(); ev.preventDefault(); if (f.app) playGame(shared(), f.app); });
     }
+    // asked again each time: the game may have been installed or played since
     const f = coll.foot;
-    if (f.parentElement === box && f.box === box) return;
     hoursIndex();
     const app = byId && gameOf(box);
     if (!app) { f.remove(); return; }
-    f.app = app; f.box = box;
-    f.firstChild.textContent = app.minutes_playtime_forever ? hoursOf(app) : L.never;
-    f.lastChild.textContent = app.installed ? L.play : L.install;
+    f.app = app;
+    say(f.firstChild, app.minutes_playtime_forever ? hoursOf(app) : L.never);
+    say(f.lastChild, app.installed ? L.play : L.install);
     f.lastChild.className = app.installed ? 'on' : '';
-    box.append(f);
+    if (f.parentElement !== box) box.append(f);
   }
 
   // downloads: the board's title row (with free disk space) and the current
   // download's name, status and progress beside its cover
   let diskText = '';
   let diskAt = 0;
+  let diskApp = 0;
   function refreshDisk(o) {
-    if (Date.now() - diskAt < 60000) return;
-    diskAt = Date.now();
+    let app = 0; // the running download's drive counts, else Steam's default one
+    try { app = downloadNow(o).update_appid || 0; } catch (e) { /* no downloads yet */ }
+    if (app === diskApp && Date.now() - diskAt < 60000) return;
+    diskAt = Date.now(); diskApp = app;
     try {
       Promise.resolve(o.SteamClient.InstallFolder.GetInstallFolders()).then((folders) => {
-        const f = (folders || []).find((x) => x.bIsDefaultFolder) || (folders || [])[0];
+        const f = (app && (folders || []).find((x) => (x.vecApps || []).some((a) => a.nAppID === app))) || (folders || []).find((x) => x.bIsDefaultFolder) || (folders || [])[0];
         if (!f) return;
         const gb = (n) => (Number(n) / 1073741824);
         const free = gb(f.nFreeSpace), cap = gb(f.nCapacity);
         const fmt = (v) => (v >= 1000 ? (v / 1024).toFixed(1) + ' TB' : v.toFixed(0) + ' GB');
         const drive = (f.strDriveName || f.strFolderPath || '').slice(0, 3);
-        if (isFinite(free) && isFinite(cap) && cap > 0) diskText = (drive ? drive + ' · ' : '') + fmt(free) + ' / ' + fmt(cap) + (LANG === 'turkish' ? ' BOŞ' : ' FREE');
+        if (isFinite(free) && isFinite(cap) && cap > 0) diskText = (drive ? drive + ' · ' : '') + fmt(free) + ' / ' + fmt(cap) + calm(LANG === 'turkish' ? ' BOŞ' : ' FREE');
       }).catch(() => {});
     } catch (e) { /* no InstallFolder in this client */ }
   }
@@ -1397,6 +1488,8 @@
     if (!stops.length) return '';
     const kinds = stops.map((c) => kind({ ...c, a: 1 }));
     const accent = kinds.filter((k) => k === 'accent').length;
+    // the demo card in Big Picture's store: deep greens only
+    if (stops.every((c) => c.g > 80 && c.g > c.r + 25 && c.g > c.b + 60 && c.g <= 150)) return 'panel';
     if (accent && accent >= stops.length / 2 && stops.every((c) => c.a >= 0.5)) return 'accent';
     if (kinds.some((k) => k === 'tint')) return 'tint';
     if (kinds.some((k) => k)) return 'panel';
@@ -1407,7 +1500,11 @@
 
   // a page has thousands of elements and a few dozen colours: each is weighed once
   const once = (fn) => { const known = new Map(); return (s) => { let v = known.get(s); if (v === undefined) known.set(s, v = fn(s)); return v; }; };
-  const kindOf = once((s) => kind(rgb(s)));
+  const kindOf = once((s) => {
+    const c = rgb(s);
+    // Steam's deep green (#4c6b22: discounts, the demo box) is a sign as well, when it is a plain colour
+    return kind(c) || (c && c.a > 0.5 && c.g > 90 && c.g > c.r + 25 && c.g > c.b + 60 ? 'accent' : '');
+  });
   const inkOf = once((s) => ink(rgb(s)));
   const gradOf = once(gradKind);
   const edgeOf = once((s) => { const c = rgb(s), k = kind(c); return !c || c.a < 0.06 || !(blueish(c) || k === 'accent') ? '' : k === 'accent' && c.a > 0.5 ? 'accent' : 'line'; });
@@ -1429,7 +1526,10 @@
       const cs = getComputedStyle(el), m = {};
       const bgi = cs.backgroundImage;
       let k = kindOf(cs.backgroundColor);
-      if (!k && bgi.includes('gradient')) k = gradOf(bgi);
+      // a gradient seen only through the letters (the Points Shop's headline) is no ground
+      const clip = bgi !== 'none' && cs.webkitBackgroundClip === 'text';
+      if (clip) { k = ''; if (gradOf(bgi)) m.drClip = '1'; }
+      if (!k && !clip && bgi.includes('gradient')) k = gradOf(bgi);
       if (k) m.drBg = k;
       const w = el.offsetWidth || 0;
       // big background pictures behind whole pages (the cart's pattern, a game's art)
@@ -1442,7 +1542,7 @@
           if (len > 2 && len < 60 && !el.closest('a, button, .apphub_AppName, #appHubAppName')) m.drH = '1';
         }
       }
-      if (!k) {
+      if (!k && !clip) {
         const fg = inkOf(cs.color);
         // greys only where the text itself is, or every wrapper would be marked
         if (fg === 'accent' || (fg && [...el.childNodes].some((c) => c.nodeType === 3 && c.nodeValue.trim()))) m.drFg = fg;
@@ -1564,6 +1664,10 @@
       document.documentElement.classList.add('dr-store');
       scan(document.body);
       markMenu();
+      // «Blur mature images»: Steam's own notice is gone from the page, but the game's tags
+      // are listed in a script with numbers that are the same in every language
+      const tags = [...document.scripts].map((x) => x.textContent).find((x) => x.includes('InitAppTagModal')) || '';
+      if (/"tagid":(?:6650|12095|4345|5611|24904|9130)\b/.test(tags)) document.documentElement.classList.add('dr-mature');
       setTimeout(markMenu, 1500);
       // the store paints some buttons only once its scripts have run: everything once more
       setTimeout(() => scanSlowly([...document.body.querySelectorAll('*')], true), 2500);
@@ -1629,6 +1733,7 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden && missed) { missed = false; changed(); tagRows(); } });
     changed();
     tagRows();
+    setInterval(seenOnly(tagRows), 60000); // hours played meanwhile
     setInterval(seenOnly(hltbStrip), 1000);
     const cellsNow = seenOnly(() => { try { refreshCells(); } catch (e) { window.__drifterErr = 'cells: ' + String(e && e.stack || e).slice(0, 300); } });
     setInterval(cellsNow, 1000);

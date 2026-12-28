@@ -2,7 +2,7 @@
   "name": "Drifter",
   "description": "Black ground, thin lines, square corners, monospace labels and one lime accent. New layouts for the library, game pages, chat, notifications and more.",
   "author": "Yesanith",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "tags": [
     "Dark",
     "Minimal",
@@ -267,7 +267,7 @@
         "no": {
           "TargetCss": {
             "affects": [
-              "^https://store\\.steampowered\\.com"
+              ".*"
             ],
             "src": "css/options/store-broadcasts-hidden.css"
           }
@@ -283,7 +283,7 @@
         "no": {
           "TargetCss": {
             "affects": [
-              "^https://store\\.steampowered\\.com"
+              ".*"
             ],
             "src": "css/options/store-footer-hidden.css"
           }
@@ -291,14 +291,14 @@
       }
     },
     "Blur mature images": {
-      "description": "Pictures and videos on game pages with a mature content notice are blurred until you point at them.",
+      "description": "Pictures and videos on pages of games tagged as mature are blurred until you point at them.",
       "tab": "Store",
       "default": "no",
       "values": {
         "yes": {
           "TargetCss": {
             "affects": [
-              "^https://store\\.steampowered\\.com"
+              ".*"
             ],
             "src": "css/options/mature-blur.css"
           }
@@ -353,7 +353,7 @@
       "TargetJs": "js/drifter.js"
     },
     {
-      "MatchRegexString": ".*",
+      "MatchRegexString": "^(?!https?:)",
       "TargetJs": "js/surfaces.js"
     }
   ]

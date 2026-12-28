@@ -16,9 +16,23 @@
     try { return /^tr/.test(window.opener.LocalizationManager.m_rgLocalesToUse[0]) && 'turkish'; } catch (e) { return ''; }
   })() || 'english';
   const TR = LANG === 'turkish';
-  const S = TR ? {
+  // «Mono labels → no»: the words below lose their capitals too. Millennium puts the
+  // switch's file into the page before the theme's scripts, so it is known at once
+  const TONGUE = TR ? 'tr' : 'en';
+  const PLAIN = !!document.querySelector('link[href*="/options/labels-plain.css"]');
+  const calm = (v) => {
+    if (!PLAIN) return v;
+    if (typeof v === 'function') return (...a) => calm(v(...a).toLocaleUpperCase(TONGUE));
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, calm(x)]));
+    if (typeof v !== 'string' || v !== v.toLocaleUpperCase(TONGUE)) return v;
+    const t = v.replace(/_/g, ' ').toLocaleLowerCase(TONGUE);
+    return t.charAt(0).toLocaleUpperCase(TONGUE) + t.slice(1);
+  };
+  // 1 CLIP, 2 CLIPS (Turkish has no plural after a number)
+  const many = (n, w) => n + ' ' + (n === 1 && !TR ? w.slice(0, -1) : w);
+  const S = calm(TR ? {
     sale: 'İndirimde', people: 'Kişiler', steam: 'Steam', readAll: 'TÜMÜNÜ GÖRÜNTÜLE →', none: 'Yeni bildirim yok', noneSub: 'İndirimler, arkadaşlar ve Steam haberleri burada görünür.',
-    open: 'AÇ', friendAsk: 'arkadaşın olmak istiyor', gift: 'sana bir hediye gönderdi', comment: 'yorum yaptı', playing: 'OYUNDA', online: 'ÇEVRİMİÇİ', message: 'MESAJ', ready: 'HAZIR', ach: 'BAŞARIM', invite: 'DAVET', 
+    waiting: 'YANIT BEKLİYOR', open: 'AÇ', friendAsk: 'arkadaşın olmak istiyor', gift: 'sana bir hediye gönderdi', comment: 'yorum yaptı', playing: 'OYUNDA', online: 'ÇEVRİMİÇİ', message: 'MESAJ', ready: 'HAZIR', ach: 'BAŞARIM', invite: 'DAVET',
     onDisk: 'DİSKTE', drive: 'SÜRÜCÜ', version: 'SÜRÜM', played: 'SON OYNAMA', hours: 'SÜRE', pub: 'Genel', notInst: 'YÜKLÜ DEĞİL',
     items: 'ÖĞE', clips: 'KLİP', shots: 'GÖRÜNTÜ', today: 'Bugün', yesterday: 'Dün', openClip: 'KLİBİ AÇ', openShot: 'GÖRÜNTÜYÜ AÇ', game: 'Oyun', len: 'Uzunluk', size: 'Boyut', res: 'Çözünürlük', when: 'Tarih', older: 'DAHA ESKİ GÜNLER', allGames: 'TÜM OYUNLAR', list: 'IZGARA', days: 'GÜNLER', noMedia: 'Henüz kayıt ya da ekran görüntüsü yok', shot: 'Ekran görüntüsü', clipOne: 'Klip',
     servers: 'sunucu yanıt verdi', searching: 'aranıyor', search: 'ARA', pick: 'Bir oyun seç', pickSub: 'Sunucuları görmek için yukarıdan bir oyun seç.', ping: 'ping', any: 'hepsi', full: 'dolu olmayan', empty: 'oyuncu olan', pass: 'parolasız', secure: 'VAC korumalı', name: 'sunucu adı_', map: 'harita_', join: 'BAĞLAN', players: 'Oyuncular', locked: 'PAROLA', vac: 'VAC korumalı', noVac: 'VAC yok', more: 'DAHA FAZLA', sort: { ping: 'EN YAKIN', players: 'EN KALABALIK', name: 'AD' }, zero: 'Bu filtrelerle sunucu bulunamadı', unasked: 'Aramaya hazır',
@@ -26,13 +40,13 @@
     by: 'Yapan:', h: ' SA'
   } : {
     sale: 'On sale', people: 'People', steam: 'Steam', readAll: 'VIEW ALL →', none: 'Nothing new', noneSub: 'Sales, friends and Steam news show up here.',
-    open: 'OPEN', friendAsk: 'wants to be friends', gift: 'sent you a gift', comment: 'left a comment', playing: 'PLAYING', online: 'ONLINE', message: 'MESSAGE', ready: 'READY', ach: 'ACHIEVEMENT', invite: 'INVITE', 
+    waiting: 'WAITING FOR YOU', open: 'OPEN', friendAsk: 'wants to be friends', gift: 'sent you a gift', comment: 'left a comment', playing: 'PLAYING', online: 'ONLINE', message: 'MESSAGE', ready: 'READY', ach: 'ACHIEVEMENT', invite: 'INVITE',
     onDisk: 'ON DISK', drive: 'DRIVE', version: 'VERSION', played: 'LAST PLAYED', hours: 'PLAYTIME', pub: 'Public', notInst: 'NOT INSTALLED',
     items: 'ITEMS', clips: 'CLIPS', shots: 'SHOTS', today: 'Today', yesterday: 'Yesterday', openClip: 'OPEN CLIP', openShot: 'OPEN SCREENSHOT', game: 'Game', len: 'Length', size: 'Size', res: 'Resolution', when: 'Taken', older: 'OLDER DAYS', allGames: 'ALL GAMES', list: 'GRID', days: 'DAYS', noMedia: 'No recordings or screenshots yet', shot: 'Screenshot', clipOne: 'Clip',
     servers: 'servers answered', searching: 'searching', search: 'SEARCH', pick: 'Pick a game', pickSub: 'Choose a game above to see its servers.', ping: 'ping', any: 'any', full: 'not full', empty: 'has players', pass: 'no password', secure: 'VAC secured', name: 'server name_', map: 'map_', join: 'JOIN SERVER', players: 'Players', locked: 'PASSWORD', vac: 'VAC secured', noVac: 'no VAC', more: 'SHOW MORE', sort: { ping: 'CLOSEST', players: 'FULLEST', name: 'NAME' }, zero: 'No servers match these filters', unasked: 'Ready to search',
     playedToday: 'PLAYED TODAY', friendsOn: (n) => n + (n === 1 ? ' friend online' : ' friends online'), idle: 'IDLE', play: 'PLAY', install: 'INSTALL',
     by: 'by', h: ' H'
-  };
+  });
   const locale = TR ? 'tr-TR' : 'en-GB'; // dates in the language of the labels
 
   // Steam's stores live in the context that opened this window
@@ -98,7 +112,7 @@
   const friendPic = (f) => (f && f.persona && (f.persona.avatar_url_medium || f.persona.avatar_url)) || '';
   // the large picture first (184 px), for places wider than Steam's 64 px one
   const friendPicBig = (f) => { const p = friendPic(f); return [f && f.persona && f.persona.avatar_url_full, /_medium\./.test(p) && p.replace('_medium.', '_full.'), p]; };
-  const hrs = (m) => (m ? (m >= 6000 ? Math.round(m / 60) + '' : Math.max(m / 60, 0.1).toFixed(1)) : '0');
+  const hrs = (m) => (m ? (m >= 5997 ? Math.round(m / 60) + '' : Math.max(m / 60, 0.1).toFixed(1)) : '0');
 
   function ago(rt) {
     const d = new Date(rt * 1000), now = new Date();
@@ -124,6 +138,7 @@
   /* ═══════════ the bell menu: three lanes ═══════════ */
   const SALES = new Set([6, 7, 8]);
   const PEOPLE = new Set([2, 3, 5, 9, 12, 13, 16, 17, 18, 19]);
+  const PINNED_PEOPLE = new Set(['pending_gifts', 'pending_invites', 'comments', 'offline_messages', 'family_invites']);
   let trayHook = null;
   const asked = new Set();
 
@@ -146,16 +161,25 @@
     for (const g of store.m_rgNotificationTray || []) {
       const n = g.notifications[0];
       const item = n && n.data && n.data.item;
-      if (n.eSource !== 2 || !item) continue;
+      if (!n || n.eSource !== 2 || !item) continue; // the client's own: Steam leaves them out as well
       let body = {};
       try { body = JSON.parse(item.body_data || '{}'); } catch (e) { /* not JSON */ }
       const row = rows.get(String(n.notificationID));
       list.push({ id: String(n.notificationID), type: n.data.type || item.notification_type, body, fresh: !item.read && !!n.bNewIndicator, at: item.timestamp || n.rtCreated, row, lines: texts(row) });
     }
+    // what still waits for an answer (friend requests, gifts, trade offers, messages):
+    // Steam keeps a row with a count for each kind, above the notifications
+    const waiting = [];
+    for (const r of document.querySelectorAll('.NotificationsMenuScrollable > *')) {
+      if (r.matches('.NotificationsMenuEntriesContainer') || r.querySelector('.NotificationMenuItem')) continue;
+      const p = propsUp(r, (x) => typeof x.countItem === 'string' && x.fnLocalizeBody, 8);
+      const text = p && r.textContent.trim();
+      if (text) waiting.push({ kind: p.countItem, text, row: r });
+    }
     const idsOf = (x) => (Array.isArray(x.body.appids) && x.body.appids.length ? x.body.appids : [x.body.appid]).filter(Boolean);
     const priceKey = (x) => (SALES.has(x.type) ? idsOf(x).filter((id) => storeItem(o, id)).length : 0);
     const nameKey = (x) => (x.type === 5 && x.body.requestor_id ? friendName(quiet('player', () => o.friendStore.GetFriendState(Number(x.body.requestor_id)))) : '');
-    const key = list.map((x) => [x.id, x.fresh ? 1 : 0, x.lines.length, priceKey(x), nameKey(x)].join(':')).join('|') || 'none';
+    const key = list.map((x) => [x.id, x.fresh ? 1 : 0, x.lines.length, priceKey(x), nameKey(x)].join(':')).concat(waiting.map((w) => w.kind + ':' + w.text)).join('|') + '|' + dayKey(new Date()); // the rows say «Today»
     let box = host.querySelector(':scope > #dr-lanes');
     if (box && box.dataset.key === key) return;
     if (!box) { box = el('div'); box.id = 'dr-lanes'; host.append(box); }
@@ -196,7 +220,13 @@
       });
       cols.push(lane(S.sale, deals.length, 'sales', [el('div', 'dr-deals', ...cards)]));
     }
-    if (people.length) {
+    const pin = (w) => btn('dr-sys fresh', el('span', null, el('i', null, S.waiting), el('b', null, w.text)), () => {
+      // the row as it is now: Steam may have drawn it again since
+      const r = [...document.querySelectorAll('.NotificationsMenuScrollable > *')].find((e) => e.textContent.trim() === w.text) || w.row;
+      r.click();
+    });
+    const asking = waiting.filter((w) => PINNED_PEOPLE.has(w.kind)), rest = waiting.filter((w) => !PINNED_PEOPLE.has(w.kind));
+    if (people.length || asking.length) {
       const cards = people.slice(0, 8).map((x) => {
         const b = x.body;
         const from = b.requestor_id || b.gifter_account || b.account_id || b.steamid || '';
@@ -213,13 +243,13 @@
         card.append(acts);
         return card;
       });
-      cols.push(lane(S.people, people.length, 'people', cards));
+      cols.push(lane(S.people, people.length + asking.length, 'people', [...asking.map(pin), ...cards]));
     }
-    if (other.length) {
-      cols.push(lane(S.steam, other.length, 'steam', other.slice(0, 10).map((x) => {
+    if (other.length || rest.length) {
+      cols.push(lane(S.steam, other.length + rest.length, 'steam', rest.map(pin).concat(other.slice(0, 10).map((x) => {
         const l = x.lines.length ? x.lines : [x.body.title || x.body.body || 'Steam'];
         return btn('dr-sys' + (x.fresh ? ' fresh' : ''), el('span', null, el('i', null, ago(x.at)), el('b', null, l[0]), l[1] && el('span', null, l.slice(1).join(' · '))), press(x));
-      })));
+      }))));
     }
     root.style.setProperty('--dr-lanes-w', (cols.length === 0 ? 380 : cols.length === 1 ? 400 : cols.length === 2 ? 700 : 980) + 'px');
     const all = document.querySelector('.AllNotificationsButton');
@@ -282,7 +312,7 @@
     else if (type === 'c2' || type === 's5') { tag = S.invite; pic = friendPic(friend) || pics[0]; }
     else if (type === 's8') {
       const it = storeItem(o, app), b = it && quiet('price', () => it.GetBestPurchaseOption());
-      tag = b && b.discount_pct ? '−' + b.discount_pct + '%' : S.sale.toLocaleUpperCase(locale);
+      tag = b && b.discount_pct ? '−' + b.discount_pct + '%' : (PLAIN ? S.sale : S.sale.toLocaleUpperCase(locale));
       title = appName(o, app) || title; sub = b && b.discount_pct ? b.formatted_final_price : lines.filter((l) => l !== title).join(' · ');
     } else {
       app = app || get('appid') || get('gameid') || 0;
@@ -419,9 +449,11 @@
       const shot = x.type === 'screenshot';
       return { raw: x, id: x.id, shot, game: String(shot ? x.strGameID : s.game_id), at: new Date((shot ? x.rtCreated : s.date_recorded) * 1000), ms: Number(s.duration_ms || 0), size: Number(s.file_size || 0), w: x.nWidth || s.thumbnail_width, h: x.nHeight || s.thumbnail_height, pic: shot ? x.strUrl : s.thumbnail_url, title: (shot ? x.local && x.local.strCaption : s.name) || '' };
     });
+    // the last clip of the chosen game is gone: all games again, or the page stays empty
+    if (rec.game && !all.some((x) => x.game === rec.game)) rec.game = '';
     const list = all.filter((x) => !rec.game || x.game === rec.game);
     const sel = list.find((x) => x.id === rec.sel) || list[0] || null;
-    const key = [all.length, rec.game, sel && sel.id, rec.grid, top, p.bHasNextPage, p.bFetchingNextPage].join('|');
+    const key = [all.map((x) => x.id), dayKey(new Date()), rec.game, sel && sel.id, rec.grid, top, p.bHasNextPage, p.bFetchingNextPage].join('|');
     if (box.dataset.key === key) return;
     box.dataset.key = key;
     const again = () => { box.dataset.key = ''; quiet('recordings', recordings); };
@@ -467,7 +499,7 @@
         m.title = nameOf(x.game) + ' · ' + x.at.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
         return m;
       }));
-      return el('div', 'day' + (xs.includes(sel) ? ' on' : ''), el('span', 'd', el('b', null, label), el('i', null, [c && c + ' ' + S.clips, n && n + ' ' + S.shots].filter(Boolean).join(' · '))), line);
+      return el('div', 'day' + (xs.includes(sel) ? ' on' : ''), el('span', 'd', el('b', null, label), el('i', null, [c && many(c, S.clips), n && many(n, S.shots)].filter(Boolean).join(' · '))), line);
     });
     const count = new Map();
     for (const x of all) count.set(x.game, (count.get(x.game) || 0) + 1);
@@ -480,7 +512,7 @@
         el('div', 'info', el('h1', null, sel.title || nameOf(sel.game)), el('span', 'sub', sel.title ? nameOf(sel.game) : sel.shot ? S.shot : S.clipOne),
           el('dl', null, ...info.map(([k, v]) => el('div', null, el('dt', null, k), el('dd', null, v)))),
           (() => { const b = el('button', 'fill', sel.shot ? S.openShot : S.openClip); b.addEventListener('click', (e) => open(sel, e)); return b; })())),
-      el('div', 'ruler', el('span', null, list.length + ' ' + S.items), el('div', null, ...ruler)),
+      el('div', 'ruler', el('span', null, many(list.length, S.items)), el('div', null, ...ruler)),
       scroll,
       el('nav', null, btn(rec.game ? '' : 'on', S.allGames, () => { rec.game = ''; again(); }), ...games.map(([g]) => { const b = btn(rec.game === g ? 'on' : '', nameOf(g), () => { rec.game = g; rec.sel = null; again(); }); b.lang = 'en'; return b; }), el('span', 'sp'), btn('', S.list, () => { rec.grid = true; again(); }))
     );
@@ -564,12 +596,14 @@
       el('div', 'in', el('h2', null, plain(sel.name) || sel.ip), el('span', 'mono', plain(sel.map) + ' · ' + (sel.bSecure ? S.vac : S.noVac)), seats(sel),
         kv(S.players, sel.players + ' / ' + sel.maxPlayers), sel.botPlayers > 0 && kv('Bot', String(sel.botPlayers)), kv('Ping', sel.ping + ' ms'), kv('IP', sel.ip + ':' + sel.port),
         el('span', 'tags', ...plain(sel.gameTags).split(',').filter(Boolean).slice(0, 10).map((t) => el('i', null, t))),
-        el('div', 'acts', btn('fill', S.join, connect), btn('', TR ? 'KAYDET' : 'SAVE', (e) => { const b = e.currentTarget; quiet('fav', () => o.SteamClient.ServerBrowser.AddFavoriteServer(JSON.parse(JSON.stringify(sel)))); b.textContent = '✓'; }))));
+        el('div', 'acts', btn('fill', S.join, connect), btn('', calm(TR ? 'KAYDET' : 'SAVE'), (e) => { const b = e.currentTarget; quiet('fav', () => o.SteamClient.ServerBrowser.AddFavoriteServer(JSON.parse(JSON.stringify(sel)))); b.textContent = '✓'; }))));
   }
 
   /* ═══════════ Small Mode: a launcher ═══════════ */
   // search without accents or case (a Turkish lower case would turn FINAL into fınal)
   const fold = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+  // hidden games are in Steam's list of all games too
+  const mayShow = (o, id) => { try { return o.collectionStore.BIsVisible(id) !== false; } catch (e) { return true; } };
   const mini = { mode: 'recent', q: '', sel: 0, steam: false };
   const byText = new Intl.Collator().compare;
   function smallMode() {
@@ -584,7 +618,7 @@
     let area = grid;
     while (area.parentElement && area.parentElement !== document.body && area.parentElement.getBoundingClientRect().top > 20) area = area.parentElement;
     const top = Math.round(area.getBoundingClientRect().top);
-    const games = (o.appStore.allApps || []).filter((a) => a && a.visible_in_game_list !== false && a.app_type !== 4 && a.app_type !== 1073741824 && a.display_name);
+    const games = (o.appStore.allApps || []).filter((a) => a && a.visible_in_game_list !== false && a.app_type !== 4 && a.app_type !== 1073741824 && a.display_name && mayShow(o, a.appid));
     const q = fold(mini.q.trim());
     const name = (a, b) => byText(a.sort_as || a.display_name, b.sort_as || b.display_name);
     let list = q ? games.filter((a) => fold(a.display_name).includes(q)) : mini.mode === 'recent' ? games.filter((a) => a.rt_last_time_played) : mini.mode === 'installed' ? games.filter((a) => a.installed) : games;
@@ -596,7 +630,7 @@
     const pct = dl.update_appid ? Math.floor(dl.overall_percent_complete || 0) : 0;
     const line = dl.update_appid && !dl.paused ? '↓ ' + pct + '%' : '↓ ' + S.idle;
     mini.sel = Math.max(0, Math.min(mini.sel, list.length - 1));
-    const key = [q, mini.mode, mini.sel, mini.steam, list.length, list[0] && list[0].appid, list.reduce((n, a) => n + (a.installed ? 1 : 0), 0), list.reduce((n, a) => n + (a.minutes_playtime_forever || 0), 0), pals.length, line, top].join('|');
+    const key = [q, mini.mode, mini.sel, mini.steam, games.length, list.length, list.reduce((n, a) => (n * 31 + a.appid) % 1000000007, 7), list.reduce((n, a) => n + (a.installed ? 1 : 0), 0), list.reduce((n, a) => n + (a.minutes_playtime_forever || 0), 0), pals.length, pals.slice(0, 3).map(friendPic), dayKey(new Date()), line, top].join('|');
     if (box && box.dataset.key === key) return;
     const again = () => quiet('mini', smallMode);
     const play = (a) => { if (a) quiet('play', () => (a.installed ? o.SteamClient.Apps.RunGame(String(a.gameid || a.m_gameid || a.appid), '', -1, 100) : openUrl(o, 'steam://install/' + a.appid))); };
@@ -623,15 +657,16 @@
     root.classList.toggle('dr-mini-steam', mini.steam);
     const cur = list[mini.sel];
     const hero = box.querySelector('.hero');
-    if (cur && hero.dataset.id !== cur.appid + ':' + cur.installed) {
-      hero.dataset.id = cur.appid + ':' + cur.installed;
-      const today = cur.rt_last_time_played && dayKey(new Date(cur.rt_last_time_played * 1000)) === dayKey(new Date());
-      const label = [today ? S.playedToday : cur.rt_last_time_played ? ago(cur.rt_last_time_played) : '', hrs(cur.minutes_playtime_forever) + S.h].filter(Boolean).join(' · ');
+    const today = cur && cur.rt_last_time_played && dayKey(new Date(cur.rt_last_time_played * 1000)) === dayKey(new Date());
+    const label = cur ? [today ? S.playedToday : cur.rt_last_time_played ? ago(cur.rt_last_time_played) : '', hrs(cur.minutes_playtime_forever) + S.h].filter(Boolean).join(' · ') : '';
+    const shown = cur ? cur.appid + ':' + cur.installed + ':' + label : '';
+    if (cur && hero.dataset.id !== shown) {
+      hero.dataset.id = shown;
       const go = btn('go', cur.installed ? '▶' : '↓', () => play(cur));
       go.setAttribute('aria-label', (cur.installed ? S.play : S.install) + ' ' + cur.display_name);
       hero.replaceChildren(setImg(el('img'), wideArt(o, cur.appid)), el('div', 'nm', el('h1', null, cur.display_name), el('span', null, label)), go);
     }
-    const modes = [['recent', TR ? 'SON' : 'RECENT'], ['all', TR ? 'HEPSİ' : 'ALL'], ['installed', TR ? 'YÜKLÜ' : 'INSTALLED'], ['steam', 'STEAM']];
+    const modes = [['recent', calm(TR ? 'SON' : 'RECENT')], ['all', calm(TR ? 'HEPSİ' : 'ALL')], ['installed', calm(TR ? 'YÜKLÜ' : 'INSTALLED')], ['steam', PLAIN ? 'Steam' : 'STEAM']];
     box.querySelector('nav').replaceChildren(...modes.map(([m, t]) => btn((m === 'steam' ? mini.steam : !mini.steam && mini.mode === m) ? 'on' : '', t, () => { mini.steam = m === 'steam'; if (m !== 'steam') { mini.mode = m; mini.sel = 0; box.querySelector('.list').scrollTop = 0; } again(); })));
     const max = Math.max(1, ...list.map((a) => a.minutes_playtime_forever || 0));
     const wrap = box.querySelector('.list'), y = wrap.scrollTop;
@@ -688,7 +723,7 @@
     'Dim games not installed': ['Yüklü olmayanları karart', 'Yüklü olmayan oyunların kapakları, üzerlerine gelene kadar daha koyu görünür.'],
     'Store broadcasts': ['Mağaza yayınları', 'Mağaza sayfalarındaki canlı yayın kutusu.'],
     'Store footer': ['Mağaza alt bilgisi', 'Mağaza sayfalarının en altındaki bağlantılar.'],
-    'Blur mature images': ['Yetişkin görsellerini bulanıklaştır', 'Yetişkin içerik uyarısı olan oyun sayfalarındaki resimler ve videolar, üzerlerine gelene kadar bulanık görünür.'],
+    'Blur mature images': ['Yetişkin görsellerini bulanıklaştır', 'Yetişkin olarak etiketlenmiş oyunların sayfalarındaki resimler ve videolar, üzerlerine gelene kadar bulanık görünür.'],
     'Wallet balance': ['Cüzdan bakiyesi', 'Adının yanındaki ve hesap menüsündeki Steam Cüzdanı bakiyen. Bulanık: üzerine gelince okunur.']
   };
   const WORD_TR = { Look: 'Görünüm', Library: 'Kütüphane', Store: 'Mağaza', Privacy: 'Gizlilik', Show: 'Göster', Hide: 'Gizle', Blur: 'Bulanık', Compact: 'Sıkışık', Default: 'Varsayılan', Roomy: 'Geniş' };
@@ -717,6 +752,7 @@
       mil.asked = true;
       Promise.resolve(call('Core_GetThemeColorOptions', { theme_name: name })).then((c) => { mil.colors = typeof c === 'string' ? JSON.parse(c) : c; millennium(); }).catch(() => {});
     }
+    if (core.conditionals && !core.conditionals[name]) core.conditionals[name] = {};
     const saved = (core.conditionals && core.conditionals[name]) || {};
     // a switch newer than the saved settings has its default
     for (const c of Object.keys(conds)) if (saved[c] === undefined) saved[c] = conds[c].default;
@@ -755,14 +791,14 @@
       ...tabs.map((t) => el('section', null, el('h2', null, word(t)),
         inTab(picks, t).length > 0 && el('div', 'picks', ...inTab(picks, t).map((c) => { const p = el('div', 'pick', el('span', null, condName(c)), el('div', 'seg', ...Object.keys(conds[c].values).map((v) => btn(saved[c] === v ? 'on' : '', word(v), () => setCond(c, v))))); p.title = condText(c, conds[c]); return p; })),
         inTab(toggles, t).length > 0 && el('div', 'rows', ...inTab(toggles, t).map((c) => { const b = btn(yes(c) ? 'on' : '', null, () => setCond(c, yes(c) ? 'no' : 'yes')); b.setAttribute('aria-pressed', String(yes(c))); b.title = condText(c, conds[c]); b.append(el('span', null, condName(c)), el('i', 'sw')); return b; })))),
-      el('div', 'acts', btn('fill' + (mil.changed ? '' : ' idle'), TR ? 'YENİLE VE UYGULA' : 'RELOAD TO APPLY', () => quiet('reload', () => o.SteamClient.Browser.RestartJSContext())),
-        btn('', TR ? 'SIFIRLA' : 'RESET', async () => { for (const c of Object.keys(conds)) if (conds[c].default && saved[c] !== conds[c].default) await setCond(c, conds[c].default); await setAccent('#C6F432'); }))
+      el('div', 'acts', btn('fill' + (mil.changed ? '' : ' idle'), calm(TR ? 'YENİLE VE UYGULA' : 'RELOAD TO APPLY'), () => quiet('reload', () => o.SteamClient.Browser.RestartJSContext())),
+        btn('', calm(TR ? 'SIFIRLA' : 'RESET'), async () => { for (const c of Object.keys(conds)) if (conds[c].default && saved[c] !== conds[c].default) await setCond(c, conds[c].default); await setAccent('#C6F432'); }))
     );
   }
 
   /* ═══════════ chat: numbered tabs on top, who it is on the left, messages on a dot grid ═══════════ */
-  const C = TR ? { join: 'OYUNA KATIL', invite: 'OYUNA DAVET ET', call: 'Sesli sohbet', add: 'Grup sohbeti oluştur', more: 'Diğer seçenekler', fresh: 'Arkadaş listesini aç', write: 'Bir mesaj yaz', you: 'sen', send: 'GÖNDER', voice: 'SESLİ SOHBET BAŞLAT', leave: 'AYRIL', channels: 'Kanallar', room: 'Sesli', unread: 'okunmamış' }
-    : { join: 'JOIN GAME', invite: 'INVITE TO GAME', call: 'Voice chat', add: 'Make a group chat', more: 'More', fresh: 'Open the friends list', write: 'Write a message', you: 'you', send: 'SEND', voice: 'START VOICE CHAT', leave: 'LEAVE', channels: 'Channels', room: 'Voice', unread: 'unread' };
+  const C = calm(TR ? { join: 'OYUNA KATIL', invite: 'OYUNA DAVET ET', call: 'Sesli sohbet', add: 'Grup sohbeti oluştur', more: 'Diğer seçenekler', fresh: 'Arkadaş listesini aç', write: 'Bir mesaj yaz', you: 'sen', send: 'GÖNDER', voice: 'SESLİ SOHBET BAŞLAT', leave: 'AYRIL', channels: 'Kanallar', room: 'Sesli', unread: 'okunmamış' }
+    : { join: 'JOIN GAME', invite: 'INVITE TO GAME', call: 'Voice chat', add: 'Make a group chat', more: 'More', fresh: 'Open the friends list', write: 'Write a message', you: 'you', send: 'SEND', voice: 'START VOICE CHAT', leave: 'LEAVE', channels: 'Channels', room: 'Voice', unread: 'unread' });
   const icon = (d) => { const t = document.createElement('template'); t.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' + d + '</svg>'; return t.content.firstChild; };
   const IC = {
     call: '<path d="M3 8v4M6.5 5v10M10 2.5v15M13.5 6v8M17 8.5v3"/>', plus: '<path d="M10 4v12M4 10h12"/>',
@@ -890,7 +926,7 @@
       return;
     }
 
-    const f = view.chat.chat_partner, ps = f && f.persona;
+    const f = view && view.chat && view.chat.chat_partner, ps = f && f.persona; // none while a group is still loading
     if (!ps) { if (head) head.remove(); return; }
     const self = app.FriendStore.self.persona;
     const appid = ps.is_ingame ? ps.m_unGamePlayedAppID : 0;

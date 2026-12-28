@@ -1,8 +1,9 @@
 /* Drifter - the windows with a layout of their own (js/surfaces.js) */
 
 :where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  /* each by its own name: written as one :is(…) * it was tried on every element of every window */
   & :is(#dr-lanes, #dr-poster, [id^=dr-s-]),
-  & :is(#dr-lanes, #dr-poster, [id^=dr-s-]) * { box-sizing: border-box; }
+  & #dr-lanes *, & #dr-poster *, & #dr-s-mil *, & #dr-s-mini *, & #dr-s-props *, & #dr-s-rec *, & #dr-s-srv * { box-sizing: border-box; }
   & :is(#dr-lanes, [id^=dr-s-]) button { font: inherit; color: inherit; background: transparent; border: 0; border-radius: 0; margin: 0; padding: 0; cursor: pointer; text-align: left; }
   & :is(#dr-lanes, [id^=dr-s-]) button:focus-visible { outline: 2px solid var(--dr-accent); outline-offset: -2px; }
   & :is(#dr-lanes, [id^=dr-s-]) :is(h1, h2) { margin: 0; color: var(--dr-text); }
@@ -173,7 +174,7 @@ html.dr-props-on :is([id$="/updates_Content"], [id$="/betas_Content"], [id$="/ga
 #dr-s-rec .line .clip.on { outline: 2px solid var(--dr-accent); outline-offset: 1px; z-index: 2; }
 #dr-s-rec .older { display: block; width: 100%; padding: 16px 20px; font: 11px var(--dr-label-font); color: var(--dr-muted); }
 #dr-s-rec nav { height: 44px; flex: none; display: flex; align-items: center; gap: 24px; padding: 0 20px; border-top: 1px solid var(--dr-line); font: 11px var(--dr-label-font); overflow: hidden; }
-#dr-s-rec nav button { color: var(--dr-muted); text-transform: uppercase; white-space: nowrap; }
+#dr-s-rec nav button { color: var(--dr-muted); text-transform: var(--dr-label-case); white-space: nowrap; }
 #dr-s-rec nav button:hover { color: var(--dr-text); }
 #dr-s-rec nav .on { color: var(--dr-accent); }
 #dr-s-rec .none { margin: auto; font-size: 18px; }
@@ -309,7 +310,7 @@ html.dr-mil-on .MillenniumThemes_Description { display: -webkit-box; -webkit-lin
 #dr-s-mil .picks { display: flex; flex-direction: column; gap: 10px; }
 #dr-s-mil .pick { display: flex; flex-direction: column; gap: 6px; }
 #dr-s-mil .seg { display: flex; border: 1px solid var(--dr-line-strong); }
-#dr-s-mil .seg button { flex: 1; min-width: 0; height: 28px; text-align: center; font: 11px var(--dr-label-font); text-transform: uppercase; color: var(--dr-muted); }
+#dr-s-mil .seg button { flex: 1; min-width: 0; height: 28px; text-align: center; font: 11px var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-muted); }
 #dr-s-mil .seg button:hover { color: var(--dr-text); }
 #dr-s-mil .seg .on { background: var(--dr-accent); color: var(--dr-accent-ink); font-weight: 700; }
 #dr-s-mil button:focus-visible { outline: 2px solid var(--dr-accent); outline-offset: -2px; }
@@ -440,7 +441,7 @@ html.dr-chat-on .chatHistory .msg.timeDivision .preHorizDivider { order: -2; }
 html.dr-chat-on .chatHistory .msg.timeDivision .horizDivider { order: 2; }
 html.dr-chat-on .chatHistory .msg.timeDivision::before { content: '//'; order: -1; margin-right: -2px; }
 html.dr-chat-on .chatHistory .msg img:not(.emoticon, .avatar) { border-radius: 0 !important; }
-html.dr-chat-on .chatHistory .mention, html.dr-chat-on .chatHistory .mentionHighlight { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; padding: 1px 5px; font-weight: 600; }
+html.dr-chat-on .chatHistory .mention { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; padding: 1px 5px; font-weight: 600; }
 
 /* game invites */
 html.dr-chat-on .chatHistory .ChatMessageInvite { display: flex !important; align-items: stretch !important; margin: 0 0 12px !important; padding: 0 !important; min-height: 64px; border: 1px solid var(--dr-line-strong) !important; background: var(--dr-bg) !important; background-image: none !important; box-shadow: none !important; border-radius: 0 !important; overflow: hidden !important; }
@@ -664,3 +665,7 @@ html.dr-chat-group .chatWindow:has(.ActiveVoiceChannel) .chatEntry .ChatMessageE
 @media (max-height: 520px) {
   html.dr-chat-group .chatRoomGroupNavColumn:not(.defaultChatOnly) { max-height: calc(100% - var(--dr-top, 0px) - 126px); }
 }
+
+/* install window: the drives to choose from (the chosen one stays in the accent) */
+html .DesktopUI .FolderOption { background: var(--dr-panel); border-radius: 0; box-shadow: inset 0 0 0 1px var(--dr-line); }
+html .DesktopUI .FolderOption :is(div, span, svg):not(#dr) { color: inherit; }

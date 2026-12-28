@@ -188,7 +188,6 @@
   & .FriendsListContent,
   & .friendListHeaderContainer,
   & .friendListFooter,
-  & .ChatRoomListAndChat,
   & .friendlistListContainer,
   & .chatRoomListContainer,
   & .chatWindow,
@@ -213,7 +212,6 @@
   & .richPresenceLabel { color: var(--dr-accent) !important; }
 
   & .friendSearchInput,
-  & .chatEntryBox,
   & .chatTextarea {
     background: var(--dr-bg) !important;
     border: 1px solid var(--dr-line) !important;

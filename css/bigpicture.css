@@ -1,4 +1,4 @@
-/* Drifter - Big Picture. Loaded from css/base.css's patch (every window)
+/* Drifter - Big Picture. Loaded by js/drifter.js (its wear() function)
    and scoped to body.GamepadUIPopupWindowBody: a patch matching that body class
    on its own did not load. Steam shows controller focus by animating backgrounds,
    so focus here is a ring, never a fill. */
@@ -201,6 +201,8 @@ html.dr-bpm-view body {
   & .TabList .Tab.Selected { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
   & .TabList .Tab.Selected svg { fill: var(--dr-accent-ink) !important; }
   & .PanelOuterNav { background: var(--dr-panel) !important; }
+  & .QuickAccessMenu,
+  & .QuickAccessMenu .AllTabContents > div > div:first-child { background: var(--dr-panel) !important; }
 }
 
 /* ═══════════ LAYOUT - Big Picture game page board: the name as text ═══════════ */

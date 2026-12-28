@@ -1,4 +1,4 @@
-/* switch «Blur mature images»: game pages with Steam's mature content notice;
+/* switch «Blur mature images»: pages of games tagged as mature (js/drifter.js);
    the media is clear while pointed at */
-body.app:has(.mature_content_notice) :is(#game_highlights, .gamehighlight_desktopcarousel):not(:hover) :is(img, video) { filter: blur(18px) !important; }
-body.app:has(.mature_content_notice) :is(#game_highlights, .gamehighlight_desktopcarousel) :is(img, video) { transition: filter .2s; }
+html.dr-mature body.app :is(#game_highlights, .gamehighlight_desktopcarousel):not(:hover) :is(img, video) { filter: blur(18px) !important; }
+html.dr-mature body.app :is(#game_highlights, .gamehighlight_desktopcarousel) :is(img, video) { transition: filter .2s; }

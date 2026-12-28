@@ -1,3 +1,4 @@
 /* switch «What's New → Compact»: the cards without their picture */
 body .UpdatesContainer .PartnerEventRowCapsule.Panel > .HoversEnabled { display: none !important; }
+body .UpdatesContainer,
 body .UpdatesContainer .PartnerEventRowCapsule.Panel { height: auto !important; min-height: 0 !important; }
