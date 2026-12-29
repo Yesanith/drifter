@@ -3,7 +3,7 @@
 :where(:root:not(.MillenniumWindow_SteamBrowser)) {
   /* each by its own name: written as one :is(…) * it was tried on every element of every window */
   & :is(#dr-lanes, #dr-poster, [id^=dr-s-]),
-  & #dr-lanes *, & #dr-poster *, & #dr-s-mil *, & #dr-s-mini *, & #dr-s-props *, & #dr-s-rec *, & #dr-s-srv * { box-sizing: border-box; }
+  & #dr-lanes *, & #dr-poster *, & #dr-s-dlc *, & #dr-s-tab *, & #dr-s-mil *, & #dr-s-mini *, & #dr-s-props *, & #dr-s-rec *, & #dr-s-srv * { box-sizing: border-box; }
   & :is(#dr-lanes, [id^=dr-s-]) button { font: inherit; color: inherit; background: transparent; border: 0; border-radius: 0; margin: 0; padding: 0; cursor: pointer; text-align: left; }
   & :is(#dr-lanes, [id^=dr-s-]) button:focus-visible { outline: 2px solid var(--dr-accent); outline-offset: -2px; }
   & :is(#dr-lanes, [id^=dr-s-]) :is(h1, h2) { margin: 0; color: var(--dr-text); }

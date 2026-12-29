@@ -1,5 +1,5 @@
 // Drifter - what the windows share: Steam's React data, game art, friends, times.
-import { quiet, CDN, locale, fiberOf, fmtHours, daysSince, textsIn } from '../common.js';
+import { quiet, CDN, PLAIN, locale, fiberOf, fmtHours, daysSince, textsIn } from '../common.js';
 import { S } from './words.js';
 
 export const root = document.documentElement;
@@ -72,3 +72,33 @@ export function bytes(n) {
   return n.toLocaleString(locale, { maximumFractionDigits: n >= 100 || i < 3 ? 0 : 1 }) + ' ' + u[i];
 }
 export const dayKey = (d) => d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+// in capitals here: the style sheet's would write a Turkish EKİ as EKI
+export const day = (t, short) => { const d = new Date(t * 1000), s = d.toLocaleDateString(locale, { day: 'numeric', month: 'short', ...(!(short && d.getFullYear() === new Date().getFullYear()) && { year: 'numeric' }) }); return PLAIN ? s : s.toLocaleUpperCase(locale); }; // short: this year goes unsaid
+
+// "Pathfinder: Wrath of the Righteous - Paint of War" is «Paint of War» on the page of
+// that game. Its own name may end in more ("- Enhanced Edition", "Online"): words are
+// taken off its end until what is left stands before a dash or a colon
+const tidy = (t) => String(t).replace(/[®™©]/g, '').replace(/[–—]/g, '-').replace(/：/g, ': ').replace(/\s+/g, ' ').trim();
+export function shortName(full, game) {
+  const name = tidy(full), whole = tidy(game);
+  for (let g = whole; g; g = g.replace(/(^|\s)\S+$/, '').replace(/\s*[-:]$/, '')) {
+    if (name.slice(0, g.length).toLowerCase() !== g.toLowerCase()) continue;
+    const rest = name.slice(g.length);
+    const cut = rest.match(/^(?:\s*:|\s+-|-(?=\s))\s*(?=\S)/) || (g === whole && rest.match(/^\s+(?=\p{L}|\d{4}\s)/u));
+    if (cut) return rest.slice(cut[0].length);
+  }
+  return name;
+}
+
+// up and down walk a list of rows; each row's name is a button that picks it
+export function walkable(list) {
+  list.addEventListener('keydown', (e) => {
+    const step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0, row = step && e.target.closest('.row');
+    if (!step) return;
+    const next = row && (step > 0 ? row.nextElementSibling : row.previousElementSibling);
+    e.preventDefault(); e.stopPropagation();
+    if (!next) return;
+    const n = next.querySelector('.nm');
+    n.focus(); n.click(); // the page may draw its rows again and gives the focus back
+  });
+}

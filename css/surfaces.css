@@ -4,6 +4,7 @@
 @import url("surfaces/bell.css"); /* the bell menu: lanes */
 @import url("surfaces/popups.css"); /* pop-ups: posters */
 @import url("surfaces/properties.css"); /* game properties: header sheet */
+@import url("surfaces/properties-pages.css"); /* game properties: its pages */
 @import url("surfaces/recordings.css"); /* Recordings: stage and days */
 @import url("surfaces/servers.css"); /* Game Servers: seats */
 @import url("surfaces/small-mode.css"); /* Small Mode: launcher */
