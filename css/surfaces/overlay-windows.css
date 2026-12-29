@@ -4,6 +4,9 @@
 html[data-dr-ov=line] {
   & body, & #popup_target, & .PopupFullWindow { background: transparent !important; }
   &:not([data-dr-show]) .PopupFullWindow { visibility: hidden !important; }
+  /* Steam marks the timeline's content as see-through for the mouse. Hidden content does not
+     count, and without the mark this window catches every click meant for the overlay */
+  &:not([data-dr-show]) #popup_target { -webkit-app-region: pass-through; }
 }
 
 /* a question, such as leaving the game: an edge, as it lies on other windows */
