@@ -31,7 +31,7 @@ html.dr-lanes-on .NotificationMenuItem { height: 6px !important; min-height: 0 !
 #dr-lanes .dr-deal:hover { border-color: var(--dr-accent); }
 #dr-lanes .dr-cut { position: absolute; top: 0; right: 0; padding: 4px 8px; background: var(--dr-accent); color: var(--dr-accent-ink); font-family: var(--dr-label-font); font-weight: 700; font-size: 15px; line-height: 20px; }
 #dr-lanes .big .dr-cut { font-size: 26px; line-height: 34px; padding: 6px 12px; }
-#dr-lanes .dr-deal-foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; background: rgba(10, 10, 10, .9); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+#dr-lanes .dr-deal-foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; background: color-mix(in srgb, var(--dr-bg) 90%, transparent); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 #dr-lanes .nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #dr-lanes .pr { font-family: var(--dr-label-font); font-size: 12px; white-space: nowrap; display: flex; gap: 8px; }
 #dr-lanes .pr s { color: var(--dr-dim); }

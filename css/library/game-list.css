@@ -11,7 +11,7 @@
   color: var(--dr-muted) !important;
 }
 .HomeBox .Bar:hover { background: var(--dr-raise) !important; color: var(--dr-text) !important; }
-.HomeBox .Bar.Selected { background: var(--dr-raise) !important; color: #FFFFFF !important; box-shadow: inset 3px 0 0 var(--dr-accent); }
+.HomeBox .Bar.Selected { background: var(--dr-raise) !important; color: var(--dr-text) !important; box-shadow: inset 3px 0 0 var(--dr-accent); }
 
 .SearchInput .DialogInput {
   background: var(--dr-bg) !important;
@@ -39,12 +39,12 @@
 .AdvancedSearchPane .FilterStoreTag { background: transparent !important; border: 1px solid var(--dr-line-strong); }
 
 /* rows: the list reuses its rows, so only flat, cheap rules here */
-.ReactVirtualized__Grid__innerScrollContainer > .Panel { background: transparent !important; }
+.ReactVirtualized__Grid__innerScrollContainer > .Panel { background: transparent !important; max-width: 100%; }
 .ReactVirtualized__Grid__innerScrollContainer > .Panel:hover { background: var(--dr-panel) !important; }
 .ReactVirtualized__Grid__innerScrollContainer .Selected {
   background: var(--dr-raise) !important;
   box-shadow: inset 3px 0 0 var(--dr-accent) !important;
-  color: #FFFFFF !important;
+  color: var(--dr-text) !important;
 }
 
 /* game list */
@@ -73,20 +73,20 @@
 .CollapseIconParent svg { fill: var(--dr-faint) !important; color: var(--dr-faint) !important; }
 
 .GameListEntryContainer .GameListEntryName { font-size: 13px; }
-.Container.Installed .GameListEntryName { color: #E5E5E5 !important; }
+.Container.Installed .GameListEntryName { color: color-mix(in srgb, var(--dr-text) 94%, var(--dr-bg)) !important; }
 .Container.Uninstalled .GameListEntryName { color: var(--dr-dim) !important; }
 .Container.Updating .GameListEntryName,
-.GameListEntryLabels .DownloadProgress { color: var(--dr-accent) !important; font-family: var(--dr-label-font); font-size: 11px; }
+.GameListEntryLabels .DownloadProgress { color: var(--dr-accent) !important; }
+.GameListEntryLabels .DownloadProgress { font-family: var(--dr-label-font); font-size: 11px; }
 .Container.Updating .GameListEntryName { font-family: inherit; font-size: 13px; }
-.Container.Selected .GameListEntryName { color: #FFFFFF !important; }
+.Container.Selected .GameListEntryName { color: var(--dr-text) !important; }
 .Container.Selected { background: var(--dr-raise) !important; box-shadow: inset 3px 0 0 var(--dr-accent) !important; }
 .DownloadProgressSVG { color: var(--dr-accent) !important; }
 
 /* the HRS column (js/main/games.js puts each game's hours on its row) */
-.GameListEntryContainer { position: relative; }
+.GameListEntryContainer { position: relative; padding-left: 8px !important; }
 .GameListEntryContainer[data-dr-hrs]:not([data-dr-hrs=""]) { padding-right: 44px; box-sizing: border-box; }
 /* a long name ends in … instead of pushing the hours out of the list */
-.ReactVirtualized__Grid__innerScrollContainer > .Panel { max-width: 100%; }
 .GameListEntryContainer[data-dr-hrs] > :last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .GameListEntryContainer[data-dr-hrs]:not([data-dr-hrs=""])::after {
   content: attr(data-dr-hrs);
@@ -146,7 +146,6 @@ html.dr-hrs .SectionHeaderContent::after {
 
 /* game list: rows of names; icons are the «Game list icons» switch */
 /* each row: [friend playing] [icon] name, the marker in a slot right beside the icon */
-.GameListEntryContainer { padding-left: 8px !important; }
 .GameListEntryContainer .StatusIcon {
   position: static !important;
   flex: none;

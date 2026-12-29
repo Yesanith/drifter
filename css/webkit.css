@@ -65,8 +65,8 @@ html.dr-store [data-dr-bd=accent] { border-color: var(--dr-accent, #C6F432) !imp
 html.dr-store,
 html.dr-store :is([data-accent-color=blue], [data-accent-color=greyneutral], [data-dull-color=greyneutral]) {
   --color-blue-8: var(--dr-accent, #C6F432); --color-blue-9: var(--dr-accent, #C6F432); --color-blue-10: var(--dr-accent, #C6F432); --color-blue-11: var(--dr-accent, #C6F432);
-  --color-dull-2: #0E0E0E; --color-dull-3: #141414; --color-dull-4: #1A1A1A; --color-dull-7: #303030; --color-dull-8: #404040; --color-dull-9: #525252; --color-dull-10: #6B6B6B; --color-dull-11: #8F8F8F;
-  --color-greyneutral-2: #0E0E0E; --color-greyneutral-3: #141414; --color-greyneutral-4: #1A1A1A; --color-greyneutral-7: #303030; --color-greyneutral-8: #404040; --color-greyneutral-9: #525252; --color-greyneutral-10: #6B6B6B; --color-greyneutral-11: #8F8F8F;
+  --color-dull-2: #0E0E0E; --color-dull-3: #141414; --color-dull-4: var(--dr-raise, #1A1A1A); --color-dull-7: #303030; --color-dull-8: var(--dr-line-strong, #404040); --color-dull-9: var(--dr-line-hover, #525252); --color-dull-10: var(--dr-faint, #6B6B6B); --color-dull-11: #8F8F8F;
+  --color-greyneutral-2: #0E0E0E; --color-greyneutral-3: #141414; --color-greyneutral-4: var(--dr-raise, #1A1A1A); --color-greyneutral-7: #303030; --color-greyneutral-8: var(--dr-line-strong, #404040); --color-greyneutral-9: var(--dr-line-hover, #525252); --color-greyneutral-10: var(--dr-faint, #6B6B6B); --color-greyneutral-11: #8F8F8F;
 }
 html.dr-store,
 html.dr-store [data-accent-color=blue] { --color-accent-8: var(--dr-accent, #C6F432); --color-accent-9: var(--dr-accent, #C6F432); --color-accent-10: var(--dr-accent, #C6F432); --color-accent-11: var(--dr-accent, #C6F432); }
@@ -190,12 +190,7 @@ html.dr-store .app_tag {
   font-size: 11px !important;
 }
 html.dr-store .block,
-html.dr-store .rightcol .block,
-html.dr-store .block.heading,
-html.dr-store .game_area_purchase_game,
-html.dr-store .review_create,
-html.dr-store .game_area_details_specs_ctn,
-html.dr-store .game_area_features_list_ctn a {
+html.dr-store .block.heading {
   background: var(--dr-panel, #111111) !important;
   background-image: none !important;
   border: 1px solid var(--dr-line, #262626);
@@ -237,7 +232,7 @@ html.dr-store .breadcrumbs a {
   color: var(--dr-accent, #C6F432) !important;
 }
 html.dr-store .apphub_AppName {
-  font-family: Inter, "Motiva Sans", sans-serif !important;
+  font-family: "Motiva Sans", sans-serif !important;
   font-size: 44px !important;
   line-height: 1.05 !important;
   font-weight: 700 !important;
@@ -435,33 +430,33 @@ html.dr-store .tab_filter_control.checked .tab_filter_control_checkbox::after { 
 /* ─── PLUGIN - HLTB for Steam on the store game page: a header-row box like
        the other side boxes (title on a bar, rows of label · figure) ─── */
 #hltb-store-data {
-  background: var(--dr-panel) !important;
-  border: 1px solid var(--dr-line) !important;
+  background: var(--dr-panel, #111111) !important;
+  border: 1px solid var(--dr-line, #262626) !important;
   border-radius: 0 !important;
   padding: 0 !important;
 }
 #hltb-store-data .hltb-store-title {
   margin: 0 !important;
   padding: 9px 14px !important;
-  border-bottom: 1px solid var(--dr-line);
+  border-bottom: 1px solid var(--dr-line, #262626);
   font-family: var(--dr-label-font) !important;
   text-transform: var(--dr-label-case) !important;
   font-size: 10px !important;
   letter-spacing: .08em !important;
-  color: var(--dr-muted) !important;
+  color: var(--dr-muted, #A3A3A3) !important;
 }
 #hltb-store-data .hltb-store-rows { gap: 0 !important; padding: 4px 14px !important; }
 #hltb-store-data .hltb-store-row {
   font-family: var(--dr-label-font) !important;
   text-transform: var(--dr-label-case);
   font-size: 11px !important;
-  color: var(--dr-dim) !important;
+  color: var(--dr-dim, #8A8A8A) !important;
   line-height: 28px !important;
 }
-#hltb-store-data .hltb-store-row + .hltb-store-row { border-top: 1px solid var(--dr-line); }
+#hltb-store-data .hltb-store-row + .hltb-store-row { border-top: 1px solid var(--dr-line, #262626); }
 #hltb-store-data .hltb-store-row span {
   font-family: var(--dr-label-font);
-  color: var(--dr-text) !important;
+  color: var(--dr-text, #F2F2F2) !important;
   font-weight: 600 !important;
   text-transform: none;
   font-variant-numeric: tabular-nums;
@@ -470,15 +465,15 @@ html.dr-store .tab_filter_control.checked .tab_filter_control_checkbox::after { 
 #hltb-store-data .hltb-store-loading {
   margin: 0 !important;
   padding: 9px 14px !important;
-  border-top: 1px solid var(--dr-line);
+  border-top: 1px solid var(--dr-line, #262626);
   font-family: var(--dr-label-font) !important;
   text-transform: var(--dr-label-case);
   font-size: 10px !important;
   letter-spacing: .06em;
 }
-#hltb-store-data .hltb-store-link { color: var(--dr-accent) !important; }
-#hltb-store-data .hltb-store-link:hover { color: var(--dr-text) !important; }
-#hltb-store-data .hltb-store-loading { display: block; color: var(--dr-dim) !important; }
+#hltb-store-data .hltb-store-link { color: var(--dr-accent, #C6F432) !important; }
+#hltb-store-data .hltb-store-link:hover { color: var(--dr-text, #F2F2F2) !important; }
+#hltb-store-data .hltb-store-loading { display: block; color: var(--dr-dim, #8A8A8A) !important; }
 /* compact header placement: no box chrome next to the title */
 #hltb-store-data[data-hltb-header] { background: transparent !important; border: 0 !important; }
 #hltb-store-data[data-hltb-header] .hltb-store-title { padding: 0 !important; border: 0; }

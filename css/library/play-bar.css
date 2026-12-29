@@ -38,8 +38,6 @@
 .DetailsProgressContainer { background: var(--dr-line) !important; }
 .DetailsProgressBar { background: var(--dr-accent) !important; }
 
-/* second live check: game page leftovers */
-
 .AppButtonsContainer .MenuButton {
   background: transparent !important;
   border: 1px solid var(--dr-line-strong);

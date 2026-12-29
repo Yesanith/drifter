@@ -6,7 +6,7 @@ html.dr-mil-on .MillenniumSettings [id$="/themes_Content"] .DialogBody { display
 html.dr-mil-on .MillenniumSettings [id$="/themes_Content"] .DialogBody > :not(.MillenniumThemes_ThemeItem) { grid-column: 1 / -1; }
 html.dr-mil-on .MillenniumThemes_ThemeItem { margin: 0 !important; padding: 14px 16px !important; border: 1px solid var(--dr-line) !important; }
 html.dr-mil-on .MillenniumThemes_Description { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-#dr-s-mil { grid-area: 1 / 2 / 3 / 3; min-height: 0; box-sizing: border-box; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--dr-line-strong) transparent; display: flex; flex-direction: column; gap: 22px; padding: 0 20px 20px; border-left: 1px solid var(--dr-line); color: var(--dr-text); font-size: 13px; }
+#dr-s-mil { grid-area: 1 / 2 / 3 / 3; min-height: 0; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--dr-line-strong) transparent; display: flex; flex-direction: column; gap: 22px; padding: 0 20px 20px; border-left: 1px solid var(--dr-line); color: var(--dr-text); font-size: 13px; }
 [role=tabpanel]:not([id$="/themes_Content"]) #dr-s-mil { display: none; }
 #dr-s-mil > * { flex: none; }
 #dr-s-mil header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
@@ -21,11 +21,11 @@ html.dr-mil-on .MillenniumThemes_Description { display: -webkit-box; -webkit-lin
 #dr-s-mil .acc input::-webkit-color-swatch-wrapper { padding: 5px; }
 #dr-s-mil .acc input::-webkit-color-swatch { border: 0; border-radius: 0; }
 #dr-s-mil .rows { display: flex; flex-direction: column; border: 1px solid var(--dr-line); }
-#dr-s-mil .rows button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; padding: 6px 10px; box-sizing: border-box; text-align: left; font-size: 13px; line-height: 18px; color: var(--dr-muted); }
+#dr-s-mil .rows button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; padding: 6px 10px; text-align: left; font-size: 13px; line-height: 18px; color: var(--dr-muted); }
 #dr-s-mil .rows button + button { border-top: 1px solid var(--dr-line); }
 #dr-s-mil .rows button:hover { background: var(--dr-raise); }
 #dr-s-mil .rows .on { color: var(--dr-text); }
-#dr-s-mil .sw { flex: none; display: block; width: 28px; height: 14px; box-sizing: border-box; border: 1px solid var(--dr-line-hover); padding: 2px; }
+#dr-s-mil .sw { flex: none; display: block; width: 28px; height: 14px; border: 1px solid var(--dr-line-hover); padding: 2px; }
 #dr-s-mil .sw::before { content: ''; display: block; width: 8px; height: 8px; background: var(--dr-dim); }
 #dr-s-mil .on .sw { border-color: var(--dr-accent); }
 #dr-s-mil .on .sw::before { margin-left: auto; background: var(--dr-accent); }
@@ -35,7 +35,6 @@ html.dr-mil-on .MillenniumThemes_Description { display: -webkit-box; -webkit-lin
 #dr-s-mil .seg button { flex: 1; min-width: 0; height: 28px; text-align: center; font: 11px var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-muted); }
 #dr-s-mil .seg button:hover { color: var(--dr-text); }
 #dr-s-mil .seg .on { background: var(--dr-accent); color: var(--dr-accent-ink); font-weight: 700; }
-#dr-s-mil button:focus-visible { outline: 2px solid var(--dr-accent); outline-offset: -2px; }
 /* the buttons stay in sight while the settings scroll */
 #dr-s-mil .acts { position: sticky; bottom: -20px; margin-bottom: -20px; padding: 12px 0 20px; background: var(--dr-bg); display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 #dr-s-mil .acts button { height: 36px; padding: 0 12px; text-align: center; border: 1px solid var(--dr-line-strong); font: 11px var(--dr-label-font); }

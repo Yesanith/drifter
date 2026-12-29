@@ -31,7 +31,6 @@
   & .friend:hover { background: var(--dr-raise) !important; }
   & .richPresenceLabel { color: var(--dr-accent) !important; }
 
-  /* second live check */
   & .title-area-highlight,
   & .singleWindowFocusBar,
   & .FriendListInsetShadowTop,
@@ -42,7 +41,6 @@
   & .friendGroup { background-image: none !important; }
   & .ChatRoomGroupAvatar { background: var(--dr-raise) !important; }
 
-  /* Drifter look: friends list, settings, dialogs */
   /* friends list: user card */
   & .currentUserContainer .statusHeaderGlow { display: none !important; }
   & .currentUserContainer { border-bottom: 1px solid var(--dr-line); }
@@ -81,7 +79,6 @@
   & .createChatRoomButton { background: transparent !important; border: 1px solid var(--dr-line-strong); }
   & .ChatRoomListGroupItem:hover { background: var(--dr-raise) !important; }
 
-  /* More windows: friends, chat, settings, dialogs, other windows */
   /* friends: names white, status in the light beside the avatar */
   & .friend .playerName,
   & .friend.ingame .playerName,

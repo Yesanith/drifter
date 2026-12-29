@@ -14,8 +14,6 @@
 .DownloadsPage .SectionItem.Dragging { background: var(--dr-raise) !important; outline: 1px solid var(--dr-accent); }
 .DownloadsPage .SectionList.DropOption.DragOver { outline: 1px dashed var(--dr-accent); }
 
-/* every progress bar in the client is one component, sized by --percent */
-/* (the fill is drawn from Steam's progress-bar variables, set in css/base/controls.css) */
 .DownloadStatus .StatusLine { color: var(--dr-accent) !important; }
 
 /* the header */
@@ -66,10 +64,8 @@
   margin: 0 !important;
   padding: 12px 18px !important;
   border-bottom: 1px solid var(--dr-line);
-  font-family: var(--dr-label-font) !important;
   text-transform: var(--dr-label-case);
   font-size: 11px !important;
-  color: var(--dr-muted) !important;
 }
 .DownloadsPage .SectionTitle .Rule { display: none !important; }
 .DownloadsPage .SectionTitle .Count { color: var(--dr-faint); }

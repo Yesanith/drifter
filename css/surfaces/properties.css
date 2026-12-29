@@ -5,7 +5,7 @@ html.dr-props-on .PagedSettingsDialog { display: grid !important; grid-template:
 html.dr-props-on .PagedSettingsDialog > * { width: auto !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; }
 #dr-s-props { position: relative; overflow: hidden; background: var(--dr-panel); }
 #dr-s-props .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
-#dr-s-props .foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 24px; background: rgba(10, 10, 10, .88); display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+#dr-s-props .foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 24px; background: color-mix(in srgb, var(--dr-bg) 88%, transparent); display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
 #dr-s-props h1 { font-size: 34px; line-height: 1.05; font-weight: 700; letter-spacing: -.03em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 #dr-s-props .facts { display: flex; gap: 28px; flex: none; }
 #dr-s-props .facts span { display: flex; flex-direction: column; gap: 5px; }

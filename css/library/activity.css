@@ -58,7 +58,6 @@
 
 /* activity feed: hairline cards */
 .AppActivityDay .Event.Panel { border: 1px solid var(--dr-line); background: transparent !important; }
-.AppActivityDay > div:first-child { font-family: var(--dr-label-font); font-size: 11px; text-transform: var(--dr-label-case); color: var(--dr-dim); }
 
 /* community content: guides, artwork, screenshots */
 .ArtItem .BottomSection,

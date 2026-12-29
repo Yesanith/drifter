@@ -26,7 +26,7 @@ html.dr-srv-on .BottomControlsRow { display: none !important; }
 #dr-s-srv .row:hover { background: var(--dr-panel); }
 #dr-s-srv .row.on { background: var(--dr-raise); box-shadow: inset 3px 0 0 var(--dr-accent); }
 #dr-s-srv .ping { display: flex; align-items: baseline; gap: 4px; font: 11px var(--dr-label-font); color: var(--dr-dim); }
-#dr-s-srv .ping b { font: 700 30px/1 Inter, "Motiva Sans", sans-serif; letter-spacing: -.03em; color: var(--dr-text); }
+#dr-s-srv .ping b { font: 700 30px/1 "Motiva Sans", sans-serif; letter-spacing: -.03em; color: var(--dr-text); }
 #dr-s-srv .ping.near b { color: var(--dr-accent); }
 #dr-s-srv .who { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 #dr-s-srv .who b { display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 600; min-width: 0; }

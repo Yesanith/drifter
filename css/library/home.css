@@ -1,8 +1,7 @@
 /* Drifter - the library home. */
 
 .UpdatesContainer { background: transparent !important; background-image: none !important; }
-.CollectionBar > .Bar.CollectionButton,
-.PartnerEventRowCapsule .GameIconAndName { background: var(--dr-panel) !important; }
+.CollectionBar > .Bar.CollectionButton { background: var(--dr-panel) !important; }
 .EventTimeSpan { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
 
 /* library home */
@@ -13,10 +12,6 @@
   letter-spacing: .02em;
 }
 
-.RecentGameFooter { background: var(--dr-bg) !important; }
-.RecentGameFooter .PlaytimeDetails.Header { color: var(--dr-dim) !important; }
-
-/* library home */
 .UpdatesContainer .HeaderPageControls .Name,
 .ShowcaseHeader .DialogDropDown,
 .ShowcaseHeader .CountDisplay,
@@ -38,9 +33,9 @@
 
 .RecentGame .AddedDate,
 .RecentGame .EmptyDate { font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
-.RecentGameFooter { border-top: 1px solid var(--dr-line); }
+.RecentGameFooter { background: var(--dr-bg) !important; border-top: 1px solid var(--dr-line); }
 .RecentGameFooter .FooterBlurImageContainer { display: none !important; }
-.RecentGameFooter .PlaytimeDetails.Header { font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); }
+.RecentGameFooter .PlaytimeDetails.Header { font-size: 11px !important; color: var(--dr-dim) !important; } /* its face: css/base/labels.css */
 .RecentGameFooter .PlaytimeDetails.PlayedRecent { color: var(--dr-muted) !important; }
 .RecentGameFooter .PlaytimeDetails.PlayedTotal { color: var(--dr-text) !important; }
 
@@ -63,7 +58,7 @@ html.dr-home-on .ShowcaseOuter:has(.RecentGame) { display: none !important; }
   background: var(--dr-panel);
 }
 #dr-home .dr-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
-#dr-home .dr-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--dr-bg), rgba(10, 10, 10, .2) 80%); }
+#dr-home .dr-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--dr-bg), color-mix(in srgb, var(--dr-bg) 20%, transparent) 80%); }
 
 #dr-home .dr-head {
   position: relative;
@@ -122,7 +117,6 @@ html.dr-home-on .ShowcaseOuter:has(.RecentGame) { display: none !important; }
 }
 #dr-home .dr-card:hover { border-color: var(--dr-line-hover); }
 #dr-home .dr-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
-#dr-home .dr-card:hover img { filter: none; }
 #dr-home .dr-card-meta { width: 100%; box-sizing: border-box; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
 #dr-home .dr-card-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #dr-home .dr-card-hrs { font-family: var(--dr-label-font); font-size: 11px; color: var(--dr-dim); }

@@ -48,7 +48,7 @@
   & body.ModalDialogBody .PageListItem.Selected {
     background: var(--dr-raise) !important;
     border-left-color: var(--dr-accent);
-    color: #FFFFFF !important;
+    color: var(--dr-text) !important;
   }
 
   /* dialogs */

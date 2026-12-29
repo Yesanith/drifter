@@ -143,7 +143,7 @@ html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { disp
 #dr-sgdb {
   position: absolute; top: 16px; right: 24px; z-index: 3;
   height: 28px; padding: 0 12px;
-  background: rgba(10, 10, 10, .78);
+  background: color-mix(in srgb, var(--dr-bg) 78%, transparent);
   border: 1px solid var(--dr-line-strong);
   border-radius: 0;
   font-family: var(--dr-label-font); text-transform: var(--dr-label-case);

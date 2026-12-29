@@ -95,7 +95,7 @@ html[data-dr-ov=tool] {
 
   /* pinned, while playing: only the content, over the game */
   &[data-dr-pinned] {
-    & .PopupFullWindow { background: rgb(10 10 10 / .55) !important; border-color: rgb(255 255 255 / .16); text-shadow: 0 1px 2px #000; }
+    & .PopupFullWindow { background: color-mix(in srgb, var(--dr-bg) 55%, transparent) !important; border-color: rgb(255 255 255 / .16); text-shadow: 0 1px 2px #000; }
     & .PopupFullWindow > .WindowControls { border-color: transparent; }
     & :is(.PagedSettingDialog_ContentColumn, .PagedSettingsDialog_PageContent, .EditorInput, .DialogContent, .PagedSettingsDialog_PageListColumn), & .Background:not(.Columns) { background: transparent !important; }
     & .window_resize_grip { display: none; }

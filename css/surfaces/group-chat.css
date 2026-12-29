@@ -5,94 +5,209 @@
    --dr-top and --dr-nav are the heights of what stands above (js/surfaces/chat.js) */
 #dr-chat.grp { border-right: 1px solid var(--dr-line-strong); }
 #dr-chat.grp:empty { border: 0; }
-#dr-chat.grp p { margin: 0; padding: 10px 14px; font-size: 12px; line-height: 16px; color: var(--dr-muted); border-bottom: 1px solid var(--dr-line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dr-chat.grp p {
+  margin: 0; padding: 10px 14px; font-size: 12px; line-height: 16px; color: var(--dr-muted); border-bottom: 1px solid var(--dr-line);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
 #dr-chat.grp .voice { padding: 12px 14px; border-bottom: 1px solid var(--dr-line); }
-html.dr-chat-group .chatWindow::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--dr-side); box-sizing: border-box; background: var(--dr-bg); border-right: 1px solid var(--dr-line-strong); }
-html.dr-chat-group .chatWindow :is(.ChatRoomGroupDialog_contents, .ChatRoomGroup_MainAndChatEntry, .ChatRoomGroup_Main_ContentAndMembers, .ChatRoomGroup_Main_Content, .chatBody, .chatStack, .chatHistoryAndMembers, .chatHistoryAndMembers > .displayColumn, .chatHistoryAndMembers > .displayColumn > .displayRow) { position: static !important; }
+html.dr-chat-group .chatWindow::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--dr-side); box-sizing: border-box; background: var(--dr-bg);
+  border-right: 1px solid var(--dr-line-strong);
+}
+html.dr-chat-group .chatWindow :is(.ChatRoomGroupDialog_contents, .ChatRoomGroup_MainAndChatEntry, .ChatRoomGroup_Main_ContentAndMembers, .ChatRoomGroup_Main_Content, .chatBody, .chatStack, .chatHistoryAndMembers, .chatHistoryAndMembers > .displayColumn, .chatHistoryAndMembers > .displayColumn > .displayRow) {
+  position: static !important;
+}
 html.dr-chat-group .chatWindow > .ChatRoomGroupDialog_contents { margin-left: var(--dr-side) !important; width: auto !important; }
 html.dr-chat-group .ChatRoomGroupDialog_history { position: relative; border: 0 !important; }
 
-html.dr-chat-group .chatWindow > .chatHeader { position: absolute !important; left: 0; bottom: 0; width: calc(var(--dr-side) - 1px) !important; height: 56px !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; box-sizing: border-box; border: 0 !important; background: var(--dr-bg) !important; z-index: 2; -webkit-app-region: no-drag; }
+html.dr-chat-group .chatWindow > .chatHeader {
+  position: absolute !important; left: 0; bottom: 0; width: calc(var(--dr-side) - 1px) !important; height: 56px !important;
+  min-height: 0 !important; padding: 0 !important; margin: 0 !important; box-sizing: border-box; border: 0 !important;
+  background: var(--dr-bg) !important; z-index: 2; -webkit-app-region: no-drag;
+}
 html.dr-chat-group .chatHeader :is(.chatHeaderGradient, .chatRoomGroupHeader > :not(.chatRoomGroupControls), .chatRoomGroupStats) { display: none !important; }
-html.dr-chat-group .chatHeader .chatRoomHeader { position: absolute !important; inset: 0; width: auto; height: auto; padding: 0 !important; margin: 0 !important; box-sizing: border-box; background: transparent !important; }
-html.dr-chat-group .chatHeader .chatRoomGroupHeader { height: 100% !important; box-sizing: border-box; display: flex !important; align-items: center !important; padding: 0 14px !important; margin: 0 !important; background: transparent !important; }
+html.dr-chat-group .chatHeader .chatRoomHeader {
+  position: absolute !important; inset: 0; width: auto; height: auto; padding: 0 !important; margin: 0 !important; box-sizing: border-box;
+  background: transparent !important;
+}
+html.dr-chat-group .chatHeader .chatRoomGroupHeader {
+  height: 100% !important; box-sizing: border-box; display: flex !important; align-items: center !important; padding: 0 14px !important;
+  margin: 0 !important; background: transparent !important;
+}
 html.dr-chat-group .chatHeader .chatRoomGroupControls { flex: none; margin: 0 !important; padding: 0 !important; }
 html.dr-chat-group .chatHeader .chatRoomOptions { display: flex !important; gap: 7px; margin: 0 !important; padding: 0 !important; opacity: 1 !important; }
-html.dr-chat-group .chatHeader .chatRoomButton { position: relative !important; width: 32px !important; height: 32px !important; margin: 0 !important; padding: 0 !important; box-sizing: border-box; border: 1px solid var(--dr-line-strong) !important; background: transparent !important; opacity: 1 !important; -webkit-app-region: no-drag; display: flex !important; align-items: center; justify-content: center; clip-path: var(--dr-cut); }
+html.dr-chat-group .chatHeader .chatRoomButton {
+  position: relative !important; width: 32px !important; height: 32px !important; margin: 0 !important; padding: 0 !important;
+  box-sizing: border-box; border: 1px solid var(--dr-line-strong) !important; background: transparent !important; opacity: 1 !important;
+  -webkit-app-region: no-drag; display: flex !important; align-items: center; justify-content: center; clip-path: var(--dr-cut);
+}
 html.dr-chat-group .chatHeader .chatRoomButton::after { content: ''; position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; background: var(--dr-notch); }
 html.dr-chat-group .chatHeader .chatRoomButton:hover { background: var(--dr-raise) !important; }
-html.dr-chat-group .chatHeader .chatRoomButton svg { width: 16px !important; height: 16px !important; margin: 0 !important; padding: 0 !important; position: static !important; transform: none !important; }
+html.dr-chat-group .chatHeader .chatRoomButton svg {
+  width: 16px !important; height: 16px !important; margin: 0 !important; padding: 0 !important; position: static !important;
+  transform: none !important;
+}
 html.dr-chat-group .chatHeader .chatRoomButton svg :is(path, polygon, circle, rect, g) { fill: var(--dr-soft) !important; }
 
 /* channels and voice */
-html.dr-chat-group .chatRoomGroupNavColumn:not(.defaultChatOnly) { position: absolute !important; left: 0; top: var(--dr-top, 0px); width: calc(var(--dr-side) - 1px) !important; min-width: 0 !important; max-width: none !important; height: auto !important; max-height: 55%; overflow: hidden auto; scrollbar-width: none; margin: 0 !important; padding: 0 !important; box-sizing: border-box; background: var(--dr-bg) !important; border: 0 !important; z-index: 2; transition: none !important; }
+html.dr-chat-group .chatRoomGroupNavColumn:not(.defaultChatOnly) {
+  position: absolute !important; left: 0; top: var(--dr-top, 0px); width: calc(var(--dr-side) - 1px) !important; min-width: 0 !important;
+  max-width: none !important; height: auto !important; max-height: 55%; overflow: hidden auto; scrollbar-width: none; margin: 0 !important;
+  padding: 0 !important; box-sizing: border-box; background: var(--dr-bg) !important; border: 0 !important; z-index: 2;
+  transition: none !important;
+}
 html.dr-chat-group .chatRoomGroupNavColumn .chatRoomChannelGroups { position: relative; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; }
 html.dr-chat-group .chatRoomGroupNavColumn .chatRoomGroupNavCollapseExpand { display: none !important; }
-html.dr-chat-group :is(.chatRoomTextChannelsGroup, .chatRoomVoiceChannelsGroup) { margin: 0 !important; padding: 0 0 8px !important; border: 0 !important; border-bottom: 1px solid var(--dr-line) !important; background: transparent !important; }
-html.dr-chat-group .ChannelTypeTitle { display: flex !important; align-items: center; gap: 8px; width: auto !important; height: 34px !important; min-height: 0 !important; margin: 0 !important; padding: 2px 12px 0 14px !important; box-sizing: border-box; background: transparent !important; cursor: pointer; }
+html.dr-chat-group :is(.chatRoomTextChannelsGroup, .chatRoomVoiceChannelsGroup) {
+  margin: 0 !important; padding: 0 0 8px !important; border: 0 !important; border-bottom: 1px solid var(--dr-line) !important;
+  background: transparent !important;
+}
+html.dr-chat-group .ChannelTypeTitle {
+  display: flex !important; align-items: center; gap: 8px; width: auto !important; height: 34px !important; min-height: 0 !important;
+  margin: 0 !important; padding: 2px 12px 0 14px !important; box-sizing: border-box; background: transparent !important; cursor: pointer;
+}
 html.dr-chat-group .ChannelTypeTitle::after { content: ''; order: 1; flex: 1; min-width: 8px; height: 1px; background: var(--dr-line); }
-html.dr-chat-group .ChannelTypeTitle .ChannelTypeLabel { flex: 0 1 auto; min-width: 0; margin: 0 !important; padding: 0 !important; font: 400 11px/16px var(--dr-label-font) !important; text-transform: var(--dr-label-case); letter-spacing: 0 !important; color: var(--dr-dim) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 1 !important; }
-html.dr-chat-group .ChannelTypeTitle .ChannelTypeLabel { height: 16px !important; font-size: 0 !important; line-height: 0 !important; }
+html.dr-chat-group .ChannelTypeTitle .ChannelTypeLabel {
+  flex: 0 1 auto; min-width: 0; margin: 0 !important; padding: 0 !important; height: 16px !important;
+  font: 400 0/0 var(--dr-label-font) !important; text-transform: var(--dr-label-case); letter-spacing: 0 !important;
+  color: var(--dr-dim) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 1 !important;
+}
 html.dr-chat-group .ChannelTypeTitle .ChannelTypeLabel::after { display: block; content: var(--dr-channels, "Channels"); font: 400 11px/16px var(--dr-label-font); }
 html.dr-chat-group .chatRoomVoiceChannelsGroup .ChannelTypeTitle .ChannelTypeLabel::after { content: var(--dr-voice, "Voice"); }
 html.dr-chat-group .ChannelTypeTitle:hover .ChannelTypeLabel { color: var(--dr-text) !important; }
-html.dr-chat-group .ChannelTypeTitle .ChatRoomAddRoomBtn { order: 2; position: static !important; flex: none; width: 14px !important; height: 14px !important; margin: 0 !important; padding: 0 !important; opacity: 1 !important; display: flex !important; }
+html.dr-chat-group .ChannelTypeTitle .ChatRoomAddRoomBtn {
+  order: 2; position: static !important; flex: none; width: 14px !important; height: 14px !important; margin: 0 !important;
+  padding: 0 !important; opacity: 1 !important; display: flex !important;
+}
 html.dr-chat-group .ChannelTypeTitle .ChatRoomAddRoomBtn svg { width: 14px !important; height: 14px !important; margin: 0 !important; }
-html.dr-chat-group .chatRoomTextChannelsGroup .chatRoomTextChannel { position: relative; display: flex !important; align-items: center; gap: 8px; width: auto !important; height: 26px !important; min-height: 0 !important; margin: 0 !important; padding: 0 12px 0 14px !important; box-sizing: border-box; border: 0 !important; border-radius: 0 !important; background: transparent !important; }
+html.dr-chat-group .chatRoomTextChannelsGroup .chatRoomTextChannel {
+  position: relative; display: flex !important; align-items: center; gap: 8px; width: auto !important; height: 26px !important;
+  min-height: 0 !important; margin: 0 !important; padding: 0 12px 0 14px !important; box-sizing: border-box; border: 0 !important;
+  border-radius: 0 !important; background: transparent !important;
+}
 html.dr-chat-group .chatRoomTextChannelsGroup .chatRoomTextChannel:hover { background: var(--dr-panel) !important; }
 html.dr-chat-group .chatRoomTextChannelsGroup .chatRoomTextChannel.ActiveTextChannel { background: var(--dr-raise) !important; box-shadow: inset 2px 0 0 var(--dr-accent) !important; }
 html.dr-chat-group .chatRoomTextChannelsGroup .chatRoomTextChannelIcon { flex: none; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; }
 html.dr-chat-group .chatRoomTextChannelsGroup .chatRoomTextChannelIcon svg { display: none !important; }
 html.dr-chat-group .chatRoomTextChannelsGroup .chatRoomTextChannelIcon::before { content: '#'; font: 400 12px/16px var(--dr-label-font); color: var(--dr-dim); }
 html.dr-chat-group .chatRoomTextChannelsGroup .ActiveTextChannel .chatRoomTextChannelIcon::before { color: var(--dr-accent); }
-html.dr-chat-group .chatRoomTextChannelsGroup .chatRoomTextChannelName { flex: 1; min-width: 0; margin: 0 !important; padding: 0 !important; font: 400 13px/18px "Motiva Sans", Arial, sans-serif !important; color: var(--dr-muted) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.dr-chat-group .chatRoomTextChannelsGroup .chatRoomTextChannelName {
+  flex: 1; min-width: 0; margin: 0 !important; padding: 0 !important; font: 400 13px/18px "Motiva Sans", Arial, sans-serif !important;
+  color: var(--dr-muted) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 html.dr-chat-group .chatRoomTextChannelsGroup .ActiveTextChannel .chatRoomTextChannelName { color: var(--dr-text) !important; }
 
-html.dr-chat-group .chatRoomVoiceChannel { position: relative; width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+html.dr-chat-group .chatRoomVoiceChannel {
+  position: relative; width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important;
+  border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+}
 html.dr-chat-group .chatRoomVoiceChannel:hover { background: var(--dr-panel) !important; }
 html.dr-chat-group .chatRoomVoiceChannel.ActiveVoiceChannel { background: var(--dr-panel) !important; box-shadow: inset 3px 0 0 var(--dr-accent) !important; padding-bottom: 12px !important; }
-html.dr-chat-group .chatRoomVoiceChannel :is(.chatRoomVoiceChannelIconGlow, .ScratchPadConnect, .emptyChannelNotice:not(.Visible), .activeVoiceLabels, .activeVoiceButtonsSpacer, .activeVoiceButtonsSpacerAfter) { display: none !important; }
-html.dr-chat-group .chatRoomVoiceChannelNameContainer { display: flex !important; align-items: center; gap: 8px; width: auto !important; height: 30px !important; margin: 0 !important; padding: 0 10px 0 14px !important; background: transparent !important; box-sizing: border-box; }
+html.dr-chat-group .chatRoomVoiceChannel :is(.chatRoomVoiceChannelIconGlow, .ScratchPadConnect, .emptyChannelNotice:not(.Visible), .activeVoiceLabels, .activeVoiceButtonsSpacer, .activeVoiceButtonsSpacerAfter) {
+  display: none !important;
+}
+html.dr-chat-group .chatRoomVoiceChannelNameContainer {
+  display: flex !important; align-items: center; gap: 8px; width: auto !important; height: 30px !important; margin: 0 !important;
+  padding: 0 10px 0 14px !important; background: transparent !important; box-sizing: border-box;
+}
 html.dr-chat-group .chatRoomVoiceChannelIcon { position: static !important; flex: none; width: 16px !important; height: 16px !important; margin: 0 !important; padding: 0 !important; }
 html.dr-chat-group .chatRoomVoiceChannelIcon svg { display: block; width: 16px !important; height: 16px !important; margin: 0 !important; }
 html.dr-chat-group .chatRoomVoiceChannelIcon svg * { fill: var(--dr-muted) !important; }
 html.dr-chat-group .ActiveVoiceChannel .chatRoomVoiceChannelIcon svg * { fill: var(--dr-accent) !important; }
-html.dr-chat-group .chatRoomVoiceChannelName { flex: 1; min-width: 0; margin: 0 !important; padding: 0 !important; font: 600 13px/18px "Motiva Sans", Arial, sans-serif !important; font-style: normal !important; color: var(--dr-text) !important; text-shadow: none !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html.dr-chat-group .ActiveVoiceChannel .chatRoomVoiceChannelNameContainer[data-dr-time]::after { content: attr(data-dr-time); order: 1; flex: none; font: 400 11px/16px var(--dr-label-font); color: var(--dr-accent); }
-html.dr-chat-group .chatRoomVoiceChannelNameContainer .chatPinRoom { order: 2; position: static !important; flex: none; width: 14px !important; height: 14px !important; margin: 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; }
-html.dr-chat-group .chatRoomVoiceChannelNameContainer .chatPinRoom svg { position: static !important; display: block; width: 14px !important; height: 14px !important; margin: 0 !important; padding: 0 !important; transform: none !important; }
-html.dr-chat-group .chatRoomVoiceChannel .emptyChannelNotice.Visible { position: static !important; display: block !important; height: auto !important; margin: 0 !important; padding: 2px 12px 4px 14px !important; font-size: 12px !important; line-height: 16px !important; color: var(--dr-dim) !important; opacity: 1 !important; }
+html.dr-chat-group .chatRoomVoiceChannelName {
+  flex: 1; min-width: 0; margin: 0 !important; padding: 0 !important; font: 600 13px/18px "Motiva Sans", Arial, sans-serif !important;
+  font-style: normal !important; color: var(--dr-text) !important; text-shadow: none !important; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.dr-chat-group .ActiveVoiceChannel .chatRoomVoiceChannelNameContainer[data-dr-time]::after {
+  content: attr(data-dr-time); order: 1; flex: none; font: 400 11px/16px var(--dr-label-font); color: var(--dr-accent);
+}
+html.dr-chat-group .chatRoomVoiceChannelNameContainer .chatPinRoom {
+  order: 2; position: static !important; flex: none; width: 14px !important; height: 14px !important; margin: 0 !important;
+  padding: 0 !important; background: transparent !important; border: 0 !important;
+}
+html.dr-chat-group .chatRoomVoiceChannelNameContainer .chatPinRoom svg {
+  position: static !important; display: block; width: 14px !important; height: 14px !important; margin: 0 !important; padding: 0 !important;
+  transform: none !important;
+}
+html.dr-chat-group .chatRoomVoiceChannel .emptyChannelNotice.Visible {
+  position: static !important; display: block !important; height: auto !important; margin: 0 !important;
+  padding: 2px 12px 4px 14px !important; font-size: 12px !important; line-height: 16px !important; color: var(--dr-dim) !important;
+  opacity: 1 !important;
+}
 
 /* people, in the group and in a voice channel: picture, name, what they do */
-html.dr-chat-group .MemberListColumn { position: absolute !important; left: 0; top: calc(var(--dr-top, 0px) + var(--dr-nav, 0px)); bottom: 56px; width: calc(var(--dr-side) - 1px) !important; min-width: 0 !important; max-width: none !important; height: auto !important; margin: 0 !important; padding: 0 !important; box-sizing: border-box; background: var(--dr-bg) !important; border: 0 !important; z-index: 1; }
-html.dr-chat-group .MemberListColumn .MemberListOptionsContainer { display: flex !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 10px 14px 0 !important; box-sizing: border-box; background: transparent !important; border: 0 !important; }
+html.dr-chat-group .MemberListColumn {
+  position: absolute !important; left: 0; top: calc(var(--dr-top, 0px) + var(--dr-nav, 0px)); bottom: 56px;
+  width: calc(var(--dr-side) - 1px) !important; min-width: 0 !important; max-width: none !important; height: auto !important;
+  margin: 0 !important; padding: 0 !important; box-sizing: border-box; background: var(--dr-bg) !important; border: 0 !important; z-index: 1;
+}
+html.dr-chat-group .MemberListColumn .MemberListOptionsContainer {
+  display: flex !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 10px 14px 0 !important;
+  box-sizing: border-box; background: transparent !important; border: 0 !important;
+}
 html.dr-chat-group .MemberListColumn .ToggleMemberListView { display: none !important; }
 html.dr-chat-few .MemberListColumn .MemberListOptionsContainer:not(.SearchActive) { display: none !important; }
 html.dr-chat-group .MemberListColumn :is(.socialInputContainer, .inputContainer) { width: 100% !important; margin: 0 !important; padding: 0 !important; }
-html.dr-chat-group .MemberListColumn .friendSearchInput { font: 400 12px "Motiva Sans", Arial, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; box-sizing: border-box !important; width: 100% !important; height: 28px !important; }
+html.dr-chat-group .MemberListColumn .friendSearchInput {
+  font: 400 12px "Motiva Sans", Arial, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important;
+  box-sizing: border-box !important; width: 100% !important; height: 28px !important;
+}
 html.dr-chat-group .MemberListColumn .CompactFriendsList { margin: 0 !important; padding: 0 !important; border: 0 !important; }
 html.dr-chat-group .MemberListColumn .friendGroup { margin: 0 !important; padding: 0 !important; border: 0 !important; }
-html.dr-chat-group .MemberListColumn .groupName { display: flex !important; align-items: center; gap: 8px; width: 100% !important; margin: 0 !important; padding: 0 12px 0 14px !important; left: 0 !important; box-sizing: border-box; background: transparent !important; }
+html.dr-chat-group .MemberListColumn .groupName {
+  display: flex !important; align-items: center; gap: 8px; width: 100% !important; margin: 0 !important; padding: 0 12px 0 14px !important;
+  left: 0 !important; box-sizing: border-box; background: transparent !important;
+}
 html.dr-chat-group .MemberListColumn .groupName :is(.groupIcon, .groupCountCollapsed) { display: none !important; }
-html.dr-chat-group .MemberListColumn .groupLabelsContainer { flex: 1; min-width: 0; display: flex !important; align-items: center; gap: 8px; height: 16px !important; margin: 0 !important; padding: 0 !important; }
+html.dr-chat-group .MemberListColumn .groupLabelsContainer {
+  flex: 1; min-width: 0; display: flex !important; align-items: center; gap: 8px; height: 16px !important; margin: 0 !important;
+  padding: 0 !important;
+}
 html.dr-chat-group .MemberListColumn .groupLabelsContainer::after { content: ''; flex: 1; min-width: 8px; height: 1px; background: var(--dr-line); }
-html.dr-chat-group .MemberListColumn :is(.groupNameLabel, .groupCount) { margin: 0 !important; padding: 0 !important; height: auto !important; font: 400 11px/16px var(--dr-label-font) !important; text-transform: var(--dr-label-case); letter-spacing: 0 !important; color: var(--dr-dim) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.dr-chat-group .MemberListColumn :is(.groupNameLabel, .groupCount) {
+  margin: 0 !important; padding: 0 !important; height: auto !important; font: 400 11px/16px var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case); letter-spacing: 0 !important; color: var(--dr-dim) !important; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis;
+}
 html.dr-chat-group .MemberListColumn .groupCount { flex: none; }
 html.dr-chat-group .MemberListColumn .ExpandPlusMinus { order: 2; flex: none; margin: 0 !important; opacity: 0; }
 html.dr-chat-group .MemberListColumn .groupName:hover .ExpandPlusMinus, html.dr-chat-group .MemberListColumn .Collapsed .ExpandPlusMinus { opacity: 1; }
-html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend { position: relative; display: flex !important; align-items: center !important; width: auto !important; height: 34px !important; min-height: 0 !important; margin: 0 !important; padding: 0 12px 0 14px !important; box-sizing: border-box; border: 0 !important; background: transparent !important; }
+html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend {
+  position: relative; display: flex !important; align-items: center !important; width: auto !important; height: 34px !important;
+  min-height: 0 !important; margin: 0 !important; padding: 0 12px 0 14px !important; box-sizing: border-box; border: 0 !important;
+  background: transparent !important;
+}
 html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend:hover { background: var(--dr-raise) !important; }
 html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend :is(.chatMemberFriendIcon, .avatarStatus) { display: none !important; }
-html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .avatarHolder { position: relative !important; flex: none; width: 26px !important; height: 26px !important; margin: 0 !important; padding: 0 !important; transform: none !important; }
-html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .avatarHolder img.avatar { position: static !important; display: block; width: 26px !important; height: 26px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
-html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .avatarHolder .avatarFrame { position: absolute !important; inset: 0 !important; width: 26px !important; height: 26px !important; margin: 0 !important; }
-html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .avatarHolder .avatarFrame img { display: block; position: static !important; width: 100% !important; height: 100% !important; }
-html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .labelHolder { flex: 1 1 0 !important; min-width: 0 !important; width: auto !important; height: auto !important; margin: 0 0 0 10px !important; padding: 0 !important; overflow: hidden; }
+html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .avatarHolder {
+  position: relative !important; flex: none; width: 26px !important; height: 26px !important; margin: 0 !important; padding: 0 !important;
+  transform: none !important;
+}
+html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .avatarHolder img.avatar {
+  position: static !important; display: block; width: 26px !important; height: 26px !important; margin: 0 !important; padding: 0 !important;
+  border: 0 !important;
+}
+html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .avatarHolder .avatarFrame {
+  position: absolute !important; inset: 0 !important; width: 26px !important; height: 26px !important; margin: 0 !important;
+}
+html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .avatarHolder .avatarFrame img {
+  display: block; position: static !important; width: 100% !important; height: 100% !important;
+}
+html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .labelHolder {
+  flex: 1 1 0 !important; min-width: 0 !important; width: auto !important; height: auto !important; margin: 0 0 0 10px !important;
+  padding: 0 !important; overflow: hidden;
+}
 /* the name, and what they do on the same line; a game gets a line of its own */
 html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .labelHolder > div { height: 16px !important; margin: 0 !important; padding: 0 !important; line-height: 16px !important; }
 html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .labelHolder > div + div { min-width: 0; overflow: hidden; }
-html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .labelHolder > div:first-child > :first-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .labelHolder > div + div > div { display: block !important; margin: 0 !important; padding: 0 !important; font: 400 11px/16px var(--dr-label-font) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .labelHolder > div:first-child > :first-child {
+  min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .labelHolder > div + div > div {
+  display: block !important; margin: 0 !important; padding: 0 !important; font: 400 11px/16px var(--dr-label-font) !important;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend .labelHolder > div + div > div:nth-child(n + 2) { display: none !important; }
 html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend:not(.ingame) .labelHolder { display: flex !important; align-items: center; gap: 8px; }
 html.dr-chat-group :is(.MemberListColumn, .VoiceChannelParticipants) .friend:not(.ingame) .labelHolder > div:first-child { flex: 1 1 0; min-width: 40px; overflow: hidden; }
@@ -103,32 +218,69 @@ html.dr-chat-group .MemberListColumn .friend .rankIcon { position: absolute !imp
 /* in a call: a frame and bars while someone talks, Steam's crossed-out icons while muted */
 html.dr-chat-group .VoiceChannelParticipants .friend .labelHolder > div + div { display: none !important; }
 html.dr-chat-group .VoiceChannelParticipants .friend.speaking .avatarHolder { outline: 2px solid var(--dr-accent); }
-html.dr-chat-group .VoiceChannelParticipants .friend.speaking::after { content: '' !important; display: block !important; position: static !important; flex: none; width: 26px !important; height: 16px !important; margin-left: 8px; background: var(--dr-accent) !important; -webkit-mask: var(--dr-bars) center / contain no-repeat; }
-html.dr-chat-group .VoiceChannelParticipants .friend .voiceStatusIconsContainer { position: static !important; flex: none; order: 2; margin: 0 0 0 8px !important; padding: 0 !important; background: transparent !important; }
+html.dr-chat-group .VoiceChannelParticipants .friend.speaking::after {
+  content: '' !important; display: block !important; position: static !important; flex: none; width: 26px !important;
+  height: 16px !important; margin-left: 8px; background: var(--dr-accent) !important;
+  -webkit-mask: var(--dr-bars) center / contain no-repeat;
+}
+html.dr-chat-group .VoiceChannelParticipants .friend .voiceStatusIconsContainer {
+  position: static !important; flex: none; order: 2; margin: 0 0 0 8px !important; padding: 0 !important; background: transparent !important;
+}
 html.dr-chat-group .VoiceChannelParticipants .friend .voicestatusIcon { position: static !important; width: 16px !important; height: 16px !important; margin: 0 !important; }
 html.dr-chat-group .VoiceChannelParticipants .friend .voicestatusIcon svg { position: static !important; width: 16px !important; height: 16px !important; margin: 0 !important; }
 html.dr-chat-group .VoiceChannelParticipants .friend .voicestatusIcon svg * { fill: var(--dr-dim) !important; }
 
 /* the call you are in: Steam's own mute, headphones and leave, in a row */
-html.dr-chat-group .chatRoomVoiceChannel .VoiceChannelParticipants { position: static !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 0 4px !important; background: transparent !important; }
+html.dr-chat-group .chatRoomVoiceChannel .VoiceChannelParticipants {
+  position: static !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 0 4px !important;
+  background: transparent !important;
+}
 html.dr-chat-group .ActiveVoiceChannel .activeVoiceControls,
-html.dr-chat-group .ActiveVoiceChannel .activeVoiceControls :is(.buttonsContainer, .activeVoiceFlexBox) { position: static !important; display: block !important; width: auto !important; height: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
-html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons { display: flex !important; flex-direction: row !important; justify-content: flex-start !important; align-items: center !important; gap: 7px; width: auto !important; min-width: 0 !important; height: 32px !important; margin: 0 !important; padding: 0 12px 0 14px !important; box-sizing: border-box; }
-html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons .VoiceControlPanelButton { position: relative !important; flex: none !important; display: flex !important; align-items: center; justify-content: center; width: 32px !important; min-width: 32px !important; max-width: none !important; height: 32px !important; min-height: 32px !important; max-height: none !important; margin: 0 !important; padding: 0 !important; box-sizing: border-box; border: 1px solid var(--dr-line-strong) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; clip-path: var(--dr-cut); }
-html.dr-chat-group .ActiveVoiceChannel :is(.activeVoiceButtons .VoiceControlPanelButton:not(.chatEndVoiceChat), .chatRoomTextChannel)::after { content: ''; position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; background: var(--dr-notch); }
+html.dr-chat-group .ActiveVoiceChannel .activeVoiceControls :is(.buttonsContainer, .activeVoiceFlexBox) {
+  position: static !important; display: block !important; width: auto !important; height: auto !important; min-width: 0 !important;
+  margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons {
+  display: flex !important; flex-direction: row !important; justify-content: flex-start !important; align-items: center !important; gap: 7px;
+  width: auto !important; min-width: 0 !important; height: 32px !important; margin: 0 !important; padding: 0 12px 0 14px !important;
+  box-sizing: border-box;
+}
+html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons .VoiceControlPanelButton {
+  position: relative !important; flex: none !important; display: flex !important; align-items: center; justify-content: center;
+  width: 32px !important; min-width: 32px !important; max-width: none !important; height: 32px !important; min-height: 32px !important;
+  max-height: none !important; margin: 0 !important; padding: 0 !important; box-sizing: border-box;
+  border: 1px solid var(--dr-line-strong) !important; border-radius: 0 !important; background: transparent !important;
+  box-shadow: none !important; clip-path: var(--dr-cut);
+}
+html.dr-chat-group .ActiveVoiceChannel :is(.activeVoiceButtons .VoiceControlPanelButton:not(.chatEndVoiceChat), .chatRoomTextChannel)::after {
+  content: ''; position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; background: var(--dr-notch);
+}
 html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons .VoiceControlPanelButton:hover { background: var(--dr-raise) !important; }
 html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons .VoiceControlPanelButton.disabled { border-color: var(--dr-text) !important; background: var(--dr-line) !important; }
 html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons .VoiceIconCtn { width: 16px !important; height: 16px !important; margin: 0 !important; padding: 0 !important; }
 html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons .VoiceIconCtn svg { position: static !important; display: block; width: 16px !important; height: 16px !important; margin: 0 !important; }
 html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons .VoiceIconCtn svg * { fill: var(--dr-soft) !important; }
-html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons .chatEndVoiceChat { flex: 1 1 0 !important; margin-left: 39px !important; overflow: hidden; background: var(--dr-text) !important; border-color: var(--dr-text) !important; }
+html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons .chatEndVoiceChat {
+  flex: 1 1 0 !important; margin-left: 39px !important; overflow: hidden; background: var(--dr-text) !important;
+  border-color: var(--dr-text) !important;
+}
 html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons .chatEndVoiceChat .VoiceIconCtn { display: none !important; }
-html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons .chatEndVoiceChat::before { content: var(--dr-leave, "LEAVE"); font: 700 11px var(--dr-label-font); color: var(--dr-bg); white-space: nowrap; }
+html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons .chatEndVoiceChat::before {
+  content: var(--dr-leave, "LEAVE"); font: 700 11px var(--dr-label-font); color: var(--dr-bg); white-space: nowrap;
+}
 html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons .chatEndVoiceChat:hover { background: var(--dr-accent) !important; border-color: var(--dr-accent) !important; }
 /* the notes of the channel stand between headphones and leave */
-html.dr-chat-group .ActiveVoiceChannel > .chatRoomTextChannel { position: absolute !important; inset: auto auto 12px 92px !important; display: flex !important; align-items: center; justify-content: center; width: 32px !important; height: 32px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; box-sizing: border-box; border: 1px solid var(--dr-line-strong) !important; background: var(--dr-panel) !important; clip-path: var(--dr-cut); opacity: 1 !important; }
+html.dr-chat-group .ActiveVoiceChannel > .chatRoomTextChannel {
+  position: absolute !important; inset: auto auto 12px 92px !important; display: flex !important; align-items: center;
+  justify-content: center; width: 32px !important; height: 32px !important; min-height: 0 !important; margin: 0 !important;
+  padding: 0 !important; box-sizing: border-box; border: 1px solid var(--dr-line-strong) !important; background: var(--dr-panel) !important;
+  clip-path: var(--dr-cut); opacity: 1 !important;
+}
 html.dr-chat-group .ActiveVoiceChannel > .chatRoomTextChannel:hover { background: var(--dr-raise) !important; }
-html.dr-chat-group .ActiveVoiceChannel > .chatRoomTextChannel .chatRoomTextChannelIcon { position: static !important; display: flex !important; width: 16px !important; height: 16px !important; margin: 0 !important; padding: 0 !important; }
+html.dr-chat-group .ActiveVoiceChannel > .chatRoomTextChannel .chatRoomTextChannelIcon {
+  position: static !important; display: flex !important; width: 16px !important; height: 16px !important; margin: 0 !important;
+  padding: 0 !important;
+}
 html.dr-chat-group .ActiveVoiceChannel > .chatRoomTextChannel svg { position: static !important; width: 16px !important; height: 16px !important; margin: 0 !important; }
 html.dr-chat-group .ActiveVoiceChannel > .chatRoomTextChannel svg * { fill: var(--dr-soft) !important; }
 html.dr-chat-group .chatWindow:has(.ActiveVoiceChannel) .chatEntry .ChatMessageEntryVoice { display: none !important; }

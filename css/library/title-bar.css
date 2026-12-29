@@ -59,8 +59,7 @@
 .AccountMenu { gap: 6px; }
 .AccountMenu::before { content: ""; width: 8px; height: 8px; flex: none; margin-left: 6px; background: var(--dr-accent); }
 .AccountMenu.offline::before { background: var(--dr-line-hover); }
-.TitleBarControls .Button.GamepadUIToggle:hover,
-.NotificationsButton:hover { background: var(--dr-raise) !important; }
+.TitleBarControls .Button.GamepadUIToggle:hover { background: var(--dr-raise) !important; }
 
 .TitleBarControls .AnnouncementsButton { background: transparent !important; }
 

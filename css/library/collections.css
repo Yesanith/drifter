@@ -99,7 +99,7 @@
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
   display: none; align-items: center; justify-content: space-between; gap: 8px;
   height: 42px; padding: 0 8px 0 12px; box-sizing: border-box;
-  background: rgba(10, 10, 10, .93);
+  background: color-mix(in srgb, var(--dr-bg) 93%, transparent);
   font-family: var(--dr-label-font); font-size: 12px; text-transform: var(--dr-label-case); white-space: nowrap; color: var(--dr-text);
 }
 .LibraryItemBox:hover > .dr-foot { display: flex; }

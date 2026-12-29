@@ -1,6 +1,7 @@
 /* Drifter - game covers, wherever they are. */
 
 .LibraryItemBox {
+  position: relative;
   border: 1px solid var(--dr-line);
   background: var(--dr-panel) !important;
   box-shadow: none !important;
@@ -11,9 +12,7 @@
 .LibraryItemActionButton.Play:not(.Disabled) { background: var(--dr-accent) !important; border-color: var(--dr-accent); }
 .LibraryItemActionButton.Play:not(.Disabled) .SVGIcon_Play { fill: var(--dr-accent-ink) !important; }
 
-.AppPortraitBanner { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
-
-.AppPortraitBanner { font-family: var(--dr-label-font) !important; text-transform: var(--dr-label-case); }
+.AppPortraitBanner { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; font-family: var(--dr-label-font) !important; text-transform: var(--dr-label-case); }
 .LibraryItemIcons .NumberOfCopies { background: var(--dr-bg) !important; border: 1px solid var(--dr-line-strong); font-family: var(--dr-label-font); }
 .LibraryItemIcons .UninstalledIcon { background: var(--dr-bg) !important; border: 1px solid var(--dr-line-strong); }
 
@@ -33,13 +32,11 @@
 .AppPortraitHover .Owners { color: var(--dr-soft) !important; }
 .AppPortraitHover .ScreenshotCrossfade { background: var(--dr-bg) !important; }
 
-/* covers: art only, no name/hours caption (the game list already shows both). */
-.LibraryItemBox { position: relative; }
 /* Steam's sort label (date added, %, hours, size…): a flat strip on the
    cover's bottom edge instead of a floating pill */
 .LibraryItemBoxSubscript {
   border-radius: 0 !important;
-  background: rgba(10, 10, 10, .88) !important;
+  background: color-mix(in srgb, var(--dr-bg) 88%, transparent) !important;
   border: 1px solid var(--dr-line) !important;
   font-family: var(--dr-label-font) !important;
   text-transform: var(--dr-label-case);

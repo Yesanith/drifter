@@ -34,7 +34,7 @@
   & .contextMenuItem.Focused {
     background: var(--dr-raise) !important;
     border-left-color: var(--dr-accent);
-    color: #FFFFFF !important;
+    color: var(--dr-text) !important;
   }
 
   /* Steam draws a separator as a top border on the row below it */

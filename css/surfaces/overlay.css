@@ -12,7 +12,7 @@ html[data-dr-ov=main] {
   /* the game behind it, darker to the left */
   & #popup_target:has([data-dr-deck])::before {
     content: ""; position: fixed; inset: 0; pointer-events: none;
-    background: linear-gradient(90deg, rgb(10 10 10 / .93), rgb(10 10 10 / .72) 28%, rgb(10 10 10 / .38) 62%, rgb(10 10 10 / .32));
+    background: linear-gradient(90deg, color-mix(in srgb, var(--dr-bg) 93%, transparent), color-mix(in srgb, var(--dr-bg) 72%, transparent) 28%, color-mix(in srgb, var(--dr-bg) 38%, transparent) 62%, color-mix(in srgb, var(--dr-bg) 32%, transparent));
   }
   /* four corner marks */
   & #popup_target:has([data-dr-deck])::after {

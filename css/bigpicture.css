@@ -40,7 +40,7 @@ html.dr-bpm-view body {
     background-image: none !important;
   }
   & .BottomBar { background: var(--dr-panel) !important; border-top: 1px solid var(--dr-line); }
-  & .Darkener { background: rgba(10, 10, 10, .85) !important; }
+  & .Darkener { background: color-mix(in srgb, var(--dr-bg) 85%, transparent) !important; }
   & .TextBoxCarouselContents { background: var(--dr-panel) !important; }
 
   /* Steam's blue and green tags wear the accent */

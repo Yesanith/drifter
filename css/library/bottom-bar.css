@@ -36,5 +36,6 @@
 }
 .Alert .PrimaryMessage { font-weight: 600; }
 .Alert .SecondaryMessage,
-.Alert .PatchNotesLink { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 11px !important; color: var(--dr-dim) !important; }
+.Alert .PatchNotesLink { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 11px !important; }
+.Alert .SecondaryMessage { color: var(--dr-dim) !important; }
 .Alert .PatchNotesLink { color: var(--dr-accent) !important; }

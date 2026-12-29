@@ -7,7 +7,7 @@
 #dr-s-rec .view { position: relative; overflow: hidden; border-right: 1px solid var(--dr-line); background: #000; }
 #dr-s-rec .view .shot { position: absolute; inset: 0; width: 100%; height: 100%; }
 #dr-s-rec .view .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-#dr-s-rec .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; display: flex; align-items: center; gap: 18px; background: rgba(10, 10, 10, .88); }
+#dr-s-rec .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; display: flex; align-items: center; gap: 18px; background: color-mix(in srgb, var(--dr-bg) 88%, transparent); }
 #dr-s-rec .bar .go { width: 60px; height: 60px; background: var(--dr-accent); color: var(--dr-accent-ink); font-size: 22px; text-align: center; }
 #dr-s-rec .bar .go:hover { background: var(--dr-text); }
 #dr-s-rec .bar button:not(.go) { width: 44px; height: 60px; text-align: center; font-size: 18px; color: var(--dr-soft); }

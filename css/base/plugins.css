@@ -48,7 +48,7 @@
 
   /* the window itself (title "EasyGrid") uses Steam's sidebar navigation: the same
      page list as Settings, so it already takes the settings rules above */
-  
+
   /* PLUGIN - HLTB for Steam (hltb-for-millennium): the How Long To Beat
      strip on game pages, desktop and Big Picture. A row of stat cells,
      like the play bar: mono label over a white figure, hairline dividers. */
@@ -58,7 +58,7 @@
   & #hltb-for-millennium .hltb-info p { margin: 0; }
   & #hltb-for-millennium .hltb-details-btn { background: transparent; border: 0; cursor: pointer; }
   & #hltb-for-millennium .hltb-info {
-    background: rgba(10, 10, 10, .88) !important;
+    background: color-mix(in srgb, var(--dr-bg) 88%, transparent) !important;
     border: 1px solid var(--dr-line);
     border-radius: 0 !important;
     padding: 0 !important;
