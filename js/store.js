@@ -69,7 +69,8 @@ function gradKind(str) {
 }
 
 // a page has thousands of elements and a few dozen colours: each is weighed once
-const once = (fn) => { const known = new Map(); return (s) => { let v = known.get(s); if (v === undefined) known.set(s, v = fn(s)); return v; }; };
+// (an animation brings new ones all the time: then it starts over)
+const once = (fn) => { const known = new Map(); return (s) => { let v = known.get(s); if (v === undefined) { if (known.size > 2000) known.clear(); known.set(s, v = fn(s)); } return v; }; };
 const kindOf = once((s) => {
   const c = rgb(s);
   // Steam's deep green (#4c6b22: discounts, the demo box) is a sign as well, when it is a plain colour

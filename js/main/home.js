@@ -1,6 +1,6 @@
 // Drifter - the library home: the game played last, its numbers, the recent games.
-import { shared, el, CDN } from '../common.js';
-import { recentGames, achText, whenOf, setImg, heroUrls, openGame, playGame, hoursOf, fmtHours, portraitUrls } from './games.js';
+import { shared, el, CDN, playGame, fmtHours } from '../common.js';
+import { recentGames, achText, whenOf, setImg, heroUrls, openGame, hoursOf, portraitUrls } from './games.js';
 import { isOff } from './switches.js';
 import { L } from './words.js';
 

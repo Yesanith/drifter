@@ -1,6 +1,6 @@
 // Drifter - pop-ups: posters.
-import { shared, quiet, PLAIN, locale, el } from '../common.js';
-import { fiberOf, propsUp, texts, friendOf, friendName, friendPic, appName, storeItem, setImg, wideArt, friendPicBig, root } from './helpers.js';
+import { shared, quiet, PLAIN, locale, el, fiberOf } from '../common.js';
+import { propsUp, texts, friendOf, friendName, friendPic, appName, storeItem, setImg, wideArt, friendPicBig, root } from './helpers.js';
 import { S } from './words.js';
 
 // with game art: the art across the pop-up, the text on a strip below;

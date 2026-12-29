@@ -1,12 +1,11 @@
 // Drifter - what the windows share: Steam's React data, game art, friends, times.
-import { quiet, CDN, locale } from '../common.js';
+import { quiet, CDN, locale, fiberOf, fmtHours, daysSince, textsIn } from '../common.js';
 import { S } from './words.js';
 
 export const root = document.documentElement;
 export const openUrl = (o, url) => o.SteamClient.URL.ExecuteSteamURL(url);
 
-// the React element behind a DOM node, and the first ancestor whose props pass a test
-export const fiberOf = (n) => { const k = n && Object.keys(n).find((x) => x.startsWith('__reactFiber')); return k ? n[k] : null; };
+// the first ancestor of a DOM node in React whose props pass a test
 export function propsUp(n, test, max) {
   for (let f = fiberOf(n), i = 0; f && i < (max || 60); f = f.return, i++) {
     const p = f.memoizedProps;
@@ -45,15 +44,15 @@ export const appName = (o, id) => { const a = appOf(o, id), s = !a && storeItem(
 export function friendOf(o, id64) {
   return quiet('friend', () => (o.friendStore.allFriends || []).find((f) => String(f.steamid64 || (f.persona && f.persona.m_steamid && f.persona.m_steamid.ConvertTo64BitString())) === String(id64) || String(f.accountid) === String(id64))) || null;
 }
+export const playerOf = (o, id) => quiet('player', () => o.friendStore.GetFriendState(Number(id)));
 export const friendName = (f) => (f && (f.display_name || (f.persona && f.persona.m_strPlayerName))) || '';
 export const friendPic = (f) => (f && f.persona && (f.persona.avatar_url_medium || f.persona.avatar_url)) || '';
 // the large picture first (184 px), for places wider than Steam's 64 px one
 export const friendPicBig = (f) => { const p = friendPic(f); return [f && f.persona && f.persona.avatar_url_full, /_medium\./.test(p) && p.replace('_medium.', '_full.'), p]; };
-export const hrs = (m) => (m ? (m >= 5997 ? Math.round(m / 60) + '' : Math.max(m / 60, 0.1).toFixed(1)) : '0');
+export const hrs = (m) => fmtHours(m) || '0';
 
 export function ago(rt) {
-  const d = new Date(rt * 1000), now = new Date();
-  const days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000);
+  const d = new Date(rt * 1000), days = daysSince(d);
   const t = d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
   if (days <= 0) return S.today + ' ' + t;
   if (days === 1) return S.yesterday + ' ' + t;
@@ -61,16 +60,7 @@ export function ago(rt) {
 }
 
 // the visible pieces of text inside a Steam element, in order
-export function texts(node) {
-  const out = [];
-  if (!node) return out;
-  const w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
-  for (let n = w.nextNode(); n; n = w.nextNode()) {
-    const v = n.nodeValue.replace(/\s+/g, ' ').trim();
-    if (v && !n.parentElement.closest('.Timestamp, style, title')) out.push(v);
-  }
-  return out;
-}
+export const texts = (node) => (node ? textsIn(node, '.Timestamp, style, title') : []);
 
 // search without accents or case (a Turkish lower case would turn FINAL into fınal)
 export const fold = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');

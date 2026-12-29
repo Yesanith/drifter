@@ -1,12 +1,10 @@
 // Drifter - chat: numbered tabs on top, who it is on the left, messages on a dot grid.
-import { calm, TR, btn, shared, quiet, el } from '../common.js';
+import { btn, shared, quiet, el } from '../common.js';
 import { mark, callTime, stack } from './chat-parts.js';
 import { propsUp, root, openUrl, appName, appOf, storeItem, setImg, wideArt, askStore } from './helpers.js';
 import { run } from './run.js';
-import { S } from './words.js';
+import { S, C } from './words.js';
 
-const C = calm(TR ? { join: 'OYUNA KATIL', invite: 'OYUNA DAVET ET', call: 'Sesli sohbet', add: 'Grup sohbeti oluştur', more: 'Diğer seçenekler', fresh: 'Arkadaş listesini aç', write: 'Bir mesaj yaz', you: 'sen', send: 'GÖNDER', voice: 'SESLİ SOHBET BAŞLAT', leave: 'AYRIL', channels: 'Kanallar', room: 'Sesli', unread: 'okunmamış' }
-  : { join: 'JOIN GAME', invite: 'INVITE TO GAME', call: 'Voice chat', add: 'Make a group chat', more: 'More', fresh: 'Open the friends list', write: 'Write a message', you: 'you', send: 'SEND', voice: 'START VOICE CHAT', leave: 'LEAVE', channels: 'Channels', room: 'Voice', unread: 'unread' });
 const icon = (d) => { const t = document.createElement('template'); t.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' + d + '</svg>'; return t.content.firstChild; };
 const IC = {
   call: '<path d="M3 8v4M6.5 5v10M10 2.5v15M13.5 6v8M17 8.5v3"/>', plus: '<path d="M10 4v12M4 10h12"/>',

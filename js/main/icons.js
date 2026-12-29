@@ -15,4 +15,4 @@ export const svgOf = (name) => { const t = document.createElement('template'); t
 // only the text node changes: the window's observers look at elements, and stay asleep
 export const say = (n, v) => { if (!n.firstChild) n.append(''); if (n.firstChild.nodeValue !== v) n.firstChild.nodeValue = v; };
 export const show = (n, on) => { if (n.hidden === on) n.hidden = !on; };
-export const only = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+export const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

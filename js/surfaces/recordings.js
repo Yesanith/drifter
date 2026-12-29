@@ -1,5 +1,5 @@
 // Drifter - Recordings: a stage and one track per day.
-import { shared, el, quiet, btn, locale } from '../common.js';
+import { shared, el, quiet, btn, locale, daysSince } from '../common.js';
 import { propsUp, root, dayKey, appName, bytes, setImg } from './helpers.js';
 import { S, many } from './words.js';
 
@@ -47,10 +47,11 @@ export function recordings() {
   if (rec.grid) { box.replaceChildren(el('nav', null, btn('on', S.days, () => { rec.grid = false; again(); }))); return; }
   if (!sel) { box.replaceChildren(el('div', 'none', el('b', null, S.noMedia))); return; }
 
+  const time = (d) => d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
   const clock = (ms) => { const t = Math.round(ms / 1000), h = Math.floor(t / 3600); return (h ? h + ':' : '') + String(Math.floor((t % 3600) / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
   const info = [
     !sel.shot && [S.len, clock(sel.ms)], sel.size && [S.size, bytes(sel.size)], sel.w && [S.res, sel.w + ' × ' + sel.h],
-    [S.when, sel.at.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + sel.at.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })]
+    [S.when, sel.at.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + time(sel.at)]
   ].filter(Boolean);
   const step = (n) => { const i = list.indexOf(sel) + n; if (list[i]) { rec.sel = list[i].id; again(); } };
   const pic = el('button', 'shot', setImg(el('img'), [sel.pic]));
@@ -72,14 +73,14 @@ export function recordings() {
   for (let h = from; h <= to; h += 2) ruler.push(el('span', null, String(h).padStart(2, '0') + ':00'));
   const tracks = [...days.values()].map((xs) => {
     const c = xs.filter((x) => !x.shot).length, n = xs.length - c;
-    const d = xs[0].at, today = new Date(), yest = new Date(Date.now() - 86400000);
-    const label = dayKey(d) === dayKey(today) ? S.today : dayKey(d) === dayKey(yest) ? S.yesterday : d.toLocaleDateString(locale, d.getFullYear() === today.getFullYear() ? { weekday: 'short', day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' });
+    const d = xs[0].at, today = new Date(), ago = daysSince(d);
+    const label = ago === 0 ? S.today : ago === 1 ? S.yesterday : d.toLocaleDateString(locale, d.getFullYear() === today.getFullYear() ? { weekday: 'short', day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' });
     const line = el('div', 'line', ...xs.slice().reverse().map((x) => {
       const m = btn((x.shot ? 'tick' : 'clip') + (x === sel ? ' on' : ''), null, (e) => { if (x === sel && e.detail > 1) open(x, e); else { rec.sel = x.id; again(); } });
       m.style.left = Math.min(at(hour(x)), 99) + '%';
       if (!x.shot) { m.style.width = Math.max((x.ms / 3600000 / (to - from)) * 100, 0) + '%'; m.append(setImg(el('img'), [x.pic])); }
-      m.setAttribute('aria-label', (x.shot ? S.shot : S.clipOne) + ', ' + nameOf(x.game) + ', ' + x.at.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }));
-      m.title = nameOf(x.game) + ' · ' + x.at.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+      m.setAttribute('aria-label', (x.shot ? S.shot : S.clipOne) + ', ' + nameOf(x.game) + ', ' + time(x.at));
+      m.title = nameOf(x.game) + ' · ' + time(x.at);
       return m;
     }));
     return el('div', 'day' + (xs.includes(sel) ? ' on' : ''), el('span', 'd', el('b', null, label), el('i', null, [c && many(c, S.clips), n && many(n, S.shots)].filter(Boolean).join(' · '))), line);
@@ -94,7 +95,7 @@ export function recordings() {
       el('div', 'view', pic, el('div', 'bar', go, el('span', 'm', sel.shot ? S.shot : clock(sel.ms)), el('span', 'sp'), prev, next)),
       el('div', 'info', el('h1', null, sel.title || nameOf(sel.game)), el('span', 'sub', sel.title ? nameOf(sel.game) : sel.shot ? S.shot : S.clipOne),
         el('dl', null, ...info.map(([k, v]) => el('div', null, el('dt', null, k), el('dd', null, v)))),
-        (() => { const b = el('button', 'fill', sel.shot ? S.openShot : S.openClip); b.addEventListener('click', (e) => open(sel, e)); return b; })())),
+        btn('fill', sel.shot ? S.openShot : S.openClip, (e) => open(sel, e)))),
     el('div', 'ruler', el('span', null, many(list.length, S.items)), el('div', null, ...ruler)),
     scroll,
     el('nav', null, btn(rec.game ? '' : 'on', S.allGames, () => { rec.game = ''; again(); }), ...games.map(([g]) => { const b = btn(rec.game === g ? 'on' : '', nameOf(g), () => { rec.game = g; rec.sel = null; again(); }); b.lang = 'en'; return b; }), el('span', 'sp'), btn('', S.list, () => { rec.grid = true; again(); }))

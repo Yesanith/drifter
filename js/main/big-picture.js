@@ -12,7 +12,7 @@ export function bpmViews() {
   const mgr = ui && ui.WindowStore && ui.WindowStore.m_Parent && ui.WindowStore.m_Parent.m_GamepadNavigationManager;
   const ctxs = (mgr && mgr.m_rgAllContexts) || [];
   if (!document.querySelector('[data-dr-css=surfaces]') || !document.querySelector('[data-dr-css=bigpicture]')) return; // still on their way
-  const own = [...document.querySelectorAll('[data-dr-css], link[rel=stylesheet], style#RootColors')].filter((n) => n.localName === 'style' || n.dataset.drCss || n.href.startsWith(ROOT));
+  let own = null;
   for (const c of ctxs) {
     for (const t of (c && c.m_rgGamepadNavigationTrees) || []) {
       const w = t && t.m_window;
@@ -21,6 +21,7 @@ export function bpmViews() {
       try { doc = w.document; } catch (e) { continue; }
       if (!doc || !doc.head || doc.documentElement.classList.contains('dr-bpm-view')) continue;
       doc.documentElement.classList.add('dr-bpm-view');
+      own = own || [...document.querySelectorAll('[data-dr-css], link[rel=stylesheet], style#RootColors')].filter((n) => n.localName === 'style' || n.dataset.drCss || n.href.startsWith(ROOT));
       for (const n of own) doc.head.appendChild(n.cloneNode(true));
     }
   }

@@ -1,10 +1,11 @@
 // Drifter - Game Servers: seats, not a table.
-import { shared, quiet, el, btn, locale, calm, TR } from '../common.js';
+import { shared, quiet, el, btn, locale } from '../common.js';
 import { propsUp, root, byText, openUrl, setImg, wideArt } from './helpers.js';
 import { S } from './words.js';
 
 const srv = { sort: 'ping', show: 80, asked: new Set() }; // asked: lists searched since the window opened
 const plain = (s) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
+const openTab = (s) => s.GetTabState((s.m_activeTab && s.m_activeTab.id) || s.m_activeTab || 'internet');
 export function servers() {
   const dlg = document.querySelector('.ServerBrowserDialog');
   const pane = dlg && dlg.querySelector('.ServerTabPane');
@@ -12,7 +13,7 @@ export function servers() {
   if (!pane || !o) return;
   const p = propsUp(pane, (x) => x.serverBrowserState) || propsUp(pane.querySelector('.ServerList') || pane.firstElementChild, (x) => x.serverBrowserState);
   const st = p && p.serverBrowserState;
-  const tab = st && quiet('tab', () => st.GetTabState((st.m_activeTab && st.m_activeTab.id) || st.m_activeTab || 'internet'));
+  const tab = st && quiet('tab', () => openTab(st));
   if (!tab || !Array.isArray(tab.filtered_servers)) return;
   const pr = tab.Prefs();
   const busy = !!quiet('busy', () => tab.BRequestActive());
@@ -27,7 +28,7 @@ export function servers() {
   if (!box) {
     box = el('div'); box.id = 'dr-s-srv';
     const field = (cls, ph, val, set) => { const i = el('input', cls); i.placeholder = ph; i.value = val || ''; i.spellcheck = false; i.setAttribute('aria-label', ph.replace('_', '')); let wait = 0; i.addEventListener('input', () => { srv.show = 80; set(i.value); clearTimeout(wait); wait = setTimeout(again, 400); }); return i; };
-    const now = () => { const q = propsUp(pane, (x) => x.serverBrowserState) || p; const s = q.serverBrowserState; return s.GetTabState((s.m_activeTab && s.m_activeTab.id) || s.m_activeTab || 'internet'); };
+    const now = () => { const q = propsUp(pane, (x) => x.serverBrowserState) || p; return openTab(q.serverBrowserState); };
     box.append(el('div', 'chips', el('span', 'gt', '>'), el('span', 'set'), field('nm', S.name, pr.name, (v) => now().SetFilterName(v)), field('mp', S.map, pr.map, (v) => now().SetFilterMap(v))), el('div', 'cols', el('div', 'list'), el('aside')));
     pane.prepend(box);
     root.classList.add('dr-srv-on');
@@ -78,5 +79,5 @@ export function servers() {
     el('div', 'in', el('h2', null, plain(sel.name) || sel.ip), el('span', 'mono', plain(sel.map) + ' · ' + (sel.bSecure ? S.vac : S.noVac)), seats(sel),
       kv(S.players, sel.players + ' / ' + sel.maxPlayers), sel.botPlayers > 0 && kv('Bot', String(sel.botPlayers)), kv('Ping', sel.ping + ' ms'), kv('IP', sel.ip + ':' + sel.port),
       el('span', 'tags', ...plain(sel.gameTags).split(',').filter(Boolean).slice(0, 10).map((t) => el('i', null, t))),
-      el('div', 'acts', btn('fill', S.join, connect), btn('', calm(TR ? 'KAYDET' : 'SAVE'), (e) => { const b = e.currentTarget; quiet('fav', () => o.SteamClient.ServerBrowser.AddFavoriteServer(JSON.parse(JSON.stringify(sel)))); b.textContent = '✓'; }))));
+      el('div', 'acts', btn('fill', S.join, connect), btn('', S.save, (e) => { const b = e.currentTarget; quiet('fav', () => o.SteamClient.ServerBrowser.AddFavoriteServer(JSON.parse(JSON.stringify(sel)))); b.textContent = '✓'; }))));
 }

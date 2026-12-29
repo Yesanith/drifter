@@ -1,10 +1,9 @@
 // Drifter - the in-game overlay. Steam's own clock, buttons and windows stay and do the
 // work; this names the tools, opens the recording timeline from its tile and keeps new
 // windows off the console on the left.
-import { LANG, TR, calm, quiet } from '../common.js';
-import { fiberOf, propsUp } from './helpers.js';
+import { LANG, TR, calm, quiet, fiberOf } from '../common.js';
+import { root, propsUp } from './helpers.js';
 
-const root = document.documentElement;
 const KIND = root.dataset.drOv;
 const OWN = /^(?!OverlayTimeline)[^«]*«|^(friendslist|chat)_/; // windows that lie on the overlay
 const UID = (window.name.match(/_uid\d+$/) || [''])[0];
@@ -176,7 +175,9 @@ function place(o) {
     .map(({ window: p }) => { const [l, t] = at(p); return { l, t, r: l + p.innerWidth, b: t + p.innerHeight }; });
   const top = Math.round(deck.top), free = (l, t) => !taken.some((r) => l < r.r + gap && l + w + gap > r.l && t < r.b + gap && t + h + gap > r.t);
   let to = null;
-  for (let t = top; !to && t + h <= H; t += gap) for (let l = left; !to && l + w <= W; l += gap) if (free(l, t)) to = [l, t];
+  for (let t = top; !to && t + h <= H; t += gap) {
+    for (let l = left; !to && l + w <= W; l += gap) if (free(l, t)) to = [l, t];
+  }
   const step = 30 * (taken.length % 6);
   to = to || [Math.max(0, Math.min(left + step, W - w)), Math.max(0, Math.min(top + step, H - h))];
   window.__drAt = { x: window.screenX, y: window.screenY, to };

@@ -1,7 +1,7 @@
 // Drifter - the page of one collection: its bar, the alphabet, the foot of a cover.
-import { shared, throttle, el } from '../common.js';
+import { shared, throttle, el, fiberOf, playGame, firstLetter } from '../common.js';
 import { collectionCore } from './collection-core.js';
-import { playGame, hoursIndex, byId, gameOf, hoursOf } from './games.js';
+import { hoursIndex, byId, gameOf, hoursOf } from './games.js';
 import { say } from './icons.js';
 import { L } from './words.js';
 
@@ -9,8 +9,7 @@ const coll = { page: null, sc: null, core: null, key: '', order: null, marks: nu
 const LETTERS = '#ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 // the React part a node belongs to, or the nearest one above it that fits
 function partOf(node, fits) {
-  const key = Object.keys(node).find((k) => k.startsWith('__reactFiber'));
-  let f = key && node[key];
+  let f = fiberOf(node);
   while (f && !(f.stateNode && !f.stateNode.nodeType && fits(f.stateNode))) f = f.return;
   return f && f.stateNode;
 }
@@ -20,7 +19,7 @@ function appIn(cover) {
   return null;
 }
 function letterOf(app) {
-  const c = (app.sort_as || app.display_name || '').trim().replace(/ı/g, 'i').normalize('NFD').charAt(0).toUpperCase();
+  const c = firstLetter(app);
   return /[A-Z]/.test(c) ? c : c && c < 'A' ? '#' : '';
 }
 export function collectionPage() {
@@ -57,6 +56,7 @@ export function collectionPage() {
 }
 function collectionBar() {
   const { sc, core } = coll, inner = sc.firstElementChild, head = inner && inner.firstElementChild;
+  if (!head) return; // not drawn yet
   const drop = [...sc.querySelectorAll('.DialogDropDown')].find((d) => !head.contains(d));
   if (!drop) return;
   // the sorting row is a child of the list below the head
@@ -89,7 +89,6 @@ function collectionBar() {
     bar = el('div', 'dr-filters');
     for (const k of ['all', 'installed', 'never', 'friends']) {
       const b = el('button', null, L['coll_' + k]);
-      b.type = 'button';
       b.dataset.k = k;
       b.append(el('span'));
       b.addEventListener('click', () => { if (core.want === k) return; core.want = k; coll.sc.scrollTop = 0; coll.page.forceUpdate(); collectionPage(); });
@@ -132,7 +131,6 @@ function letters() {
     nav = el('nav', 'dr-az');
     for (const l of LETTERS) {
       const b = el('button', null, l);
-      b.type = 'button';
       b.addEventListener('click', () => {
         coll.jump = l;
         const p = coll.grid.props, row = Math.floor(coll.marks[l] / p.iItemsPerRow);
@@ -168,7 +166,6 @@ function coverFoot(e) {
   if (!box || !coll.sc.contains(box)) return;
   if (!coll.foot) {
     const f = coll.foot = el('div', 'dr-foot'), b = el('button');
-    b.type = 'button';
     f.append(el('span'), b);
     for (const t of ['mousedown', 'pointerdown', 'dblclick']) b.addEventListener(t, (ev) => ev.stopPropagation());
     b.addEventListener('click', (ev) => { ev.stopPropagation(); ev.preventDefault(); if (f.app) playGame(shared(), f.app); });

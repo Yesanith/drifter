@@ -20,22 +20,25 @@ export function linksUp() {
   const cells = [...row.children].filter((e) => e.textContent.trim()).map((e) => e.getBoundingClientRect().right);
   const from = Math.max(row.getBoundingClientRect().left, ...cells), to = ends.getBoundingClientRect().left;
   if (to - from < need + 24) { sec.dataset.drLinks = 'down'; return; }
+  // measured first, written after: a change in between makes the browser lay out again.
+  // The height is the frame's, which keeps it: the row grows for a moment while a cell loads
+  const page = sec.parentElement.getBoundingClientRect(), top = row.parentElement.getBoundingClientRect().top;
   sec.style.setProperty('--dr-links-w', need + 'px');
-  sec.style.setProperty('--dr-links-x', (from - sec.parentElement.getBoundingClientRect().left).toFixed(2) + 'px');
-  // from the frame, which keeps its height: the row grows for a moment while a cell loads
-  sec.style.setProperty('--dr-links-y', (row.parentElement.getBoundingClientRect().top - sec.parentElement.getBoundingClientRect().top).toFixed(2) + 'px');
+  sec.style.setProperty('--dr-links-x', (from - page.left).toFixed(2) + 'px');
+  sec.style.setProperty('--dr-links-y', (top - page.top).toFixed(2) + 'px');
   sec.dataset.drLinks = 'up';
   // measured while the page was still settling? look once more after a change
   const at = sec.style.cssText;
   if (linksAgain && linksUp.last !== at) { linksUp.last = at; setTimeout(linksAgain, 500); }
 }
 
+const linkTexts = () => [...document.querySelectorAll('.MainPanel .LinksSection .LinkInner .Text')];
 // the bar that sticks to the top while the page scrolls has no links of its own:
 // copies after the game's name, each pressing the real one
 export function stuckLinks() {
   const bar = document.querySelector('.AppDetailsMain > .PlayBar.Container');
   if (!bar) return;
-  const texts = [...document.querySelectorAll('.MainPanel .LinksSection .LinkInner .Text')].filter((e) => e.textContent.trim());
+  const texts = linkTexts().filter((e) => e.textContent.trim());
   const name = bar.querySelector('.PlayBarGameName'), ends = bar.querySelector('.RightControls');
   // shown in capitals: a Turkish Steam would write "FİREWATCH"
   if (name && name.lang !== 'en') name.lang = 'en';
@@ -48,8 +51,7 @@ export function stuckLinks() {
     nav.textContent = '';
     for (const label of labels) {
       const b = el('button', null, label);
-      b.type = 'button';
-      b.onclick = () => { const t = [...document.querySelectorAll('.MainPanel .LinksSection .LinkInner .Text')].find((e) => e.textContent.trim() === label); if (t) t.click(); };
+      b.onclick = () => { const t = linkTexts().find((e) => e.textContent.trim() === label); if (t) t.click(); };
       nav.append(b);
     }
   }

@@ -2,7 +2,7 @@
 // changes the page.
 import { throttle } from '../common.js';
 import { collectionPage } from './collection.js';
-import { awayMarks, installedTags } from './covers.js';
+import { coverMarks } from './covers.js';
 import { downloadsLayout } from './downloads.js';
 import { familyCell } from './family.js';
 import { tagRows } from './game-list.js';
@@ -14,22 +14,34 @@ import { navButtons } from './nav.js';
 import { safeReload } from './reload.js';
 import { topCells, refreshCells, hideTip, fitBar, cells } from './top-bar.js';
 
+// each part on its own: one that fails leaves the others standing
+function part(name, fn, failed) {
+  try { fn(); } catch (e) {
+    window.__drifterErr = name + ': ' + String((e && e.stack) || e).slice(0, 300);
+    if (failed) failed();
+  }
+}
 function layout() {
   if (document.querySelector('.multiChatDialog')) return; // chat is drawn by js/surfaces.js
   // Big Picture shares the game page's title; the rest is the desktop window's
   if (document.body.matches('.GamepadUIPopupWindowBody')) {
-    try { gameTitle(); awayMarks(); } catch (e) { window.__drifterErr = 'bpm title: ' + String(e).slice(0, 200); }
+    part('bpm title', gameTitle);
+    part('bpm covers', () => coverMarks(false));
     return;
   }
   if (!document.body.matches('.DesktopUI')) return;
-  try { safeReload(); } catch (e) { window.__drifterErr = 'reload: ' + String(e).slice(0, 200); }
-  try { familyCell(); } catch (e) { window.__drifterErr = 'family: ' + String(e).slice(0, 200); }
-  try { topCells(); } catch (e) { window.__drifterErr = 'cells: ' + String(e && e.stack || e).slice(0, 300); document.documentElement.classList.remove('dr-bar'); }
-  try { linksUp(); } catch (e) { window.__drifterErr = 'links: ' + String(e).slice(0, 200); const s = document.querySelector('.LinksSection'); if (s) s.dataset.drLinks = 'down'; }
-  try { stuckLinks(); } catch (e) { window.__drifterErr = 'stuck links: ' + String(e).slice(0, 200); }
-  try { collectionPage(); } catch (e) { window.__drifterErr = 'collection: ' + String(e && e.stack || e).slice(0, 300); }
-  try { navButtons(); homeHeader(); gameTitle(); sgdbButton(); installedTags(); awayMarks(); downloadsLayout(); }
-  catch (e) { window.__drifterErr = 'layout: ' + String(e && e.stack || e).slice(0, 300); }
+  part('reload', safeReload);
+  part('family', familyCell);
+  part('cells', topCells, () => document.documentElement.classList.remove('dr-bar'));
+  part('links', linksUp, () => { const s = document.querySelector('.LinksSection'); if (s) s.dataset.drLinks = 'down'; });
+  part('stuck links', stuckLinks);
+  part('collection', collectionPage);
+  part('nav', navButtons);
+  part('home', homeHeader);
+  part('title', gameTitle);
+  part('sgdb', sgdbButton);
+  part('covers', () => coverMarks(true));
+  part('downloads', downloadsLayout);
 }
 
 let watching = false;
@@ -62,12 +74,12 @@ export function watch() {
   tagRows();
   setInterval(seenOnly(tagRows), 60000); // hours played meanwhile
   setInterval(seenOnly(hltbStrip), 1000);
-  const cellsNow = seenOnly(() => { try { refreshCells(); } catch (e) { window.__drifterErr = 'cells: ' + String(e && e.stack || e).slice(0, 300); } });
+  const cellsNow = seenOnly(() => part('cells', refreshCells));
   setInterval(cellsNow, 1000);
   addEventListener('resize', throttle(() => { hideTip(0); fitBar(); }, 60));
   document.fonts.ready.then(() => { cells.fit = ''; fitBar(); });
   // moves that no observer reports (animations) would leave the links out of line
   setInterval(() => { if (!document.hidden) try { linksUp(); } catch (e) { /* layout() reports it */ } }, 1000);
   // the downloads page changes only text while it runs: refresh it on a clock
-  setInterval(() => { if (!document.hidden && document.querySelector('.DownloadsPage')) layout(); }, 1500);
+  setInterval(() => { if (!document.hidden && document.body.matches('.DesktopUI')) part('downloads', downloadsLayout); }, 1500);
 }

@@ -1,5 +1,5 @@
 // Drifter - Small Mode: a launcher.
-import { shared, quiet, mayShow, el, TR, btn, calm, PLAIN } from '../common.js';
+import { shared, quiet, mayShow, el, btn, PLAIN, playGame, firstLetter } from '../common.js';
 import { root, fold, byText, friendPic, dayKey, openUrl, ago, hrs, setImg, wideArt } from './helpers.js';
 import { S } from './words.js';
 
@@ -19,8 +19,10 @@ export function smallMode() {
   const games = (o.appStore.allApps || []).filter((a) => a && a.visible_in_game_list !== false && a.app_type !== 4 && a.app_type !== 1073741824 && a.display_name && mayShow(o, a.appid));
   const q = fold(mini.q.trim());
   const name = (a, b) => byText(a.sort_as || a.display_name, b.sort_as || b.display_name);
-  let list = q ? games.filter((a) => fold(a.display_name).includes(q)) : mini.mode === 'recent' ? games.filter((a) => a.rt_last_time_played) : mini.mode === 'installed' ? games.filter((a) => a.installed) : games;
-  if (q) list.sort((a, b) => (fold(b.display_name).startsWith(q) - fold(a.display_name).startsWith(q)) || (b.rt_last_time_played || 0) - (a.rt_last_time_played || 0));
+  // each name is folded once, not again at every comparison
+  const folded = new Map(q ? games.map((a) => [a, fold(a.display_name)]) : []);
+  let list = q ? games.filter((a) => folded.get(a).includes(q)) : mini.mode === 'recent' ? games.filter((a) => a.rt_last_time_played) : mini.mode === 'installed' ? games.filter((a) => a.installed) : games;
+  if (q) list.sort((a, b) => (folded.get(b).startsWith(q) - folded.get(a).startsWith(q)) || (b.rt_last_time_played || 0) - (a.rt_last_time_played || 0));
   else if (mini.mode === 'recent') list = list.sort((a, b) => b.rt_last_time_played - a.rt_last_time_played).slice(0, 40);
   else list.sort(name);
   const pals = quiet('pals', () => o.friendStore.allFriends.filter((f) => f.persona && f.persona.is_online)) || [];
@@ -31,12 +33,12 @@ export function smallMode() {
   const key = [q, mini.mode, mini.sel, mini.steam, games.length, list.length, list.reduce((n, a) => (n * 31 + a.appid) % 1000000007, 7), list.reduce((n, a) => n + (a.installed ? 1 : 0), 0), list.reduce((n, a) => n + (a.minutes_playtime_forever || 0), 0), pals.length, pals.slice(0, 3).map(friendPic), dayKey(new Date()), line, top].join('|');
   if (box && box.dataset.key === key) return;
   const again = () => quiet('mini', smallMode);
-  const play = (a) => { if (a) quiet('play', () => (a.installed ? o.SteamClient.Apps.RunGame(String(a.gameid || a.m_gameid || a.appid), '', -1, 100) : openUrl(o, 'steam://install/' + a.appid))); };
+  const play = (a) => { if (a) playGame(o, a); };
   if (!box) {
     box = el('div'); box.id = 'dr-s-mini';
     const input = el('input');
-    input.placeholder = TR ? 'başlatmak için yaz_' : 'type to launch_';
-    input.setAttribute('aria-label', TR ? 'Oyun ara' : 'Find a game');
+    input.placeholder = S.launch;
+    input.setAttribute('aria-label', S.findGame);
     input.spellcheck = false;
     input.addEventListener('input', () => { mini.q = input.value; mini.sel = 0; again(); });
     input.addEventListener('keydown', (e) => {
@@ -64,7 +66,7 @@ export function smallMode() {
     go.setAttribute('aria-label', (cur.installed ? S.play : S.install) + ' ' + cur.display_name);
     hero.replaceChildren(setImg(el('img'), wideArt(o, cur.appid)), el('div', 'nm', el('h1', null, cur.display_name), el('span', null, label)), go);
   }
-  const modes = [['recent', calm(TR ? 'SON' : 'RECENT')], ['all', calm(TR ? 'HEPSİ' : 'ALL')], ['installed', calm(TR ? 'YÜKLÜ' : 'INSTALLED')], ['steam', PLAIN ? 'Steam' : 'STEAM']];
+  const modes = [['recent', S.byRecent], ['all', S.byAll], ['installed', S.byInstalled], ['steam', PLAIN ? 'Steam' : 'STEAM']];
   box.querySelector('nav').replaceChildren(...modes.map(([m, t]) => btn((m === 'steam' ? mini.steam : !mini.steam && mini.mode === m) ? 'on' : '', t, () => { mini.steam = m === 'steam'; if (m !== 'steam') { mini.mode = m; mini.sel = 0; box.querySelector('.list').scrollTop = 0; } again(); })));
   const max = Math.max(1, ...list.map((a) => a.minutes_playtime_forever || 0));
   const wrap = box.querySelector('.list'), y = wrap.scrollTop;
@@ -85,7 +87,7 @@ export function smallMode() {
     if (now) now.classList.add('on');
   }
   wrap.scrollTop = y;
-  const first = (a) => { const c = (a.sort_as || a.display_name).normalize('NFD')[0].toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
+  const first = (a) => { const c = firstLetter(a); return /[A-Z]/.test(c) ? c : '#'; };
   const have = new Set(games.map(first));
   box.querySelector('.az').replaceChildren(...'#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((c) => {
     const b = btn('', c, () => {

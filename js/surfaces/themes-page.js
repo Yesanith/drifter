@@ -30,7 +30,8 @@ const condName = (c) => (TR && COND_TR[c] ? COND_TR[c][0] : c);
 const condText = (c, cond) => (TR && COND_TR[c] ? COND_TR[c][1] : cond.description || '');
 const word = (w) => (TR && WORD_TR[w]) || w;
 const mil = { data: null, colors: null, asked: false, changed: false };
-const ACCENTS = ['#C6F432', '#FF5C39', '#4DD7FA', '#F2F2F2', '#FFB627', '#FF7AC6'];
+const ACCENTS = ['#C6F432', '#FF5C39', '#4DD7FA', '#F2F2F2', '#FFB627', '#FF7AC6']; // the first is the theme's own
+const savedAccent = () => (mil.colors || []).find((c) => c.color === '--dr-accent');
 export function millennium() {
   const page = document.querySelector('.MillenniumSettings [role=tabpanel][id$="/themes_Content"] .DialogBody');
   // Millennium's sections share one container: leave it when another section opens
@@ -55,7 +56,7 @@ export function millennium() {
   const saved = (core.conditionals && core.conditionals[name]) || {};
   // a switch newer than the saved settings has its default
   for (const c of Object.keys(conds)) if (saved[c] === undefined) saved[c] = conds[c].default;
-  const accent = ((mil.colors || []).find((c) => c.color === '--dr-accent') || {}).hex || '#C6F432';
+  const accent = (savedAccent() || {}).hex || ACCENTS[0];
   const vals = Object.keys(conds).map((c) => saved[c]);
   const key = JSON.stringify([vals, accent, mil.changed]);
   let box = side.querySelector(':scope > #dr-s-mil');
@@ -68,14 +69,14 @@ export function millennium() {
     const res = typeof x === 'string' ? JSON.parse(x) : x;
     if (res && res.success) { saved[c] = v; mil.changed = true; core.ConditionConfigHasChanged = true; }
     again();
-  }).catch((e) => { window.__drSurfErr = 'cond: ' + e; });
-  const setAccent = (hex) => Promise.resolve(call('Core_ChangeColor', { theme: name, color_name: '--dr-accent', new_color: hex, color_type: ((mil.colors || []).find((c) => c.color === '--dr-accent') || { type: 5 }).type })).then(() => {
-    const c = (mil.colors || []).find((q) => q.color === '--dr-accent');
+  }).catch((e) => { window.__drifterErr = 'cond: ' + e; });
+  const setAccent = (hex) => Promise.resolve(call('Core_ChangeColor', { theme: name, color_name: '--dr-accent', new_color: hex, color_type: (savedAccent() || { type: 5 }).type })).then(() => {
+    const c = savedAccent();
     if (c) c.hex = hex;
     // every open window has the colours in its own style tag
     for (const q of o.g_PopupManager.GetPopups()) quiet('paint', () => { const s = q.window.document.getElementById('RootColors'); if (s) s.innerHTML = s.innerHTML.replace(/--dr-accent:[^;]*;/g, '--dr-accent: ' + hex + ';'); });
     again();
-  }).catch((e) => { window.__drSurfErr = 'colour: ' + e; });
+  }).catch((e) => { window.__drifterErr = 'colour: ' + e; });
 
   const yes = (c) => saved[c] === 'yes';
   const toggles = Object.keys(conds).filter((c) => { const v = Object.keys(conds[c].values || {}); return v.length && v.every((x) => x === 'yes' || x === 'no'); });
@@ -91,6 +92,6 @@ export function millennium() {
       inTab(picks, t).length > 0 && el('div', 'picks', ...inTab(picks, t).map((c) => { const p = el('div', 'pick', el('span', null, condName(c)), el('div', 'seg', ...Object.keys(conds[c].values).map((v) => btn(saved[c] === v ? 'on' : '', word(v), () => setCond(c, v))))); p.title = condText(c, conds[c]); return p; })),
       inTab(toggles, t).length > 0 && el('div', 'rows', ...inTab(toggles, t).map((c) => { const b = btn(yes(c) ? 'on' : '', null, () => setCond(c, yes(c) ? 'no' : 'yes')); b.setAttribute('aria-pressed', String(yes(c))); b.title = condText(c, conds[c]); b.append(el('span', null, condName(c)), el('i', 'sw')); return b; })))),
     el('div', 'acts', btn('fill' + (mil.changed ? '' : ' idle'), calm(TR ? 'YENİLE VE UYGULA' : 'RELOAD TO APPLY'), () => quiet('reload', () => o.SteamClient.Browser.RestartJSContext())),
-      btn('', calm(TR ? 'SIFIRLA' : 'RESET'), async () => { for (const c of Object.keys(conds)) if (conds[c].default && saved[c] !== conds[c].default) await setCond(c, conds[c].default); await setAccent('#C6F432'); }))
+      btn('', calm(TR ? 'SIFIRLA' : 'RESET'), async () => { for (const c of Object.keys(conds)) if (conds[c].default && saved[c] !== conds[c].default) await setCond(c, conds[c].default); await setAccent(ACCENTS[0]); }))
   );
 }

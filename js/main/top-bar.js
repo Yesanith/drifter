@@ -1,6 +1,6 @@
 // Drifter - the top bar's own cells: add a game, downloads, friends.
 import { el, shared } from '../common.js';
-import { svgOf, svgText, only, say, show } from './icons.js';
+import { svgOf, svgText, clamp, say, show } from './icons.js';
 import { L } from './words.js';
 
 /* Steam keeps these in a bar at the bottom. That bar is hidden once the cells are
@@ -28,7 +28,7 @@ export function topCells() {
   if (cells.box) { cells.box.remove(); cells.tip.remove(); }
   const cell = (id, sel, icon, ...kids) => {
     const b = el('button', 'dr-cell');
-    b.id = id; b.type = 'button';
+    b.id = id;
     b.append(svgOf(icon), ...kids);
     b.addEventListener('click', () => { hideTip(0); pressBottom(sel, b); });
     return b;
@@ -47,7 +47,7 @@ export function topCells() {
   // resting on the download cell: the game, how far, how long, and pause
   const tip = el('div'); tip.id = 'dr-dl-tip'; tip.hidden = true;
   const line = el('div', 'bar'); line.append(el('i'));
-  const go = el('button', 'go'); go.type = 'button';
+  const go = el('button', 'go');
   go.append(svgOf('pause'), svgOf('play'), el('span', null, ''));
   go.addEventListener('click', () => {
     try { shared().SteamClient.Downloads.EnableAllDownloads(cells.paused, '0'); } catch (e) { window.__drifterErr = 'pause: ' + String(e).slice(0, 200); }
@@ -77,7 +77,7 @@ function showTip() {
   const { box, tip } = cells;
   if (!tip || !box.classList.contains('busy') || onWebPage()) return;
   const c = box.querySelector('#dr-c-down').getBoundingClientRect();
-  tip.style.left = only(c.left, 0, innerWidth - 290) + 'px';
+  tip.style.left = clamp(c.left, 0, innerWidth - 290) + 'px';
   tip.style.top = c.bottom + 'px';
   tip.hidden = false;
 }
@@ -125,7 +125,7 @@ export function refreshCells() {
   const d = downloadNow(o), past = (o.downloadsStore || {}).m_DownloadHistory || {};
   const busy = !!d.update_appid, paused = busy && !!d.paused, run = busy && !paused;
   cells.paused = !!d.paused;
-  const pct = busy ? only(Math.floor(d.overall_percent_complete || 0), 0, 100) : 0;
+  const pct = busy ? clamp(Math.floor(d.overall_percent_complete || 0), 0, 100) : 0;
   box.classList.toggle('busy', busy);
   box.classList.toggle('run', run);
   const down = $('#dr-c-down'), rate = run ? d.update_network_bytes_per_second || 0 : 0;

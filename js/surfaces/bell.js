@@ -1,6 +1,6 @@
 // Drifter - the bell menu: three lanes.
 import { shared, quiet, el, btn } from '../common.js';
-import { propsUp, texts, storeItem, friendName, dayKey, root, openUrl, askStore, appName, setImg, capsuleArt, friendOf, friendPic, ago } from './helpers.js';
+import { propsUp, texts, storeItem, friendName, playerOf, dayKey, root, openUrl, askStore, appName, setImg, capsuleArt, friendOf, friendPic, ago } from './helpers.js';
 import { S } from './words.js';
 import { wishSales } from './wishlist.js';
 
@@ -48,7 +48,7 @@ export function lanes() {
   }
   const idsOf = (x) => (Array.isArray(x.body.appids) && x.body.appids.length ? x.body.appids : [x.body.appid]).filter(Boolean);
   const priceKey = (x) => (SALES.has(x.type) ? idsOf(x).filter((id) => storeItem(o, id)).length : 0);
-  const nameKey = (x) => (x.type === 5 && x.body.requestor_id ? friendName(quiet('player', () => o.friendStore.GetFriendState(Number(x.body.requestor_id)))) : '');
+  const nameKey = (x) => (x.type === 5 && x.body.requestor_id ? friendName(playerOf(o, x.body.requestor_id)) : '');
   const wishes = wishSales(o, () => setTimeout(lanesSoon, 0));
   const key = list.map((x) => [x.id, x.fresh ? 1 : 0, x.lines.length, priceKey(x), nameKey(x)].join(':')).concat(waiting.map((w) => w.kind + ':' + w.text)).join('|') + '|' + (wishes ? wishes.map((id, i) => id + (i < CARDS && storeItem(o, id) ? '+' : '')) : '?') + '|' + dayKey(new Date()); // the rows say «Today»
   let box = host.querySelector(':scope > #dr-lanes');
@@ -106,7 +106,7 @@ export function lanes() {
   const personCards = people.slice(0, 8).map((x) => {
     const b = x.body;
     const from = b.requestor_id || b.gifter_account || b.account_id || b.steamid || '';
-    const f = friendOf(o, from) || (Number(from) > 0 && Number(from) < 4294967296 && quiet('player', () => o.friendStore.GetFriendState(Number(from)))) || null;
+    const f = friendOf(o, from) || (Number(from) > 0 && Number(from) < 4294967296 && playerOf(o, from)) || null;
     if (f && f.LoadIfNecessary) quiet('load', () => f.LoadIfNecessary());
     const own = x.row && x.row.querySelector('img');
     const pic = el('span', 'pic', friendPic(f) ? setImg(el('img'), [friendPic(f)]) : own && own.src ? setImg(el('img'), [own.src]) : null);

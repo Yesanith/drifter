@@ -7,8 +7,8 @@ import { L } from './words.js';
 // the game page: the name as text over the art, with a path above it
 export function gameTitle() {
   const cap = document.querySelector('.Header .TopCapsule');
-  const nameEl = document.querySelector('.PlayBarGameName');
   if (!cap) return;
+  const nameEl = document.querySelector('.PlayBarGameName');
   let t = cap.querySelector(':scope > #dr-title');
   if (isOff('--dr-text-title')) {
     if (t) t.remove();
@@ -34,7 +34,6 @@ export function sgdbButton() {
   if (!cap || cap.querySelector(':scope > #dr-sgdb')) return;
   const b = el('button', null, 'SGDB');
   b.id = 'dr-sgdb';
-  b.type = 'button';
   b.title = 'Easy SteamGrid';
   b.addEventListener('click', (e) => {
     e.stopPropagation();

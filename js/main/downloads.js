@@ -1,5 +1,5 @@
 // Drifter - the downloads page.
-import { calm, LANG, shared, el } from '../common.js';
+import { shared, el, textsIn } from '../common.js';
 import { hoursIndex, byId } from './games.js';
 import { downloadNow } from './top-bar.js';
 import { L } from './words.js';
@@ -22,7 +22,7 @@ function refreshDisk(o) {
       const free = gb(f.nFreeSpace), cap = gb(f.nCapacity);
       const fmt = (v) => (v >= 1000 ? (v / 1024).toFixed(1) + ' TB' : v.toFixed(0) + ' GB');
       const drive = (f.strDriveName || f.strFolderPath || '').slice(0, 3);
-      if (isFinite(free) && isFinite(cap) && cap > 0) diskText = (drive ? drive + ' · ' : '') + fmt(free) + ' / ' + fmt(cap) + calm(LANG === 'turkish' ? ' BOŞ' : ' FREE');
+      if (isFinite(free) && isFinite(cap) && cap > 0) diskText = (drive ? drive + ' · ' : '') + fmt(free) + ' / ' + fmt(cap) + L.free;
     }).catch(() => {});
   } catch (e) { /* no InstallFolder in this client */ }
 }
@@ -51,15 +51,7 @@ export function downloadsLayout() {
   // Steam's status block: its texts in order ("Downloading data", "4.2 GB / 6.9 GB", …);
   // the class names inside it change between running and paused, the text does not
   const st = active.querySelector('.SectionItemStatus');
-  const parts = [];
-  if (st) {
-    const walk = document.createTreeWalker(st, NodeFilter.SHOW_TEXT);
-    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-      const v = n.nodeValue.replace(/\s+/g, ' ').trim();
-      if (v) parts.push(v);
-    }
-  }
-  const [status = '', detail = ''] = parts;
+  const [status = '', detail = ''] = st ? textsIn(st) : [];
   let info = graph.querySelector(':scope > #dr-dl-info');
   if (!info) {
     info = el('div'); info.id = 'dr-dl-info';

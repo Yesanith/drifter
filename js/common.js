@@ -38,11 +38,35 @@ export const el = (tag, cls, ...kids) => {
   return e;
 };
 export const btn = (cls, text, fn) => { const b = el('button', cls, text); b.addEventListener('click', fn); return b; };
-export const quiet = (name, fn) => { try { return fn(); } catch (e) { window.__drSurfErr = name + ': ' + String((e && e.stack) || e).slice(0, 400); return undefined; } };
+export const quiet = (name, fn) => { try { return fn(); } catch (e) { window.__drifterErr = name + ': ' + String((e && e.stack) || e).slice(0, 400); return undefined; } };
+// the React element behind a DOM node
+export const fiberOf = (n) => { const k = n && Object.keys(n).find((x) => x.startsWith('__reactFiber')); return k ? n[k] : null; };
+// the pieces of text inside an element, in order; skip leaves some of them out
+export function textsIn(node, skip) {
+  const out = [], walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const v = n.nodeValue.replace(/\s+/g, ' ').trim();
+    if (v && !(skip && n.parentElement.closest(skip))) out.push(v);
+  }
+  return out;
+}
 export const CDN = (id) => 'https://shared.steamstatic.com/store_item_assets/steam/apps/' + id;
 // games the user has hidden, or a family view blocks, are in Steam's list of all
 // games too: they must not turn up on the home page
 export const mayShow = (o, id) => { try { return o.collectionStore.BIsVisible(id) !== false; } catch (e) { return true; } };
+
+// starts a game, or installs one that is not here yet
+export const playGame = (o, app) => quiet('play', () => (app.installed
+  ? o.SteamClient.Apps.RunGame(String(app.gameid || app.m_gameid || app.appid), '', -1, 100)
+  : o.SteamClient.URL.ExecuteSteamURL('steam://install/' + app.appid)));
+export const fmtHours = (mins) => (mins ? (mins >= 5997 ? Math.round(mins / 60) + '' : Math.max(mins / 60, 0.1).toFixed(1)) : '');
+// calendar days: last night is yesterday, not today
+export function daysSince(date) {
+  const day = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  return Math.round((day(new Date()) - day(date)) / 86400000);
+}
+// the first letter a game is sorted under, without its accent
+export const firstLetter = (app) => (app.sort_as || app.display_name || '').trim().replace(/ı/g, 'i').normalize('NFD').charAt(0).toUpperCase();
 
 export const throttle = (fn, ms) => {
   let t = 0;

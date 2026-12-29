@@ -2,11 +2,6 @@
 import { el } from '../common.js';
 import { L } from './words.js';
 
-function rgb(str) {
-  const m = str && str.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
-  return m ? { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] } : null;
-}
-
 // back / forward: they press Steam's own arrows, which the single top row has no
 // room for. At the start of the link bar on web pages, and of the game list's
 // Home row in the library, which has no link bar.
@@ -21,7 +16,6 @@ export function navButtons() {
     const nav = el('div', 'dr-nav');
     [L.back, L.forward].forEach((label, i) => {
       const b = el('button');
-      b.type = 'button';
       b.title = label;
       b.setAttribute('aria-label', label);
       const icon = arrows[i].cloneNode(true);
@@ -46,8 +40,8 @@ export function navButtons() {
 // Steam paints an arrow with nowhere to go in a darker grey (#3d4450)
 function dimArrows() {
   steamArrows().forEach((a, i) => {
-    const c = rgb(getComputedStyle(a).color);
-    const off = !!c && c.r < 80;
+    const red = getComputedStyle(a).color.match(/^rgba?\(([\d.]+)/);
+    const off = !!red && +red[1] < 80;
     for (const b of document.querySelectorAll('.dr-nav button:nth-child(' + (i + 1) + ')')) b.disabled = off;
   });
 }
