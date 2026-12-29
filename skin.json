@@ -2,7 +2,7 @@
   "name": "Drifter",
   "description": "Black ground, thin lines, square corners, monospace labels and one lime accent. New layouts for the library, game pages, chat, notifications and more.",
   "author": "Yesanith",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "tags": [
     "Dark",
     "Minimal",
@@ -333,7 +333,7 @@
   },
   "Patches": [
     {
-      "MatchRegexString": "^(?!https?:)",
+      "MatchRegexString": "^Steam$",
       "TargetCss": "css/base.css"
     },
     {
@@ -341,20 +341,64 @@
       "TargetCss": "css/library.css"
     },
     {
-      "MatchRegexString": "^(?!https?:)",
+      "MatchRegexString": "^Steam$",
       "TargetCss": "css/surfaces.css"
     },
     {
       "MatchRegexString": "^Steam$",
-      "TargetJs": "js/library.js"
+      "TargetJs": [
+        "js/main/big-picture.js",
+        "js/main/collection-core.js",
+        "js/main/collection.js",
+        "js/main/covers.js",
+        "js/main/downloads.js",
+        "js/main/family.js",
+        "js/main/game-list.js",
+        "js/main/game-title.js",
+        "js/main/games.js",
+        "js/main/hltb.js",
+        "js/main/home.js",
+        "js/main/icons.js",
+        "js/main/links.js",
+        "js/main/nav.js",
+        "js/main/reload.js",
+        "js/main/switches.js",
+        "js/main/top-bar.js",
+        "js/main/watch.js",
+        "js/main/words.js",
+        "js/library.js"
+      ]
     },
     {
-      "MatchRegexString": ".*",
-      "TargetJs": "js/drifter.js"
+      "MatchRegexString": "^",
+      "TargetJs": [
+        "js/drifter.js",
+        "js/styles/blue.js"
+      ]
     },
     {
       "MatchRegexString": "^(?!https?:)",
-      "TargetJs": "js/surfaces.js"
+      "TargetJs": [
+        "js/common.js",
+        "js/surfaces/bell.js",
+        "js/surfaces/chat-parts.js",
+        "js/surfaces/chat.js",
+        "js/surfaces/helpers.js",
+        "js/surfaces/overlay.js",
+        "js/surfaces/popups.js",
+        "js/surfaces/properties.js",
+        "js/surfaces/recordings.js",
+        "js/surfaces/run.js",
+        "js/surfaces/servers.js",
+        "js/surfaces/small-mode.js",
+        "js/surfaces/themes-page.js",
+        "js/surfaces/words.js",
+        "js/surfaces.js"
+      ]
+    },
+    {
+      "MatchRegexString": "^https?://([^/]+\\.)?store\\.steampowered\\.com(/.*)?$",
+      "TargetJs": "js/store.js"
     }
   ]
 }

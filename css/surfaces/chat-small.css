@@ -1,0 +1,28 @@
+/* Drifter - chat: narrow and short windows. */
+
+/* narrow windows: a strip with the picture for one person, a slimmer list for groups */
+@media (max-width: 560px) {
+  html.dr-chat-on { --dr-side: 60px; }
+  html.dr-chat-group { --dr-side: 150px; }
+  html.dr-chat-group .MemberListColumn .friend:not(.ingame) .labelHolder > div + div { display: none !important; }
+  html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons { flex-wrap: wrap; height: auto !important; }
+  html.dr-chat-group .ActiveVoiceChannel .activeVoiceButtons .chatEndVoiceChat { flex: 1 0 100% !important; margin-left: 0 !important; }
+  html.dr-chat-group .ActiveVoiceChannel > .chatRoomTextChannel { bottom: 51px !important; }
+  #dr-chat.grp .voice button { font-size: 10px; }
+  #dr-chat .por { flex-basis: 59px; min-height: 59px; }
+  #dr-chat .por::before, #dr-chat .por::after { width: 12px; height: 12px; border-width: 2px; left: 4px; top: 4px; }
+  #dr-chat .por::after { left: auto; top: auto; right: 4px; bottom: 4px; }
+  #dr-chat .who { padding: 10px 0 0; display: flex; justify-content: center; }
+  #dr-chat h1, #dr-chat .play p, #dr-chat .play .line { display: none; }
+  #dr-chat .st { margin: 0; font-size: 0; gap: 0; }
+  #dr-chat .play { margin: 10px 6px 0; }
+  #dr-chat .play .fill { font-size: 0; }
+  #dr-chat .play .fill::after { content: '→'; font-size: 14px; }
+  #dr-chat .acts { flex-direction: column; align-items: center; padding: 12px 0; }
+  html.dr-chat-on .chatHistory .ChatMessageInvite .leftInviteContainer { width: 84px !important; }
+}
+
+/* short windows: channels and the call go before the people */
+@media (max-height: 520px) {
+  html.dr-chat-group .chatRoomGroupNavColumn:not(.defaultChatOnly) { max-height: calc(100% - var(--dr-top, 0px) - 126px); }
+}

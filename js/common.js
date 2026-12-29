@@ -1,0 +1,50 @@
+// Drifter - small tools shared by every script of a Steam window: the language, labels,
+// elements and the way to Steam's own data.
+
+// the address names the language only until the first page change; after that Steam is asked
+export const LANG = (location.href.match(/LANGUAGE=([a-z_]+)/i) || [])[1] || (() => {
+  try {
+    const tag = window.opener.LocalizationManager.m_rgLocalesToUse[0];
+    return /^tr/.test(tag) ? 'turkish' : /^en/.test(tag) ? 'english' : tag; // another language stays itself
+  } catch (e) { return ''; }
+})() || 'english';
+export const TR = LANG === 'turkish';
+// «Mono labels → no»: the words below lose their capitals too. Millennium puts the
+// switch's file into the page before the theme's scripts, so it is known at once
+const TONGUE = TR ? 'tr' : 'en';
+export const PLAIN = !!document.querySelector('link[href*="/options/labels-plain.css"]');
+export const calm = (v) => {
+  if (!PLAIN) return v;
+  if (typeof v === 'function') return (...a) => calm(v(...a).toLocaleUpperCase(TONGUE));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, calm(x)]));
+  if (typeof v !== 'string' || v !== v.toLocaleUpperCase(TONGUE)) return v;
+  const t = v.replace(/_/g, ' ').toLocaleLowerCase(TONGUE);
+  return t.charAt(0).toLocaleUpperCase(TONGUE) + t.slice(1);
+};
+export const locale = TR ? 'tr-TR' : 'en-GB'; // dates in the language of the labels
+
+// Steam's stores live in the context that opened this window
+export function shared() {
+  for (const w of [window.opener, window]) {
+    try { if (w && w.appStore && w.SteamClient) return w; } catch (e) { /* another origin */ }
+  }
+  return null;
+}
+export const el = (tag, cls, ...kids) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (tag === 'button') e.type = 'button';
+  for (const k of kids) if (k != null && k !== false) e.append(k);
+  return e;
+};
+export const btn = (cls, text, fn) => { const b = el('button', cls, text); b.addEventListener('click', fn); return b; };
+export const quiet = (name, fn) => { try { return fn(); } catch (e) { window.__drSurfErr = name + ': ' + String((e && e.stack) || e).slice(0, 400); return undefined; } };
+export const CDN = (id) => 'https://shared.steamstatic.com/store_item_assets/steam/apps/' + id;
+// games the user has hidden, or a family view blocks, are in Steam's list of all
+// games too: they must not turn up on the home page
+export const mayShow = (o, id) => { try { return o.collectionStore.BIsVisible(id) !== false; } catch (e) { return true; } };
+
+export const throttle = (fn, ms) => {
+  let t = 0;
+  return () => { if (!t) t = setTimeout(() => { t = 0; fn(); }, ms); };
+};

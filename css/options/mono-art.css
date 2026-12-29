@@ -1,5 +1,5 @@
 /* switch «Monochrome artwork»: art of games that are not installed is desaturated until
-   pointed at; installed games keep their colours. js/drifter.js marks what is not
+   pointed at; installed games keep their colours. js/main/covers.js marks what is not
    installed (data-dr-away) */
 [data-dr-away]:is(.LibraryItemBox, .dr-hero, .dr-card, .BasicGameCarouselItem, .GameCapsule) img,
 .Header .TopCapsule[data-dr-away] .HeaderBackgroundImage img.ImgSrc {

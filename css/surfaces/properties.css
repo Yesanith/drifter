@@ -1,0 +1,31 @@
+/* Drifter - game properties: header sheet. */
+
+/* game properties: header sheet */
+html.dr-props-on .PagedSettingsDialog { display: grid !important; grid-template: 190px auto minmax(0, 1fr) / minmax(0, 1fr) !important; }
+html.dr-props-on .PagedSettingsDialog > * { width: auto !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; }
+#dr-s-props { position: relative; overflow: hidden; background: var(--dr-panel); }
+#dr-s-props .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+#dr-s-props .foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 24px; background: rgba(10, 10, 10, .88); display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+#dr-s-props h1 { font-size: 34px; line-height: 1.05; font-weight: 700; letter-spacing: -.03em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#dr-s-props .facts { display: flex; gap: 28px; flex: none; }
+#dr-s-props .facts span { display: flex; flex-direction: column; gap: 5px; }
+#dr-s-props .facts i { font: 11px var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-soft); }
+#dr-s-props .facts b { font-size: 17px; font-weight: 600; white-space: nowrap; color: var(--dr-text); }
+html.dr-props-on .PageListColumn { height: auto !important; min-height: 0 !important; flex: none !important; padding: 0 !important; border: solid var(--dr-line) !important; border-width: 1px 0 !important; overflow: visible !important; display: block !important; }
+html.dr-props-on .PageListColumn > :not([role=tablist]) { display: none !important; }
+html.dr-props-on [role=tablist] { display: flex !important; flex-direction: row !important; width: 100% !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; }
+html.dr-props-on [role=tablist] > [role=separator] { display: none !important; }
+html.dr-props-on [role=tablist] > [role=tab] { flex: 1 1 auto !important; min-width: 0 !important; width: auto !important; min-height: 42px !important; height: 42px !important; margin: 0 !important; padding: 0 10px !important; justify-content: center !important; border: 0 !important; border-right: 1px solid var(--dr-line) !important; box-shadow: none !important; background: transparent !important; }
+html.dr-props-on [role=tablist] > [role=tab]:last-child { border-right: 0 !important; }
+html.dr-props-on [role=tablist] > [role=tab] > * { font: 11px var(--dr-label-font) !important; text-transform: var(--dr-label-case) !important; color: var(--dr-soft) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+html.dr-props-on [role=tablist] > [role=tab]:hover { background: var(--dr-raise) !important; }
+html.dr-props-on [role=tablist] > [role=tab][aria-selected=true] { background: var(--dr-accent) !important; }
+html.dr-props-on [role=tablist] > [role=tab][aria-selected=true] > * { color: var(--dr-accent-ink) !important; font-weight: 700 !important; }
+html.dr-props-on .DialogContentTransition { overflow: hidden !important; }
+html.dr-props-on .DialogContent { padding: 0 !important; height: 100% !important; overflow: auto !important; }
+html.dr-props-on .DialogContent_InnerWidth { max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; min-height: 100%; display: flex; flex-direction: column; }
+html.dr-props-on .DialogContent_InnerWidth > .DialogHeader { display: none !important; }
+html.dr-props-on .DialogContent_InnerWidth > .DialogBody { flex: 1; display: grid !important; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-content: start; gap: 1px !important; margin: 0 !important; padding: 0 !important; }
+html.dr-props-on .DialogContent_InnerWidth > .DialogBody > * { margin: 0 !important; padding: 20px 24px !important; min-width: 0; box-shadow: 0 0 0 1px var(--dr-line); background: var(--dr-bg); }
+html.dr-props-on .DialogContent_InnerWidth > .DialogBody > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+html.dr-props-on :is([id$="/updates_Content"], [id$="/betas_Content"], [id$="/gamerecording_Content"], [id$="/customization_Content"]) .DialogBody { grid-template-columns: minmax(0, 1fr) !important; }

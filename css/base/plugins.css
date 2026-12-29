@@ -1,0 +1,99 @@
+/* Drifter - plugins: Easy SteamGrid, HLTB for Steam. */
+
+/* PLUGIN - Easy SteamGrid (steam-easygrid): the SGDB button on the
+   library home, its menus, and the EasyGrid artwork window */
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  /* the SGDB button beside "Add a shelf" */
+  & .easygrid-button .DialogButton {
+    height: 30px !important;
+    min-width: 0 !important;
+    padding: 0 14px !important;
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-size: 11px !important;
+    letter-spacing: .04em;
+    color: var(--dr-accent) !important;
+    border-color: var(--dr-line-strong) !important;
+  }
+  & .easygrid-button .DialogButton:hover { border-color: var(--dr-accent) !important; }
+
+  /* the artwork window: a grid of choices; Steam-blue focus becomes the accent */
+  & .DialogContent:has(img[data-imageindex], video[title]) {
+    font-family: var(--dr-label-font);
+    font-size: 12px;
+    color: var(--dr-muted);
+  }
+  & img[data-imageindex],
+  & .DialogContent:has(img[data-imageindex]) video {
+    border-radius: 0 !important;
+    outline: 1px solid var(--dr-line);
+    background: var(--dr-panel);
+  }
+  & img[data-imageindex][style*="66c0f4"],
+  & .DialogContent video[style*="66c0f4"] {
+    box-shadow: 0 0 0 3px var(--dr-accent) !important;
+    outline-color: var(--dr-accent);
+  }
+  & .easygrid-status {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-size: 11px !important;
+    border-radius: 0 !important;
+  }
+  & .DialogContent:has(img[data-imageindex]) .DialogButton {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-size: 11px !important;
+  }
+
+  /* the window itself (title "EasyGrid") uses Steam's sidebar navigation: the same
+     page list as Settings, so it already takes the settings rules above */
+  
+  /* PLUGIN - HLTB for Steam (hltb-for-millennium): the How Long To Beat
+     strip on game pages, desktop and Big Picture. A row of stat cells,
+     like the play bar: mono label over a white figure, hairline dividers. */
+  /* the plugin's own layout, for the strip js/main/hltb.js draws when the plugin can't */
+  & #hltb-for-millennium { position: absolute; width: fit-content; z-index: 100; }
+  & #hltb-for-millennium .hltb-info ul { list-style: none; margin: 0; display: flex; }
+  & #hltb-for-millennium .hltb-info p { margin: 0; }
+  & #hltb-for-millennium .hltb-details-btn { background: transparent; border: 0; cursor: pointer; }
+  & #hltb-for-millennium .hltb-info {
+    background: rgba(10, 10, 10, .88) !important;
+    border: 1px solid var(--dr-line);
+    border-radius: 0 !important;
+    padding: 0 !important;
+    backdrop-filter: none;
+  }
+  & #hltb-for-millennium .hltb-info ul { padding: 0 !important; gap: 0; align-items: stretch; }
+  & #hltb-for-millennium .hltb-info li {
+    padding: 10px 18px !important;
+    text-align: left !important;
+    display: flex; flex-direction: column-reverse; justify-content: center; gap: 4px;
+  }
+  & #hltb-for-millennium .hltb-info li + li { border-left: 1px solid var(--dr-line); }
+  & #hltb-for-millennium .hltb-gametime {
+    color: var(--dr-text) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums;
+  }
+  & #hltb-for-millennium .hltb-label {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case) !important;
+    font-size: 10px !important;
+    letter-spacing: .06em;
+    color: var(--dr-dim) !important;
+    opacity: 1 !important;
+  }
+  /* "View details" sits in its own last cell */
+  & #hltb-for-millennium .hltb-details-btn {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case) !important;
+    font-size: 10px !important;
+    letter-spacing: .06em;
+    color: var(--dr-accent) !important;
+    padding: 0 !important;
+  }
+  & #hltb-for-millennium .hltb-details-btn:hover { color: var(--dr-text) !important; }
+  & #hltb-for-millennium .hltb-details-btn::after { content: " →"; }
+}

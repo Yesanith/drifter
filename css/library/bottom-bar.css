@@ -1,0 +1,40 @@
+/* Drifter - the bottom bar, and its message about updates. */
+
+/* bottom bar */
+
+.BottomBar {
+  background: var(--dr-bg) !important;
+  border-top: 1px solid var(--dr-line);
+  color: var(--dr-dim) !important;
+}
+.BottomBar .FriendsButton:hover,
+.BottomBar .DownloadStatus:hover { background: var(--dr-raise) !important; }
+
+.BottomBar .AlertButton { background: transparent !important; border: 1px solid var(--dr-line-strong); }
+
+/* bottom bar: mono status line */
+.BottomBar .AddGameButton .Text,
+.BottomBar .DownloadStatusContent .Queue,
+.BottomBar .FriendsButton .Text {
+  font-family: var(--dr-label-font) !important;
+  font-size: 11px !important;
+  text-transform: var(--dr-label-case);
+  color: var(--dr-dim) !important;
+}
+.BottomBar .Icon { color: var(--dr-dim) !important; }
+
+/* LAYOUT - Popups board: the update alert in the bottom bar */
+.BottomBarContainer .Alert { border-left: 3px solid var(--dr-accent) !important; }
+.Alert .AlertButton {
+  background: var(--dr-accent) !important;
+  color: var(--dr-accent-ink) !important;
+  border: none !important;
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 12px !important;
+  font-weight: 700;
+}
+.Alert .PrimaryMessage { font-weight: 600; }
+.Alert .SecondaryMessage,
+.Alert .PatchNotesLink { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 11px !important; color: var(--dr-dim) !important; }
+.Alert .PatchNotesLink { color: var(--dr-accent) !important; }

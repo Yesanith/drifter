@@ -1,0 +1,18 @@
+/* Drifter - game properties: versions and betas. */
+
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  /* game Properties → Game Versions & Betas */
+  & .BetaHeaderRow {
+    background: var(--dr-raise) !important;
+    font-family: var(--dr-label-font);
+    text-transform: var(--dr-label-case);
+    font-size: 11px !important;
+    color: var(--dr-muted) !important;
+  }
+  & .BetaRow { background: transparent !important; border-bottom: 1px solid var(--dr-row); }
+  & .BetaRow.Selected { background: var(--dr-raise) !important; box-shadow: inset 3px 0 0 var(--dr-accent) !important; border-color: var(--dr-line) !important; }
+  & .BetaRadioButton,
+  & .BetaRow .RadioButton { filter: grayscale(1) brightness(1.4); }
+  & .BetaRow.Selected .BetaRadioButton,
+  & .BetaRow.Selected .RadioButton { filter: none; }
+}

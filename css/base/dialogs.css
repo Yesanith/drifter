@@ -1,0 +1,59 @@
+/* Drifter - dialogs. */
+
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  /* dialogs and settings windows */
+  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody,
+  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody #popup_target,
+  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .PopupFullWindow,
+  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .ModalPosition_Content,
+  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .DialogContent,
+  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .PagedSettingDialog_ContentColumn,
+  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .PagedSettingsDialog_PageContent,
+  & body.DesktopUI .FullModalOverlay .ModalPosition .ModalPosition_Content,
+  & body.DesktopUI .FullModalOverlay .ModalPosition .DialogContent {
+    background: var(--dr-bg) !important;
+    background-image: none !important;
+    color: var(--dr-text);
+    border-radius: 0 !important;
+  }
+
+  & body.DesktopUI .FullModalOverlay .ModalPosition .ModalPosition_Content {
+    border: 1px solid var(--dr-line-strong) !important;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, .7) !important;
+  }
+
+  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .ModalPosition_TopBar,
+  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .SettingsTitleBar,
+  & body.DesktopUI .FullModalOverlay .ModalPosition_TopBar {
+    /* these bars lie over the top of the page: a fill would cut off its headings */
+    background: transparent !important;
+    background-image: none !important;
+  }
+
+  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .PagedSettingsDialog_PageListColumn {
+    background: var(--dr-bg) !important;
+    border-right: 1px solid var(--dr-line);
+  }
+
+  & .PagedSettingsDialog_PageListItem,
+  & body.ModalDialogBody .PageListItem {
+    border-radius: 0 !important;
+    border-left: 3px solid transparent;
+    color: var(--dr-muted);
+  }
+  & .PagedSettingsDialog_PageListItem:hover,
+  & body.ModalDialogBody .PageListItem:hover { background: var(--dr-raise) !important; color: var(--dr-text); }
+  & .PagedSettingsDialog_PageListItem.Active,
+  & body.ModalDialogBody .PageListItem.Active,
+  & body.ModalDialogBody .PageListItem.Selected {
+    background: var(--dr-raise) !important;
+    border-left-color: var(--dr-accent);
+    color: #FFFFFF !important;
+  }
+
+  /* dialogs */
+  & .ModalPosition_Content .DialogHeader,
+  & .ModalDialogBody .DialogHeader { border-bottom: 1px solid var(--dr-line); padding-bottom: 12px; }
+  & .DialogFooter { border-top: 1px solid var(--dr-line); padding-top: 14px; }
+  & .DialogLabel { font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); color: var(--dr-muted) !important; }
+}

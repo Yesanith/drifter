@@ -1,0 +1,60 @@
+/* Drifter - the settings window. */
+
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  & .DialogBody .Field { background: transparent !important; border-bottom: 1px solid var(--dr-row); padding-top: 14px; padding-bottom: 14px; }
+  & .PagedSettingsDialog_Title { color: var(--dr-text) !important; letter-spacing: .02em; }
+
+  /* settings */
+  & .DialogHeader { color: var(--dr-text) !important; font-weight: 700; letter-spacing: -.01em; }
+  & .PageListColumn { border-right: 1px solid var(--dr-line); background: var(--dr-bg) !important; }
+  & .DialogBody .FieldLabel,
+  & .DialogBody .EntryLabel { color: var(--dr-text) !important; }
+  & .DialogBody .FieldDescription,
+  & .DialogBody .EntryValue { color: var(--dr-dim) !important; }
+  & .SettingsDialogFatButton,
+  & .FatButton { background: transparent !important; border: 1px solid var(--dr-line-strong) !important; box-shadow: none !important; }
+  & .SettingsDialogFatButton:hover,
+  & .FatButton:hover { background: var(--dr-raise) !important; border-color: var(--dr-line-hover) !important; }
+  & .FatButton .Label { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); }
+  & .FatButton .Details { font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
+
+  /* settings: Game Recording modes */
+  & .RecordingModeOption { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line) !important; }
+  & .RecordingModeOption.Active,
+  & .RecordingModeOption:hover { background: var(--dr-raise) !important; box-shadow: inset 0 0 0 1px var(--dr-line-strong), inset 3px 0 0 var(--dr-accent) !important; }
+
+  /* settings: Family */
+  & .FamilyMemberRow { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line) !important; }
+  & .FamilyMemberRow:hover { background: var(--dr-raise) !important; }
+  & .MeBadge { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; font-family: var(--dr-label-font); text-transform: var(--dr-label-case); }
+
+  /* settings: Storage */
+  & .DriveUsageBar.DriveUsageGames,
+  & .DriveUsageDot.DriveUsageGames { background: var(--dr-accent) !important; }
+  & .DriveUsageBar.DriveUsageMedia,
+  & .DriveUsageDot.DriveUsageMedia { background: var(--dr-soft) !important; }
+  & .DriveUsageBar.DriveUsageOther,
+  & .DriveUsageDot.DriveUsageOtherDot,
+  & .DriveUsageDot.DriveUsageOther { background: var(--dr-dim) !important; }
+  & .DriveUsageDot.DriveUsageFreeSpace,
+  & .DriveUsageIndicator { background: var(--dr-line) !important; }
+  & .DriveName,
+  & .DriveUsageText,
+  & .DriveUsageNumber { font-family: var(--dr-label-font); }
+  & .DriveSettingsButton { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line-strong) !important; }
+
+  /* settings: info boxes and links */
+  & .FakeContainer { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line) !important; }
+  & body.ModalDialogBody a,
+  & .DialogBody a { color: var(--dr-accent) !important; }
+  & .SettingsDialogSubHeader {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-size: 12px !important;
+    color: var(--dr-muted) !important;
+    border-bottom: 1px solid var(--dr-line);
+  }
+  & body.ModalDialogBody .playerName { color: var(--dr-text) !important; }
+
+  & .RecordingModeOption .Content .Header { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 12px !important; }
+}

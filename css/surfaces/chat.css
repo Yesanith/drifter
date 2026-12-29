@@ -1,0 +1,182 @@
+/* Drifter - chat. */
+
+/* chat: numbered tabs on top, who it is on the left, messages on a dot grid */
+html.dr-chat-on { --dr-side: 206px; --dr-cut: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%); --dr-notch: linear-gradient(135deg, transparent 46%, var(--dr-line-hover) 46%, var(--dr-line-hover) 56%, transparent 56%); }
+html.dr-chat-on .multiChatDialog { position: relative; display: flex; flex-direction: column; padding: 0 !important; box-sizing: border-box; background: var(--dr-bg); overflow: clip !important; }
+html.dr-chat-on .multiChatDialog > .chatDialogs { flex: 1 1 auto !important; min-height: 0; }
+html.dr-chat-on:not(.dr-chat-group) .multiChatDialog > .chatDialogs { margin-left: var(--dr-side) !important; width: auto !important; }
+
+/* Steam's tabs, with a number, the picture, the name and what is new */
+html.dr-chat-on .multiChatDialog > .ChatTabs { position: relative !important; flex: none !important; display: flex !important; align-items: stretch; width: 100% !important; height: 40px !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; border-bottom: 1px solid var(--dr-line-strong) !important; box-sizing: border-box; z-index: 3; transition: none !important; }
+html.dr-chat-on .ChatTabs > .TitleBar { order: 3; position: relative !important; inset: auto !important; flex: 1 0 130px !important; width: auto !important; height: 39px !important; min-height: 0 !important; background: transparent !important; }
+html.dr-chat-on .ChatTabs > .TitleBar .title-area-highlight { display: none; }
+html.dr-chat-on .ChatTabs > .TitleBar .title-bar-actions { height: 39px !important; align-items: center; background: transparent; }
+html.dr-chat-on .ChatTabs .chatTabSetContainer { order: 1; position: relative !important; inset: auto !important; flex: 0 1 auto !important; min-width: 0 !important; width: auto !important; height: 39px !important; padding: 0 !important; margin: 0 !important; }
+html.dr-chat-on .ChatTabs .HorizontalMiniSlider { width: 100% !important; height: 100% !important; }
+html.dr-chat-on .ChatTabs .HorizontalMiniSliderScroll { width: 100% !important; height: 100% !important; flex-direction: row; overflow: auto hidden !important; scrollbar-width: none; }
+html.dr-chat-on .ChatTabs .HorizontalMiniSliderScroll::-webkit-scrollbar { display: none; }
+html.dr-chat-on .ChatTabs .chatTabSelector { display: none !important; }
+html.dr-chat-on .ChatTabs .ChatTabTransitionGroup { display: flex !important; width: max-content !important; height: 39px !important; flex-direction: row !important; counter-reset: dr-tab; }
+html.dr-chat-on .ChatTabs .ChatTab { position: relative; counter-increment: dr-tab; width: auto !important; min-width: 0 !important; max-width: 240px !important; height: 39px !important; flex: none !important; padding: 0 14px 0 10px !important; margin: 0 !important; border: 0 !important; border-right: 1px solid var(--dr-line) !important; box-shadow: none !important; background: transparent !important; color: var(--dr-dim) !important; box-sizing: border-box; display: flex !important; align-items: center; gap: 9px; }
+html.dr-chat-on .ChatTabs .ChatTab::before { content: '[' counter(dr-tab, decimal-leading-zero) ']' !important; display: block !important; position: static !important; flex: none; width: auto !important; height: auto !important; background: none !important; font: 400 11px/16px var(--dr-label-font); color: var(--dr-dim); }
+html.dr-chat-on .ChatTabs .ChatTab:is(:not([data-dr-n]))::after { display: none !important; }
+html.dr-chat-on .ChatTabs .ChatTab:hover { background: var(--dr-panel) !important; color: var(--dr-text) !important; }
+html.dr-chat-on .ChatTabs .ChatTab.Active { background: var(--dr-raise) !important; box-shadow: inset 0 2px 0 var(--dr-accent) !important; color: var(--dr-text) !important; }
+html.dr-chat-on .ChatTabs .ChatTab.Active::before { color: var(--dr-accent); font-weight: 700; }
+html.dr-chat-on .ChatTabs .ChatTab .ChatTabRow { display: flex !important; align-items: center; gap: 9px; flex: 0 1 auto !important; min-width: 0; width: auto !important; height: 39px !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: transparent !important; }
+html.dr-chat-on .ChatTabs .ChatTab .ChatTabRow::after { content: attr(data-dr-name) !important; order: 2; display: block !important; position: static !important; flex: 0 1 auto; min-width: 0; width: auto !important; height: auto !important; background: none !important; font: 400 13px/18px "Motiva Sans", Arial, sans-serif; color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* a call in this chat: small bars after the name */
+html.dr-chat-on .ChatTabs .ChatTab .ChatTabRow::before { display: none !important; }
+html.dr-chat-on .ChatTabs .ChatTab .ChatTabRow[data-dr-voice]::before { content: '' !important; order: 3; display: block !important; position: static !important; flex: none; width: 26px !important; height: 16px !important; background: var(--dr-accent) !important; -webkit-mask: var(--dr-bars) center / contain no-repeat; }
+html.dr-chat-on .ChatTabs .ChatTab :is(.ChatTabRow > :first-child, .friend) { width: 22px !important; height: 22px !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; flex: none !important; border: 0 !important; background: transparent !important; display: block !important; overflow: hidden; }
+html.dr-chat-on .ChatTabs .ChatTab .ChatTabRow > :first-child > :first-child { box-sizing: border-box; max-width: 22px; max-height: 22px; margin: 0 !important; overflow: hidden; white-space: nowrap; font-size: 11px !important; line-height: 20px !important; }
+html.dr-chat-on .ChatTabs .ChatTab .labelHolder,
+html.dr-chat-on .ChatTabs .ChatTab .ChatRoomMultiFriendAvatar ~ *,
+html.dr-chat-on .ChatTabs .ChatTab .avatarFrame,
+html.dr-chat-on .ChatTabs .ChatTab .avatarStatus { display: none !important; }
+html.dr-chat-on .ChatTabs .ChatTab .avatarHolder { transform: none !important; width: 22px !important; height: 22px !important; margin: 0 !important; padding: 0 !important; background: var(--dr-panel) !important; }
+html.dr-chat-on .ChatTabs .ChatTab .avatarHolder img.avatar { position: static !important; display: block; width: 22px !important; height: 22px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html.dr-chat-on .ChatTabs .ChatTab .ChatRoomMultiFriendAvatar { width: 22px !important; height: 22px !important; margin: 0 !important; border: 0 !important; display: grid !important; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--dr-line) !important; overflow: hidden; }
+html.dr-chat-on .ChatTabs .ChatTab .ChatRoomMultiFriendAvatar img { position: static !important; width: 100% !important; height: 100% !important; min-width: 0; min-height: 0; margin: 0 !important; object-fit: cover; }
+html.dr-chat-on .ChatTabs .ChatTab .ChatRoomMultiFriendAvatar.With3Items img:first-child { grid-row: span 2; }
+html.dr-chat-on .ChatTabs .ChatTab .offline.avatarHolder { opacity: .5; }
+html.dr-chat-on .ChatTabs .ChatTab[data-dr-n]::after { content: attr(data-dr-n) !important; display: block !important; position: static !important; flex: none; width: auto !important; min-width: 17px; height: 17px !important; padding: 0 4px; box-sizing: border-box; background: var(--dr-accent) !important; color: var(--dr-accent-ink); font: 700 11px/17px var(--dr-label-font); text-align: center; pointer-events: none; }
+/* Steam's orange light for something new: the number says it already */
+html.dr-chat-on .ChatTabs .ChatTab :is(.UnreadGlow, .UnreadCircle, .BackgroundAnimation) { display: none !important; }
+html.dr-chat-on .chatRoomTextChannel .ChatUnreadMessageIndicator { background: transparent !important; box-shadow: none !important; }
+html.dr-chat-on .chatRoomTextChannel .ChatUnreadMessageIndicator .chatUnreadCircle { background: var(--dr-accent) !important; box-shadow: none !important; }
+html.dr-chat-on .ScrollToBottomButton.UnreadMessages > span { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
+html.dr-chat-on .ChatTabs .ChatTab .CloseButton { position: absolute !important; right: 5px; top: 9px; width: 22px !important; height: 22px !important; margin: 0 !important; padding: 6px !important; box-sizing: border-box; background: var(--dr-bg) !important; border: 1px solid var(--dr-line-strong); opacity: 0; z-index: 2; }
+html.dr-chat-on .ChatTabs .ChatTab:is(:hover, :focus-within) .CloseButton { opacity: 1; }
+html.dr-chat-on .ChatTabs .ChatTab .CloseButton svg { display: block; width: 100% !important; height: 100% !important; }
+
+.dr-side button, #dr-chat-new { font: inherit; border: 0; border-radius: 0; margin: 0; padding: 0; background: transparent; cursor: pointer; -webkit-app-region: no-drag; box-sizing: border-box; }
+.dr-side button:focus-visible, #dr-chat-new:focus-visible { outline: 2px solid var(--dr-accent); outline-offset: -2px; }
+#dr-chat-new { order: 2; flex: none; width: 40px; height: 39px; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--dr-line); color: var(--dr-muted); }
+#dr-chat-new:hover { color: var(--dr-text); background: var(--dr-raise); }
+
+/* the left side, one person: picture, name, what they play, buttons */
+#dr-chat { position: absolute; left: 0; top: 40px; width: var(--dr-side); box-sizing: border-box; background: var(--dr-bg); color: var(--dr-text); z-index: 2; }
+#dr-chat.one { bottom: 0; display: flex; flex-direction: column; border-right: 1px solid var(--dr-line-strong); overflow: hidden; }
+#dr-chat .por { position: relative; flex: 0 1 205px; min-height: 60px; overflow: hidden; background: var(--dr-panel); }
+#dr-chat .por img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#dr-chat .por.off img { filter: grayscale(1) brightness(.6); }
+#dr-chat .por::before, #dr-chat .por::after { content: ''; position: absolute; width: 22px; height: 22px; box-sizing: border-box; border: 3px solid #fff; mix-blend-mode: difference; pointer-events: none; }
+#dr-chat .por::before { left: 8px; top: 8px; border-right: 0; border-bottom: 0; }
+#dr-chat .por::after { right: 8px; bottom: 8px; border-left: 0; border-top: 0; }
+#dr-chat .who { flex: none; padding: 14px 14px 0; }
+#dr-chat h1 { margin: 0; font: 700 19px/24px "Motiva Sans", Arial, sans-serif; letter-spacing: 0; color: var(--dr-text); text-transform: none; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+#dr-chat .st { margin: 5px 0 0; display: flex; gap: 8px; align-items: flex-start; font: 400 11px/16px var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-dim); }
+#dr-chat .st::before { content: ''; flex: none; width: 8px; height: 8px; margin-top: 4px; background: var(--dr-dim); }
+#dr-chat .st.on { color: var(--dr-accent); }
+#dr-chat .st.on::before { background: var(--dr-accent); }
+#dr-chat .play { flex: none; margin: 14px 14px 0; border: 1px solid var(--dr-line-strong); background: var(--dr-panel); }
+#dr-chat .play img { display: block; width: 100%; aspect-ratio: 460 / 215; object-fit: cover; }
+#dr-chat .play img.dr-noimg { display: none; }
+#dr-chat .play p { margin: 0; padding: 8px 10px 0; font-size: 13px; line-height: 17px; color: var(--dr-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dr-chat .play p + p { padding-top: 1px; font-size: 12px; color: var(--dr-muted); }
+#dr-chat .play p:last-of-type { padding-bottom: 8px; }
+.dr-side button.fill { display: block; width: 100%; height: 32px; background: var(--dr-accent); color: var(--dr-accent-ink); font: 700 11px var(--dr-label-font); white-space: nowrap; }
+.dr-side button.line { display: block; width: 100%; height: 32px; border: 1px solid var(--dr-line-strong); color: var(--dr-text); font: 700 11px var(--dr-label-font); white-space: nowrap; }
+.dr-side .play button { border-width: 1px 0 0; }
+.dr-side button.fill:hover { background: var(--dr-text); }
+.dr-side button.line:hover { background: var(--dr-raise); }
+#dr-chat .acts { flex: none; display: flex; gap: 7px; margin-top: auto; padding: 12px 12px 12px 14px; }
+.dr-side button.ic { position: relative; flex: none; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--dr-line-strong); color: var(--dr-soft); clip-path: var(--dr-cut); }
+.dr-side button.ic::after { content: ''; position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; background: var(--dr-notch); }
+.dr-side button.ic:hover { background: var(--dr-raise); border-color: var(--dr-line-hover); color: var(--dr-text); }
+.dr-side button.ic.on { background: var(--dr-accent); border-color: var(--dr-accent); color: var(--dr-accent-ink); }
+html.dr-chat-on:not(.dr-chat-group) .inviteAnotherFriendButton { position: absolute !important; opacity: 0 !important; pointer-events: none !important; }
+html.dr-chat-on .ChatMessageEntryVoice.Inactive { position: absolute !important; opacity: 0 !important; pointer-events: none !important; }
+html.dr-chat-on:not(.dr-chat-group) .chatWindow > .chatHeader { display: none !important; }
+
+/* messages: who and when, then what they said, on a line; yours in the accent */
+html.dr-chat-on .chatHistoryScroll { display: flex !important; flex-direction: column; padding: 0 !important; background: var(--dr-bg) radial-gradient(#1F1F1F 1px, transparent 1px) 0 0 / 16px 16px !important; }
+html.dr-chat-on .chatHistory { margin: auto 0 0 !important; width: auto !important; padding: 20px 18px 26px !important; flex: none; background: transparent !important; }
+html.dr-chat-on .chatHistory .ChatMessageBlock { display: block !important; margin: 0 0 12px !important; padding: 0 0 0 14px !important; border: 0 !important; border-left: 2px solid var(--dr-line-strong) !important; background: transparent !important; }
+html.dr-chat-on .chatHistory .ChatMessageBlock:has(> .ChatSpeaker.isCurrentUser) { border-left-color: var(--dr-accent) !important; }
+html.dr-chat-on .chatHistory .ChatMessageBlock > .ChatSpeaker,
+html.dr-chat-on .chatHistory .ChatMessageBlock > .ChatSpeaker > .speaker { display: flex !important; align-items: center; gap: 10px; float: none !important; width: auto !important; height: auto !important; min-width: 0; margin: 0 !important; padding: 0 !important; background: transparent !important; }
+html.dr-chat-on .chatHistory .ChatSpeaker .speakerHoverArea { display: block !important; flex: 0 1 auto; min-width: 0; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; text-align: left; background: transparent !important; }
+html.dr-chat-on .chatHistory .ChatSpeaker :is(.speakerStatus, .rankIcon, .avatarStatus),
+html.dr-chat-on .chatHistory .ChatSpeaker .speakerHoverArea > :has(> .speakerAvatar) { display: none !important; }
+html.dr-chat-on .chatHistory .ChatSpeaker .speakerName { display: block !important; float: none !important; margin: 0 !important; padding: 0 !important; font: 700 11px/17px var(--dr-label-font) !important; text-transform: var(--dr-label-case) !important; letter-spacing: 0 !important; color: var(--dr-text) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.dr-chat-on .chatHistory .ChatSpeaker.isCurrentUser .speakerName { font-size: 0 !important; line-height: 0 !important; }
+html.dr-chat-on .chatHistory .ChatSpeaker.isCurrentUser .speakerName::after { display: block; content: var(--dr-you, "you"); font: 700 11px/17px var(--dr-label-font); color: var(--dr-accent); }
+html.dr-chat-on .chatHistory .ChatSpeaker .speakerTimeStamp { flex: none; float: none !important; margin: 0 !important; padding: 0 !important; }
+html.dr-chat-on .chatHistory :is(.speakerTimeStamp, .FriendChatTimeStamp) { font: 400 11px/17px var(--dr-label-font) !important; color: var(--dr-dim) !important; text-transform: none !important; letter-spacing: 0 !important; border: 0 !important; white-space: nowrap; opacity: 1 !important; }
+html.dr-chat-on .chatHistory .ChatMessageBlock > .msg { position: relative; margin: 0 !important; padding: 1px 0 2px !important; min-width: 0; width: auto !important; border: 0 !important; background: transparent !important; color: var(--dr-text) !important; line-height: 1.45 !important; }
+html.dr-chat-on .chatHistory .ChatMessageBlock > .msg .msgText { margin: 0 !important; padding: 0 !important; line-height: 1.45 !important; color: var(--dr-text) !important; overflow-wrap: anywhere; }
+/* the time of the later lines shows when you point at them */
+html.dr-chat-on .chatHistory .ChatMessageBlock > .msg > .FriendChatTimeStamp { position: absolute !important; right: 0 !important; left: auto !important; top: 0 !important; width: auto !important; margin: 0 !important; padding: 3px 0 3px 10px !important; background: var(--dr-bg) !important; opacity: 0 !important; pointer-events: none; }
+html.dr-chat-on .chatHistory .ChatMessageBlock > .msg:hover > .FriendChatTimeStamp { opacity: 1 !important; }
+html.dr-chat-on .chatHistory .msg.timeDivision { display: flex !important; align-items: center; gap: 10px; margin: 10px 0 14px !important; padding: 0 !important; font: 400 11px/16px var(--dr-label-font) !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; background: transparent !important; }
+html.dr-chat-on .chatHistory .msg.timeDivision :is(.preHorizDivider, .horizDivider) { flex: 1 !important; width: auto !important; height: 1px !important; margin: 0 !important; background: var(--dr-line) !important; border: 0 !important; }
+html.dr-chat-on .chatHistory .msg.timeDivision .preHorizDivider { order: -2; }
+html.dr-chat-on .chatHistory .msg.timeDivision .horizDivider { order: 2; }
+html.dr-chat-on .chatHistory .msg.timeDivision::before { content: '//'; order: -1; margin-right: -2px; }
+html.dr-chat-on .chatHistory .msg img:not(.emoticon, .avatar) { border-radius: 0 !important; }
+html.dr-chat-on .chatHistory .mention { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; padding: 1px 5px; font-weight: 600; }
+
+/* game invites */
+html.dr-chat-on .chatHistory .ChatMessageInvite { display: flex !important; align-items: stretch !important; margin: 0 0 12px !important; padding: 0 !important; min-height: 64px; border: 1px solid var(--dr-line-strong) !important; background: var(--dr-bg) !important; background-image: none !important; box-shadow: none !important; border-radius: 0 !important; overflow: hidden !important; }
+html.dr-chat-on .chatHistory .ChatMessageInvite .leftInviteContainer { position: relative; flex: none; width: 137px !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
+html.dr-chat-on .chatHistory .ChatMessageInvite .leftInviteContainer img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; object-fit: cover; box-shadow: none !important; }
+html.dr-chat-on .chatHistory .ChatMessageInvite :is(.productImageBlur, .noisePattern) { display: none !important; }
+html.dr-chat-on .chatHistory .ChatMessageInvite .rightInviteContainer { position: relative; flex: 1; min-width: 0; display: flex !important; flex-direction: row !important; align-items: stretch !important; margin: 0 !important; padding: 0 !important; background: transparent !important; }
+html.dr-chat-on .chatHistory .ChatMessageInvite .centerBlock { flex: 1; min-width: 0; display: flex !important; flex-direction: column; justify-content: center; gap: 3px; margin: 0 !important; padding: 10px 14px !important; }
+html.dr-chat-on .chatHistory .ChatMessageInvite .invitedTimeLabel { display: none !important; }
+html.dr-chat-on .chatHistory .ChatMessageInvite .productName { order: -1; letter-spacing: 0 !important; text-transform: none !important; font-size: 14px !important; line-height: 1.2 !important; font-weight: 600 !important; color: var(--dr-text) !important; margin: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.dr-chat-on .chatHistory .ChatMessageInvite .inviteLabel { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0 !important; font-size: 12px !important; line-height: 1.2 !important; color: var(--dr-muted) !important; margin: 0 !important; }
+html.dr-chat-on .chatHistory .ChatMessageInvite .acceptButtonsGroup { flex: none; display: flex !important; flex-direction: row !important; height: auto !important; min-width: 0 !important; align-items: stretch; margin: 0 !important; padding: 0 !important; }
+html.dr-chat-on .chatHistory .ChatMessageInvite button { align-self: stretch; height: auto !important; max-height: none !important; width: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 20px !important; border: 0 !important; border-radius: 0 !important; background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; font: 700 11px var(--dr-label-font) !important; text-transform: var(--dr-label-case); }
+html.dr-chat-on .chatHistory .ChatMessageInvite .closeButton { position: static !important; width: 32px !important; height: auto !important; margin: 0 !important; padding: 0 10px !important; box-sizing: border-box; display: flex !important; align-items: center; border-left: 1px solid var(--dr-line); opacity: 1 !important; background: transparent !important; }
+
+/* typing, and the way back down */
+html.dr-chat-on .FriendChatTypingNotification { left: 0 !important; right: 14px !important; width: auto !important; margin: 0 !important; padding: 6px 20px 10px 18px !important; background: var(--dr-bg) !important; color: var(--dr-dim) !important; text-transform: none !important; }
+
+/* what you write: a block like a terminal's, then Steam's buttons and SEND */
+html.dr-chat-on .chatEntry { padding: 0 !important; transition: none !important; min-height: 50px; height: auto !important; box-sizing: border-box; display: flex !important; align-items: stretch !important; background: var(--dr-bg) !important; border-top: 1px solid var(--dr-line-strong) !important; }
+html.dr-chat-on .chatEntry > .chatEntryControls { display: contents !important; }
+html.dr-chat-on .chatEntry .chatTextarea { field-sizing: content; max-height: 150px !important; order: 1; flex: 1 1 0 !important; min-width: 0; height: auto !important; min-height: 50px; margin: 0 !important; padding: 14px 12px 15px 34px !important; border: 0 !important; box-shadow: none !important; box-sizing: border-box; background: linear-gradient(var(--dr-accent), var(--dr-accent)) 18px 17px / 8px 16px no-repeat !important; color: var(--dr-text) !important; line-height: 21px !important; font-size: 15px; caret-color: var(--dr-accent); }
+html.dr-chat-on .chatEntry .chatTextarea::placeholder { color: var(--dr-dim); opacity: 1; }
+html.dr-chat-on .chatEntry > .chatEntryActionsContainer { align-self: flex-end !important; order: 2; display: flex !important; align-items: stretch; width: auto !important; max-height: none !important; height: auto !important; margin: 0 8px 0 0 !important; padding: 0 !important; }
+html.dr-chat-on .chatEntry .chatEntryActionsGroup { display: flex !important; width: auto !important; height: 50px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+html.dr-chat-on .chatEntry .chatEntryActionsGroup button,
+html.dr-chat-on .chatEntry .VoiceToggle { flex: none !important; width: 38px !important; min-width: 0 !important; height: 50px !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important; color: var(--dr-muted) !important; display: flex !important; align-items: center; justify-content: center; }
+html.dr-chat-on .chatEntry .chatEntryActionsGroup button:hover,
+html.dr-chat-on .chatEntry .VoiceToggle:hover { background: var(--dr-raise) !important; color: var(--dr-text) !important; }
+html.dr-chat-on .chatEntry .chatEntryActionsGroup button svg { width: 20px !important; height: 20px !important; fill: currentColor; }
+html.dr-chat-on .chatEntry .chatEntryActionsGroup .tool-tip-source { position: static !important; width: auto !important; height: auto !important; margin: 0 !important; display: flex; }
+html.dr-chat-on .chatEntry .NewEmoticonIndicator { display: none !important; }
+html.dr-chat-on .chatEntry .chatEntryControls > .chatSubmitButton,
+html.dr-chat-on .chatEntry .chatEntryControls > .chatSubmitButton:disabled { order: 3; flex: none; align-self: stretch !important; white-space: nowrap; width: auto !important; min-width: 82px !important; max-width: none !important; box-sizing: border-box !important; text-align: center; height: auto !important; min-height: 50px !important; max-height: none !important; margin: 0 !important; padding: 0 16px 0 20px !important; border: 0 !important; box-shadow: none !important; background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; opacity: 1 !important; clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px); }
+html.dr-chat-on .chatEntry .chatEntryControls > .chatSubmitButton:not(:disabled):hover { background: var(--dr-text) !important; }
+html.dr-chat-on .chatEntry .chatEntryControls > .chatSubmitButton::after { content: var(--dr-send, "SEND"); font: 700 11px var(--dr-label-font); }
+html.dr-chat-on .chatEntry .chatEntryControls > .chatSubmitButton svg { display: none !important; }
+/* a call with one person: the same three buttons in the message box, without Steam's green */
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive),
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive) :is(.buttonsContainer, .activeVoiceControls, .activeVoiceFlexBox, .activeVoiceButtons) { display: flex !important; align-items: center; width: auto !important; min-width: 0 !important; height: 50px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive),
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive) .buttonsContainer { position: static !important; flex: none !important; max-width: none !important; justify-content: flex-start; }
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive) { border-left: 1px solid var(--dr-line) !important; }
+html.dr-chat-on .chatEntry .activeVoiceButtons button { flex: none !important; display: flex !important; align-items: center; justify-content: center; width: 38px !important; min-width: 38px !important; max-width: none !important; height: 50px !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+html.dr-chat-on .chatEntry .activeVoiceButtons button:hover { background: var(--dr-raise) !important; }
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive) :is(.VoiceToggleIconCtn, .VoiceIconCtn) { position: static !important; display: flex !important; width: 20px !important; height: 20px !important; margin: 0 !important; padding: 0 !important; }
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive) svg { position: static !important; display: block; width: 20px !important; height: 20px !important; margin: 0 !important; filter: none !important; }
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive) svg * { fill: var(--dr-accent) !important; }
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive) button.disabled svg * { fill: var(--dr-dim) !important; }
+/* and the bar Steam puts above the messages for it */
+html.dr-chat-on .OneOnOneVoiceRoomControls { box-sizing: border-box; min-height: 44px; padding: 0 12px !important; margin: 0 !important; align-items: center !important; gap: 10px; background: var(--dr-panel) !important; border: 0 !important; border-bottom: 1px solid var(--dr-line-strong) !important; box-shadow: inset 0 2px 0 var(--dr-accent) !important; }
+html.dr-chat-on .OneOnOneVoiceRoomControls::before, html.dr-chat-on .OneOnOneVoiceRoomControls::after { display: none !important; }
+html.dr-chat-on .OneOnOneVoiceRoomControls .VoiceToggleIconCtn svg * { fill: var(--dr-muted) !important; }
+html.dr-chat-on .OneOnOneVoiceRoomControls .OneOnOneVoiceMembers { flex: 1 1 0 !important; min-width: 0; align-items: center !important; gap: 8px; background: transparent !important; }
+html.dr-chat-on .OneOnOneVoiceRoomControls button.inviteButton { flex: none; height: 28px !important; min-height: 0 !important; margin: 0 !important; padding: 0 14px !important; border: 0 !important; border-radius: 0 !important; background: var(--dr-accent) !important; background-image: none !important; box-shadow: none !important; color: var(--dr-accent-ink) !important; font: 700 11px/28px var(--dr-label-font) !important; text-transform: var(--dr-label-case); text-shadow: none !important; clip-path: var(--dr-cut); }
+html.dr-chat-on .OneOnOneVoiceRoomControls button.inviteButton:hover { background: var(--dr-text) !important; }
+html.dr-chat-on .OneOnOneVoiceRoomControls .friend { width: 30px !important; height: 30px !important; min-height: 0 !important; margin: 0 6px 0 0 !important; padding: 0 !important; box-sizing: border-box; flex: none; background: transparent !important; box-shadow: none !important; border: 1px solid var(--dr-line-strong) !important; }
+html.dr-chat-on .OneOnOneVoiceRoomControls .friend.speaking { border-color: var(--dr-accent) !important; }
+html.dr-chat-on .OneOnOneVoiceRoomControls .friend :is(.avatarHolder, img.avatar) { position: static !important; display: block; width: 28px !important; height: 28px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+html.dr-chat-on .OneOnOneVoiceRoomControls .friend :is(.avatarStatus, .labelHolder) { display: none !important; }
+html.dr-chat-on .OneOnOneVoiceRoomControls .OneOnOneVoiceStatusLabel { flex: 1 1 0; min-width: 0; height: auto !important; margin: 0 !important; padding: 0 !important; font-size: 12px !important; line-height: 16px !important; color: var(--dr-muted) !important; text-shadow: none !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+html.dr-chat-on .window_resize_grip { opacity: 0 !important; }

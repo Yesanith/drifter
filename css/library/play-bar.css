@@ -1,0 +1,170 @@
+/* Drifter - a game's page: the play bar. */
+
+/* the play bar: one flat card */
+.PlayBar,
+.PlayBar.Glassy,
+.PlayBar .InnerContainer.Panel {
+  background: var(--dr-panel) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+.PlayBar { border-top: 1px solid var(--dr-line); border-bottom: 1px solid var(--dr-line); }
+.AppDetailsMain > .PlayBar.Container { background: var(--dr-bg) !important; }
+
+.GameStat,
+.GameStat.Panel { background: transparent !important; border-left: 1px solid var(--dr-line); }
+
+.PlayButtonContainer,
+.PlayButtonContainer .PlayButton {
+  background: var(--dr-accent) !important;
+  background-image: none !important;
+  color: var(--dr-accent-ink) !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+.PlayButtonContainer .PlayButton { font-weight: 700 !important; }
+.PlayButtonContainer .PlayButton:hover { filter: brightness(1.1); }
+.PlayButton svg { fill: var(--dr-play-ink, var(--dr-accent-ink)) !important; }
+.PlayButtonContainer .StreamingSelector { background: rgba(0, 0, 0, .18) !important; border-left: 1px solid rgba(0, 0, 0, .25); }
+.PlayButtonContainer .StreamingSelector svg { fill: var(--dr-play-ink, var(--dr-accent-ink)) !important; }
+
+/* Stop and Cancel (the buttons with the cross) are not the call to action */
+.PlayButtonContainer:has(.SVGIcon_X_Line),
+.PlayButtonContainer:has(.SVGIcon_X_Line) .PlayButton { background: var(--dr-raise) !important; color: var(--dr-text) !important; }
+/* handed down as a variable: «:has(…) svg» makes the browser look at the whole window
+   again after every small change in it */
+.PlayButtonContainer:has(.SVGIcon_X_Line) { --dr-play-ink: var(--dr-text); }
+
+.DetailsProgressContainer { background: var(--dr-line) !important; }
+.DetailsProgressBar { background: var(--dr-accent) !important; }
+
+/* second live check: game page leftovers */
+
+.AppButtonsContainer .MenuButton {
+  background: transparent !important;
+  border: 1px solid var(--dr-line-strong);
+}
+.AppButtonsContainer .MenuButton:hover { background: var(--dr-raise) !important; }
+.AppButtonsContainer .MenuButton svg { fill: var(--dr-text) !important; }
+
+/* game page: the play bar as one strip of cells */
+.PlayBar .Row { align-items: stretch !important; }
+.PlayButton .ButtonText {
+  font-family: var(--dr-label-font) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  text-transform: var(--dr-label-case);
+  color: var(--dr-accent-ink) !important;
+}
+.PlayButton svg path,
+.PlayButton .playTriangle { fill: var(--dr-play-ink, var(--dr-accent-ink)) !important; }
+.PlayButtonContainer:has(.SVGIcon_X_Line) .ButtonText { color: var(--dr-text) !important; }
+
+.PlayBar .GameStat { margin: 0 !important; }
+.PlayBar .GameStatIcon { display: none !important; }
+.PlayBar .GameStatRight { padding-left: 0 !important; margin-left: 0 !important; }
+.PlayBarLabel {
+  font-family: var(--dr-label-font) !important;
+  font-size: 11px !important;
+  text-transform: var(--dr-label-case);
+  color: var(--dr-dim) !important;
+}
+.PlayBarDetailLabel { color: var(--dr-text) !important; font-size: 14px !important; font-weight: 600; }
+.PlayBarGameName { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 13px !important; }
+
+/* game page */
+/* every cell of the play bar alike, the Size one included */
+.PlayBar .GameStatsSection > * { padding: 0 20px !important; margin: 0 !important; }
+.PlayBar .GameStatsSection > * > svg,
+.PlayBar .GameStatsSection > * > div > svg:first-child { display: none !important; }
+
+/* a cell is the section's direct child; a .GameStat inside a tooltip wrapper
+   must not draw a second line */
+.PlayBar .GameStatsSection > * .GameStat { border-left: none !important; padding: 0 !important; }
+
+/* the size cell (the size-on-disk plugin): a cell like the others, no icon */
+.PlayBar [data-size-on-disk] > div:first-child:has(> svg) { display: none !important; }
+.PlayBar [data-size-on-disk] > div:last-child > div:first-child {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 11px !important;
+  color: var(--dr-dim) !important;
+}
+.PlayBar [data-size-on-disk] > div:last-child > div:last-child { color: var(--dr-text) !important; font-size: 14px !important; font-weight: 600; }
+.PlayBar [data-size-on-disk] { padding: 0 !important; margin: 0 !important; }
+/* it opens Properties → Installed Files: show that it can be clicked */
+.PlayBar [data-size-on-disk]:hover > div:last-child > div:last-child { color: var(--dr-accent) !important; }
+.PlayBar [data-size-on-disk]:hover > div:last-child > div:last-child::after { content: " →"; }
+
+/* LAYOUT - the play bar, built like the top row
+   [▶ PLAY][LAST PLAYED][PLAYTIME][STORE PAGE][DLC] …          [⚙][i][♥]
+   Cells of the bar's full height with one line on their right, as the
+   [01] STORE [02] LIBRARY tabs. 64 px in the page, 48 px when it sticks. */
+.MainPanel .PlayBar { --dr-bar: 64px; }
+.AppDetailsMain > .PlayBar.Container { --dr-bar: 48px; width: 100% !important; border: none !important; }
+.AppDetailsMain > .PlayBar.Container .PlayBar { --dr-bar: 48px; border-top: none; }
+.MainPanel .PlayBar .InnerContainer.Panel { padding: 0 !important; border: none !important; }
+.MainPanel .PlayBar .Row { height: var(--dr-bar) !important; }
+/* a line of text under the bar, such as a message about the game */
+.MainPanel .PlayBar .Row:not(:has(.PlayButtonContainer, .GameStatsSection)) {
+  height: auto !important; min-height: 32px !important; margin: 0 !important; padding: 0 20px !important;
+  align-items: center !important; border-top: 1px solid var(--dr-line); color: var(--dr-muted) !important; font-size: 13px !important;
+}
+.MainPanel .PlayBar .ActionSection { margin: 0 !important; height: auto !important; }
+.MainPanel .PlayBar .PlayButtonContainer,
+.MainPanel .PlayBar .PlayButtonContainer .PlayButton { height: var(--dr-bar) !important; min-width: 180px; min-height: 0; }
+.MainPanel .PlayBar .Row > div:has(> div > .GameStatsSection),
+.MainPanel .PlayBar .Row > div > div:has(> .GameStatsSection) { height: var(--dr-bar) !important; max-height: none !important; }
+.MainPanel .PlayBar .GameStatsSection > * {
+  height: var(--dr-bar); box-sizing: border-box;
+  display: flex !important; align-items: center !important;
+  border-left: none !important; border-right: 1px solid var(--dr-line) !important;
+}
+.MainPanel .PlayBar .GameStatsSection > :empty { display: none !important; }
+/* the cloud cell holds every state it can be in, one under the other, and shows one:
+   only that one takes room. The class of the shown state has no readable name; if
+   Steam renames it, the cell is as wide as its longest state. The states are named here
+   (.tool-tip-source): with * in their place, any change anywhere in the window made the
+   browser work out all of its styles again */
+.MainPanel .PlayBar .GameStatsSection > :has(> .tool-tip-source + .tool-tip-source) { display: grid !important; align-content: center; flex: none; }
+.MainPanel .PlayBar .GameStatsSection > :has(> .tool-tip-source > .JSJnzULAMjE-) > .tool-tip-source:not(:has(> .JSJnzULAMjE-)) { display: none !important; }
+/* whose copy it is (js/main/family.js): Steam's line about it becomes a cell */
+.MainPanel .PlayBar .Row[data-dr-family] { display: none !important; }
+.MainPanel .PlayBar .GameStatsSection > .dr-family { flex: none; flex-direction: column; align-items: flex-start !important; justify-content: center; }
+.dr-family .k { font-family: var(--dr-label-font); font-size: 11px; line-height: 16px; text-transform: var(--dr-label-case); color: var(--dr-dim); }
+.dr-family .v { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--dr-label-font); font-size: 14px; line-height: 18px; font-weight: 600; color: var(--dr-text); }
+.dr-family[role=button] { cursor: pointer; }
+.dr-family[role=button] .v::after { content: " ▾"; color: var(--dr-accent); }
+.dr-family[role=button]:is(:hover, :focus-visible) { background: var(--dr-raise); }
+.MainPanel .PlayBar .GameStatsSection .GameStat { align-items: center !important; }
+.MainPanel .PlayBar .GameStatsSection .GameStatRight { align-self: center; height: auto !important; }
+
+/* the buttons at the end: square cells of the same height, line on their left */
+.MainPanel .PlayBar .RightControls { height: auto !important; margin: 0 !important; padding: 0 !important; border-left: none; display: flex; align-items: stretch; }
+.MainPanel .PlayBar .AppButtonsContainer { gap: 0; align-items: stretch; height: var(--dr-bar); }
+.MainPanel .PlayBar .AppButtonsContainer > div { width: auto !important; height: var(--dr-bar) !important; }
+.MainPanel .PlayBar .AppButtonsContainer .MenuButton {
+  width: 52px !important; height: var(--dr-bar) !important;
+  margin: 0 !important; padding: 0 !important; box-sizing: border-box !important;
+  display: flex !important; align-items: center; justify-content: center;
+  border: none !important; border-left: 1px solid var(--dr-line) !important;
+}
+.MainPanel .PlayBar .AppButtonsContainer .MenuButton:hover { background: var(--dr-raise) !important; }
+.MainPanel .PlayBar .AppButtonsContainer .MenuButton > *,
+.MainPanel .PlayBar .AppButtonsContainer .MenuButton svg { display: block !important; flex: none; width: 16px !important; height: 16px !important; margin: 0 !important; }
+.MainPanel .PlayBar .AppButtonsContainer .MenuButton svg { color: var(--dr-muted) !important; fill: var(--dr-muted) !important; }
+.MainPanel .PlayBar .AppButtonsContainer .MenuButton:hover svg { color: var(--dr-text) !important; fill: var(--dr-text) !important; }
+
+/* the heart: an outline, filled lime once the game is a favourite. The favourite
+   class has no readable name; if Steam renames it, its own blue shows instead */
+.AppButtonsContainer svg[viewBox="0 0 1200 1200"] { overflow: visible; }
+.AppButtonsContainer svg[viewBox="0 0 1200 1200"] path { fill: transparent; stroke: var(--dr-muted); stroke-width: 90px; }
+.MainPanel .PlayBar .AppButtonsContainer .MenuButton.gLDZUI-y-C4- svg path { fill: var(--dr-accent) !important; stroke: var(--dr-accent) !important; }
+
+/* stuck to the top: the game's icon and name are the first cell */
+.AppDetailsMain > .PlayBar.Container .Row div:has(> .PlayBarGameName) {
+  height: 48px !important; width: auto !important; max-width: 360px;
+  padding: 0 20px 0 12px !important;
+  border-right: 1px solid var(--dr-line);
+}
+.AppDetailsMain > .PlayBar.Container .PlayBarGameName { color: var(--dr-text) !important; font-size: 12px !important; letter-spacing: .02em; }

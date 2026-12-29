@@ -1,0 +1,97 @@
+/* Drifter - the friends list. */
+
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  /* friends list and chat */
+  & body.fullheight #popup_target.popup_chat_frame,
+  & .chat_main,
+  & .friendsListContainer,
+  & .friendlist,
+  & .FriendsListContent,
+  & .friendListHeaderContainer,
+  & .friendListFooter,
+  & .friendlistListContainer,
+  & .chatRoomListContainer,
+  & .chatWindow,
+  & .chatDialogs,
+  & .chatEntry {
+    background: var(--dr-bg) !important;
+    background-image: none !important;
+  }
+  & .friendListHeaderContainer { border-bottom: 1px solid var(--dr-line); }
+
+  & .friendsListSectionTitle,
+  & .chatSectionTitle,
+  & .friendGroup .groupName {
+    color: var(--dr-dim) !important;
+    font-size: 11px !important;
+    background: transparent !important;
+  }
+
+  & .friend { border-radius: 0 !important; border-left: 3px solid transparent; }
+  & .friend:hover { background: var(--dr-raise) !important; }
+  & .richPresenceLabel { color: var(--dr-accent) !important; }
+
+  /* second live check */
+  & .title-area-highlight,
+  & .singleWindowFocusBar,
+  & .FriendListInsetShadowTop,
+  & .FriendListInsetShadowBottom { background: transparent !important; }
+
+  & .friendTab.socialListTab { background: transparent !important; color: var(--dr-muted) !important; }
+  & .friendTab.socialListTab.activeTab { background: var(--dr-raise) !important; color: var(--dr-text) !important; box-shadow: inset 0 -2px 0 var(--dr-accent); }
+  & .friendGroup { background-image: none !important; }
+  & .ChatRoomGroupAvatar { background: var(--dr-raise) !important; }
+
+  /* Drifter look: friends list, settings, dialogs */
+  /* friends list: user card */
+  & .currentUserContainer .statusHeaderGlow { display: none !important; }
+  & .currentUserContainer { border-bottom: 1px solid var(--dr-line); }
+  & .currentUserContainer .playerName { color: var(--dr-text) !important; font-weight: 600; }
+  & .currentUserContainer .richPresenceLabel {
+    font-family: var(--dr-label-font);
+    font-size: 11px !important;
+    text-transform: var(--dr-label-case);
+  }
+  & .currentUserContainer.offline .richPresenceLabel { color: var(--dr-dim) !important; }
+  & .quickAccessFriendsMessage { color: var(--dr-faint) !important; border: 1px dashed var(--dr-line-strong); }
+
+  /* tabs and search */
+  & .socialTabContainer { border-bottom: 1px solid var(--dr-line); }
+  & .friendTab .tabLabel { font-family: var(--dr-label-font); font-size: 12px !important; text-transform: var(--dr-label-case); }
+  & .TabSearchButton input,
+  & .friendSearchInput { font-family: var(--dr-label-font) !important; font-size: 12px !important; }
+  & .addFriendButton svg path { fill: var(--dr-muted) !important; }
+  & .addFriendButton { border: 1px solid var(--dr-line-strong); }
+
+  /* groups and rows */
+  & .friendGroup .groupName,
+  & .groupHeaderContainer,
+  & .groupHeaderContainer .groupName { font-family: var(--dr-label-font) !important; font-size: 11px !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
+  & .friendGroup .groupCount { color: var(--dr-faint) !important; font-family: var(--dr-label-font); }
+  & .friend.offline .avatarHolder img.avatar { opacity: .45; }
+  & .friend.ingame .richPresenceLabel { color: var(--dr-accent) !important; font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); }
+  & .friend.online .richPresenceLabel,
+  & .friend.offline .richPresenceLabel { color: var(--dr-dim) !important; font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); }
+  & .friend:hover { box-shadow: inset 3px 0 0 var(--dr-accent); }
+  & .friendlistListContainer .friend::before { display: none !important; }
+  & .friendListFooter { border-top: 1px solid var(--dr-line); }
+
+  /* group chats */
+  & .groupChatSectionTitle { font-family: var(--dr-label-font) !important; font-size: 11px !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
+  & .createChatRoomButton { background: transparent !important; border: 1px solid var(--dr-line-strong); }
+  & .ChatRoomListGroupItem:hover { background: var(--dr-raise) !important; }
+
+  /* More windows: friends, chat, settings, dialogs, other windows */
+  /* friends: names white, status in the light beside the avatar */
+  & .friend .playerName,
+  & .friend.ingame .playerName,
+  & .labelHolder.ingame .playerName { color: var(--dr-text) !important; }
+  & .friend.offline .playerName { color: var(--dr-dim) !important; }
+  & .avatarHolder .avatarStatus { background: var(--dr-line-hover) !important; }
+  & .avatarHolder.online .avatarStatus,
+  & .friend.online .avatarStatus { background: var(--dr-soft) !important; }
+  & .avatarHolder.ingame .avatarStatus,
+  & .friend.ingame .avatarStatus { background: var(--dr-accent) !important; }
+  & .groupName .groupCount,
+  & .groupHeaderContainer .groupCount { color: var(--dr-faint) !important; }
+}

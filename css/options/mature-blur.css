@@ -1,4 +1,4 @@
-/* switch «Blur mature images»: pages of games tagged as mature (js/drifter.js);
+/* switch «Blur mature images»: pages of games tagged as mature (js/store.js);
    the media is clear while pointed at */
 html.dr-mature body.app :is(#game_highlights, .gamehighlight_desktopcarousel):not(:hover) :is(img, video) { filter: blur(18px) !important; }
 html.dr-mature body.app :is(#game_highlights, .gamehighlight_desktopcarousel) :is(img, video) { transition: filter .2s; }

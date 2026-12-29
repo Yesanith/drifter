@@ -159,7 +159,7 @@ html.dr-bpm-view body {
   & .Loading { background: var(--dr-panel) !important; }
 }
 
-/* The Steam menu and Quick Access (views dressed by js/drifter.js). Their own
+/* The Steam menu and Quick Access (views dressed by js/main/big-picture.js). Their own
    class names are unknown to the theme, so the rules are general: dark panels,
    square corners, the accent on what is selected or focused. */
 html.dr-bpm-view body {

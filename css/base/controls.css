@@ -1,0 +1,123 @@
+/* Drifter - buttons, fields, switches, ticks, sliders, progress bars. */
+
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  /* buttons */
+  & .DialogButton {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border: 1px solid var(--dr-line-strong) !important;
+    color: var(--dr-text) !important;
+  }
+  & .DialogButton:hover:not(:disabled):not(.Disabled) { background: var(--dr-raise) !important; border-color: var(--dr-line-hover) !important; }
+  & .DialogButton.Primary {
+    background: var(--dr-accent) !important;
+    border-color: var(--dr-accent) !important;
+    color: var(--dr-accent-ink) !important;
+    font-weight: 700;
+  }
+  & .DialogButton.Primary:hover:not(:disabled):not(.Disabled) { background: var(--dr-accent) !important; filter: brightness(1.1); }
+  & .DialogButton:disabled,
+  & .DialogButton.Disabled { opacity: .45; }
+
+  /* fields */
+  & .DialogInput,
+  & .DialogTextInputBase,
+  & .DialogDropDown,
+  & .DialogInput_Wrapper.Panel {
+    background: var(--dr-bg) !important;
+    border: 1px solid var(--dr-line-strong) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--dr-text) !important;
+  }
+  & .DialogInput:focus,
+  & .DialogInput:focus-within,
+  & .DialogTextInputBase:focus { border-color: var(--dr-accent) !important; outline: none !important; }
+  & .DialogDropDown_Arrow svg { fill: var(--dr-muted) !important; }
+
+  /* toggles, checkboxes, radios, sliders */
+  & body.DesktopUI .ToggleRail::before { border-radius: 0 !important; }
+  & body.DesktopUI .ToggleRail { border-radius: 0 !important; }
+  & body.DesktopUI .ToggleSwitch { border-radius: 0 !important; }
+  & body.DesktopUI .Toggle > .ToggleRail.Highlight,
+  & body.DesktopUI .Toggle > .ToggleRail.Highlight::before { background: var(--dr-accent) !important; }
+  & body.DesktopUI .Toggle > .ToggleRail.Highlight ~ .ToggleSwitch.On { background: var(--dr-accent-ink) !important; }
+  & body.DesktopUI .SliderTrack::before { border-radius: 0 !important; }
+  & body.DesktopUI .Shared_Radio_Group { border-radius: 0 !important; border: 1px solid var(--dr-line); background: transparent !important; }
+  & body.DesktopUI .Shared_Radio_Group .RadioButton { border-radius: 0 !important; }
+  & body.DesktopUI .Shared_Radio_Group .RadioButton.Active,
+  & body.DesktopUI .Shared_Radio_Group .RadioButton.Active:hover { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
+
+  & .DialogDropDown_CurrentDisplay { font-family: var(--dr-label-font); font-size: 12px; }
+
+  /* ─── switches (Settings and dialogs): square, lime when on.
+     Drawn on .Toggle itself; Steam's rail changes shape when on, so it is hidden. ─── */
+  & .Toggle,
+  & .Toggle .ToggleSwitch,
+  & .Toggle .ToggleRail { border-radius: 0 !important; }
+  & .Toggle {
+    background: transparent !important;
+    box-shadow: inset 0 0 0 1px var(--dr-line-hover) !important;
+  }
+  & .Toggle.On { background: var(--dr-accent) !important; box-shadow: inset 0 0 0 1px var(--dr-accent) !important; }
+  & .Toggle .ToggleRail,
+  & .Toggle .ToggleRail::before { opacity: 0 !important; }
+  & .Toggle .ToggleSwitch {
+    background: var(--dr-dim) !important;
+    box-shadow: none !important;
+    transform: scale(.64);
+  }
+  & .Toggle.On .ToggleSwitch { background: var(--dr-accent-ink) !important; transform: translate(16px) scale(.64); }
+  & .Toggle.Disabled { opacity: .45; }
+
+  /* settings: sliders */
+  & .SliderTrack { background: var(--dr-line-strong) !important; border-radius: 0 !important; }
+  & .SliderTrack::before { background: var(--dr-accent) !important; border-radius: 0 !important; }
+  & .SliderHandle {
+    background: var(--dr-text) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: scale(.75);
+  }
+  & .SliderNotchLabel { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 10px !important; color: var(--dr-dim) !important; }
+
+  /* settings: segmented choices (Voice → transmission type …) */
+  & .RadioButton:not(.Active):not(.Selected) { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line) !important; }
+  & .RadioButton.Active,
+  & .RadioButton.Selected { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
+  & input[type=radio],
+  & input[type=checkbox] { accent-color: var(--dr-accent); }
+
+  /* checkboxes in every window */
+  & .DialogCheckbox { position: relative; border-radius: 0 !important; border-color: transparent !important; background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line-hover) !important; }
+  & .DialogCheckbox_Container:hover .DialogCheckbox:not(.Active, .Disabled),
+  & .DialogCheckbox:hover:not(.Active, .Disabled) { background: var(--dr-raise) !important; box-shadow: inset 0 0 0 1px var(--dr-muted) !important; }
+  & .DialogCheckbox.Active { background: var(--dr-accent) padding-box !important; box-shadow: none !important; }
+  & .DialogCheckbox_Container:focus-visible .DialogCheckbox { outline: 1px solid var(--dr-accent); outline-offset: 2px; }
+  /* the tick: Steam draws a line with a blue gradient; this one is a flat shape */
+  & .DialogCheckbox > svg { visibility: hidden; }
+  & .DialogCheckbox.Active::after { content: ""; position: absolute; inset: 0; background: var(--dr-accent-ink); clip-path: polygon(26.6% 41.4%, 42% 56.8%, 73.4% 25.4%, 82.6% 34.6%, 42% 75.2%, 17.4% 50.6%); }
+  /* its round sister: a ring, with a dot when chosen */
+  & .DialogRoundCheckboxField_Control { background: transparent !important; }
+  & .DialogRoundCheckboxField_OuterCircle { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line-hover) !important; }
+  & .DialogRoundCheckboxField_Container:hover .DialogRoundCheckboxField_OuterCircle { box-shadow: inset 0 0 0 1px var(--dr-muted) !important; }
+  & .DialogRoundCheckboxField_Control.Active .DialogRoundCheckboxField_OuterCircle { box-shadow: inset 0 0 0 1px var(--dr-accent) !important; }
+  & .DialogRoundCheckboxField_InnerCircle { background: var(--dr-accent) !important; box-shadow: none !important; }
+
+  /* Every progress bar in the client is one component; its fill is a pseudo-element
+     coloured by these two variables (achievements, downloads, verifying files). */
+  & body,
+  & [style*="--percent"] {
+    --color-progress-bar-foreground: var(--dr-accent) !important;
+    --color-progress-bar-background: var(--dr-line-strong) !important;
+  }
+
+  /* radio pips (Game Recording modes …) */
+  & .Pip { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line-hover) !important; border-radius: 0 !important; }
+  & .Pip.ActivePip { background: var(--dr-accent) !important; box-shadow: none !important; }
+  & .ProgressBar {
+    --color-progress-bar-foreground: var(--dr-accent) !important;
+    --color-progress-bar-background: var(--dr-line-strong) !important;
+  }
+}

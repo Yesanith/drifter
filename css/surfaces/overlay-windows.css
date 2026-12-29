@@ -1,0 +1,102 @@
+/* Drifter - the in-game overlay: tool windows, pinned ones, the timeline. */
+
+/* the recording timeline lies over the whole screen: clear, and only while its tile is on */
+html[data-dr-ov=line] {
+  & body, & #popup_target, & .PopupFullWindow { background: transparent !important; }
+  &:not([data-dr-show]) .PopupFullWindow { visibility: hidden !important; }
+}
+
+/* a question, such as leaving the game: an edge, as it lies on other windows */
+html[data-dr-ov=ask] body.ModalDialogBody::after { content: ''; position: fixed; inset: 0; z-index: 9; pointer-events: none; border: 1px solid var(--dr-line-strong); }
+
+html[data-dr-ov=tool] {
+  & body.ModalDialogBody.ModalDialogBody, & body.ModalDialogBody > #popup_target { background: transparent !important; }
+
+  /* a panel with a thin edge, lime while it is the one in use */
+  & .PopupFullWindow { background: var(--dr-bg) !important; box-sizing: border-box; border: 1px solid var(--dr-line-strong); }
+  & .PopupFullWindow:not(.FitToContent) { height: 100% !important; padding-bottom: 0 !important; }
+  & .WindowFocus .PopupFullWindow { border-color: var(--dr-accent); }
+  & .FocusBar { display: none !important; }
+
+  /* one title bar for all of them: name, then Steam's own buttons */
+  & .PopupFullWindow > .WindowControls { position: relative !important; flex: none; height: 36px !important; border-bottom: 1px solid var(--dr-line); box-sizing: border-box; z-index: 3; }
+  & .PopupFullWindow > .WindowControls .TitleBar { height: 35px !important; padding: 0; display: flex; align-items: stretch; }
+  & .TitleBar .title-area-highlight { display: none; }
+  & .TitleBar[data-dr-title]::before {
+    content: attr(data-dr-title); align-self: center; min-width: 0; margin-inline-start: 14px; pointer-events: none;
+    font: 400 12px/1 var(--dr-label-font); text-transform: var(--dr-label-case); letter-spacing: .03em; color: var(--dr-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  & .WindowFocus .TitleBar[data-dr-title]::before { color: var(--dr-accent); }
+  & .TitleBar[data-dr-title] .title-area-children { flex: 1; }
+  & .TitleBar[data-dr-title] .title-bar-actions { height: 35px !important; margin: 0 !important; padding: 0 !important; gap: 0; }
+  & .TitleBar[data-dr-title] .title-area-icon { width: 35px !important; height: 35px !important; margin: 0 !important; border-inline-start: 1px solid var(--dr-line); color: var(--dr-muted); background: transparent; opacity: 1; }
+  & .TitleBar[data-dr-title] .title-area-icon-inner { width: 100%; height: 100%; display: grid; place-items: center; }
+  & .TitleBar[data-dr-title] .title-area-icon:hover { background: var(--dr-raise) !important; color: var(--dr-text); }
+  & .TitleBar[data-dr-title] .title-area-icon svg { color: inherit; }
+  & .TitleBar[data-dr-title] .PinWindowButton.Pinned { background: var(--dr-accent) !important; color: var(--dr-accent-ink); }
+  & .TitleBar[data-dr-title] .PinWindowButton.Pinned svg { color: var(--dr-accent-ink); fill: currentColor; }
+
+  /* game overview */
+  /* its own heading, which the title bar already says */
+  & .PopupFullWindow.GameOverview > div:not(.WindowControls, .FullModalOverlay, .window_resize_grip, [data-rfd-droppable-id]) { display: none; }
+  & .PopupFullWindow > .GameOverview { background: transparent !important; padding: 0 !important; }
+  & .GameOverviewSection { margin: 0 !important; padding: 12px 14px 14px; border: 0; border-bottom: 1px solid var(--dr-line); background: transparent !important; }
+  & .GameOverviewSection:hover .DragHandle { visibility: visible; }
+  & .GameOverviewSectionHeader { padding: 0 0 8px !important; margin: 0 !important; background: transparent !important; border: 0 !important; align-items: center; color: var(--dr-muted); }
+  & .GameOverviewSectionTitle, & .GameOverviewSectionTitle > div { font: 400 12px/1.3 var(--dr-label-font) !important; text-transform: var(--dr-label-case) !important; letter-spacing: .02em !important; color: var(--dr-muted) !important; }
+  & .GameOverviewSectionHeader.Clickable:hover * { color: var(--dr-accent) !important; }
+  & .GameOverviewSectionTitle { display: flex; align-items: center; gap: 8px; }
+  & .GameOverviewSectionHeader svg { margin: 0 !important; padding: 0 !important; width: 14px; height: 14px; color: var(--dr-dim); }
+  & .GameOverviewSectionChildren { background: transparent !important; padding: 0 !important; margin: 0 !important; border: 0 !important; }
+  & .GuideListItem, & .RecentNewsItem { background: transparent !important; padding: 8px 0 !important; margin: 0 !important; border-top: 1px solid var(--dr-row); }
+  & :is(.GuideListItem, .RecentNewsItem):first-child { border-top: 0; padding-top: 0 !important; }
+  & .GuideTitle, & .EventDetailTitle { color: var(--dr-text) !important; font-size: 14px; }
+  & :is(.GuideListItem, .RecentNewsItem):hover :is(.GuideTitle, .EventDetailTitle) { color: var(--dr-accent) !important; }
+  & .PostedTime, & .UnlockTime { font: 400 11px/1.4 var(--dr-label-font) !important; text-transform: var(--dr-label-case) !important; color: var(--dr-dim) !important; }
+
+  /* clock and timer */
+  & .OverlayClock { width: 302px !important; height: auto !important; padding: 0 !important; background: transparent !important; }
+  & .OverlayClock .Tabs { padding: 0 !important; margin: 0 !important; border-bottom: 1px solid var(--dr-line); }
+  & .OverlayClock .TabHeader { display: flex; width: 100%; margin: 0 !important; padding: 0 !important; gap: 0; border: 0 !important; background: transparent !important; }
+  & .OverlayClock .TabHeader .RadioButton {
+    flex: 1; height: 36px !important; padding: 0 !important; margin: 0 !important; display: grid; place-items: center; background: transparent !important; border: 0 !important; text-shadow: none !important; box-shadow: none !important;
+    font: 400 12px/1 var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-muted) !important;
+  }
+  & .OverlayClock .TabHeader .RadioButton + .RadioButton { border-inline-start: 1px solid var(--dr-line) !important; }
+  & .OverlayClock .TabHeader .RadioButton.Active { color: var(--dr-accent) !important; box-shadow: inset 0 -2px var(--dr-accent) !important; }
+  & .OverlayClock :is(.TabClock, .TabTimer) { padding: 12px 14px 14px; box-sizing: border-box; }
+  & .OverlayClock :is(.CurrentTime, .TimePart, .Colon, .Remaining), & .OverlayClock .TabTimer input { font-family: var(--dr-mono) !important; font-weight: 800 !important; letter-spacing: -.04em; color: var(--dr-text); }
+  & .OverlayClock .ControlButtons .Button, & .OverlayClock .ControlButtons button { border: 1px solid var(--dr-line-strong) !important; background: transparent !important; color: var(--dr-text) !important; }
+  & .OverlayClock .ControlButtons .StartStop { background: var(--dr-accent) !important; border-color: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
+  & .OverlayClock .ControlButtons .StartStop * { color: var(--dr-accent-ink) !important; }
+  & .OverlayClock .ControlButtons .Active:not(.StartStop) { border-color: var(--dr-accent) !important; color: var(--dr-accent) !important; }
+
+  /* achievements */
+  & .Achievements .Background { background-color: var(--dr-bg) !important; }
+  & .Achievements .Background.Columns { background-color: var(--dr-line) !important; height: 8px !important; }
+  & .Achievements > .MinHeight > div > .Box:first-child > div > div { background: transparent !important; border-bottom: 1px solid var(--dr-line); padding: 14px 16px 16px !important; }
+  & .Achievements > .MinHeight > div > .Box:first-child h1 { display: none; }
+  & .Achievements > .MinHeight > div > .Box:first-child span { font: 700 15px/1.3 var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-text); }
+  & .Achievements [role=switch] > :first-child { background: var(--dr-line-strong) !important; }
+  & .Achievements [role=switch][aria-checked=true] > :first-child { background: var(--dr-accent) !important; }
+  & .Achievements [role=switch][aria-checked=true] > :last-child { background: var(--dr-accent-ink) !important; }
+  & .Achievements .Separator { background: var(--dr-line) !important; }
+
+  /* notes */
+  & .GameNotes > .NotesPagedSettings { flex: 1; height: auto !important; min-height: 0; }
+  & .GameNotes .PagedSettingsDialog_PageListColumn { background: var(--dr-bg) !important; border-inline-end: 1px solid var(--dr-line); }
+  & .GameNotes .PagedSettingsDialog_Title { font: 400 12px/1.3 var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-muted); }
+  & .GameNotes :is(.PagedSettingDialog_ContentColumn, .PagedSettingsDialog_PageContent, .EditorInput) { background: var(--dr-bg) !important; border: 0 !important; box-shadow: none !important; }
+  & .GameNotes .Toolbar { border-bottom: 1px solid var(--dr-line); }
+  & .GameNotes :is(.HidePageListButton, .ReturnToPageListButton) { background: transparent !important; color: var(--dr-muted); }
+
+  /* pinned, while playing: only the content, over the game */
+  &[data-dr-pinned] {
+    & .PopupFullWindow { background: rgb(10 10 10 / .55) !important; border-color: rgb(255 255 255 / .16); text-shadow: 0 1px 2px #000; }
+    & .PopupFullWindow > .WindowControls { border-color: transparent; }
+    & :is(.PagedSettingDialog_ContentColumn, .PagedSettingsDialog_PageContent, .EditorInput, .DialogContent, .PagedSettingsDialog_PageListColumn), & .Background:not(.Columns) { background: transparent !important; }
+    & .window_resize_grip { display: none; }
+  }
+
+  & .window_resize_grip { position: absolute; right: 2px; bottom: 2px; z-index: 4; color: var(--dr-faint); }
+}

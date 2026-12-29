@@ -67,7 +67,6 @@ It also has matching styles for these Millennium plugins: **HLTB for Steam**, **
 
 - New designs for store game pages and store search
 - Another pass over Big Picture
-- The in-game overlay
 - The sign-in window
 
 ## Help and feedback

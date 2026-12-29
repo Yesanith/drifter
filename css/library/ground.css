@@ -1,0 +1,57 @@
+/* Drifter - the main window: black behind everything. */
+/* ground */
+
+/* the window itself is black; the frames Steam paints inside it step aside,
+   so nothing covers the game art on a game page */
+body.DesktopUI,
+#popup_target,
+.OuterFrame,
+.TopBar,
+.TitleBar,
+.SuperNavBar,
+.LeftListSizableContainer,
+.BottomBarContainer,
+.URLBarReplacement {
+  background: var(--dr-bg) !important;
+  background-image: none !important;
+}
+
+.FocusNavigationRoot,
+.ContentFrame,
+.LocalContentContainer,
+.Library,
+.LeftListSizableContainer .Container,
+.MainPanel,
+.AppDetailsTransitionGroup,
+.LibraryHome,
+.LibraryHome .Container.Panel,
+.Showcase,
+.ShowcaseOuter,
+.Body.ScrollContainer.Glassy,
+.Body.ScrollContainer .InnerContainer.Panel {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* the box around the library home has a class name Millennium does not know: found by its place */
+.AppDetailsTransitionGroup > * > :has(> .InnerContainer > .LibraryHome) { background: transparent !important; }
+
+/* the library's pages scroll without a visible bar */
+.MainPanel ::-webkit-scrollbar { display: none !important; }
+
+.StickyHeaderShadow,
+.LibraryItemBoxShine,
+.TitleBar .title-area-highlight { display: none !important; }
+
+/* found still in Steam's colours by the first live check */
+.Wrapper.ForceOpaqueBackground,
+.GameListHomeAndSearch,
+.SearchBar > .MenuHeader { background: var(--dr-bg) !important; }
+
+/* Millennium's own settings */
+
+.MillenniumSettings.PagedSettingsDialog,
+.MillenniumSettings .PagedSettingsDialog_PageContent,
+.MillenniumSettings .PagedSettingsDialog_PageListColumn,
+.MillenniumSettings .PagedSettingDialog_ContentColumn { background: var(--dr-bg) !important; }
+.MillenniumSettings .PagedSettingsDialog_PageListItem.Active { background: var(--dr-raise) !important; box-shadow: inset 3px 0 0 var(--dr-accent); }

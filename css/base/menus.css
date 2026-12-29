@@ -1,0 +1,97 @@
+/* Drifter - menus, tooltips, the bell and account menus. */
+
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  /* menus: their own windows (ContextMenuPopupBody) and in-window ones */
+  & body.ContextMenuPopupBody,
+  & body.ContextMenuPopupBody #popup_target { background: transparent; }
+
+  & body.ContextMenuPopupBody .contextMenu { background: var(--dr-panel) !important; border-radius: 0 !important; }
+
+  & body.ContextMenuPopupBody .contextMenuContents,
+  & body.ContextMenuPopupBody .MenuPopup,
+  & body.DesktopUI .contextMenuContents {
+    background: var(--dr-panel) !important;
+    border: 1px solid var(--dr-line-strong) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .6) !important;
+    padding: 4px 0 !important;
+  }
+
+  & body.ContextMenuPopupBody .contextMenuItem,
+  & body.ContextMenuPopupBody .MenuItem.Item,
+  & body.DesktopUI .contextMenuItem {
+    color: var(--dr-text) !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border-left: 3px solid transparent;
+  }
+
+  & body.ContextMenuPopupBody .contextMenuItem:hover,
+  & body.ContextMenuPopupBody .MenuItem.Item:hover,
+  & body.ContextMenuPopupBody .MenuItem.Item.Focus,
+  & body.DesktopUI .contextMenuItem:hover,
+  & .contextMenuItem.active,
+  & .contextMenuItem.Focused {
+    background: var(--dr-raise) !important;
+    border-left-color: var(--dr-accent);
+    color: #FFFFFF !important;
+  }
+
+  /* Steam draws a separator as a top border on the row below it */
+  & body.ContextMenuPopupBody .MenuItem.Separator,
+  & body.DesktopUI .ContextMenuSeparator + .contextMenuItem { border-top-color: var(--dr-line) !important; }
+
+  & body.DesktopUI .contextMenuItem.Play,
+  & body.DesktopUI .contextMenuItem.Play:hover { color: var(--dr-accent) !important; font-weight: 600; }
+
+  /* tooltips */
+  & .TextToolTip {
+    background: var(--dr-text) !important;
+    color: var(--dr-bg) !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* account menu: the account name is not a blue link */
+  & .AccountMenu a,
+  & body.ContextMenuPopupBody a { color: var(--dr-accent) !important; }
+
+  /* LAYOUT - Popups board: bell menu, account menu */
+  & .NotificationsMenu { width: 380px !important; max-width: 380px !important; padding: 0 !important; }
+  & .NotificationHeader {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px !important;
+    border-bottom: 1px solid var(--dr-line);
+  }
+  & .AllNotificationsTitle {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-size: 11px !important;
+    color: var(--dr-muted) !important;
+  }
+  & .AllNotificationsButton {
+    background: transparent !important;
+    border: none !important;
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-size: 11px !important;
+    color: var(--dr-muted) !important;
+    padding: 0 !important;
+  }
+  & .AllNotificationsButton:hover { color: var(--dr-text) !important; }
+  & .AllNotificationsButton::after { content: " →"; }
+  & .NotificationMenuItem {
+    border-bottom: 1px solid var(--dr-row);
+    padding: 12px 14px !important;
+    border-left: 3px solid transparent;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+  & .NotificationMenuItem:first-child { border-left-color: var(--dr-accent); background: var(--dr-raise) !important; }
+  & .NotificationMenuItem:hover { background: var(--dr-raise) !important; }
+  & .AccountMenu .AccountName,
+  & .LogoutButton .AccountName { color: var(--dr-accent) !important; }
+}

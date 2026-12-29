@@ -1,0 +1,160 @@
+/* Drifter - the game list on the left, Small Mode's included. */
+
+/* game list */
+
+.LeftListSizableContainer > .Container { border-right: 1px solid var(--dr-line); }
+.LibraryWindowDivider.Sizable::before { background: var(--dr-line) !important; }
+
+.HomeBox .Bar {
+  background: transparent !important;
+  border-bottom: 1px solid var(--dr-line);
+  color: var(--dr-muted) !important;
+}
+.HomeBox .Bar:hover { background: var(--dr-raise) !important; color: var(--dr-text) !important; }
+.HomeBox .Bar.Selected { background: var(--dr-raise) !important; color: #FFFFFF !important; box-shadow: inset 3px 0 0 var(--dr-accent); }
+
+.SearchInput .DialogInput {
+  background: var(--dr-bg) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--dr-line) !important;
+  box-shadow: none !important;
+  color: var(--dr-text) !important;
+}
+.SearchInput .DialogInput:focus { border-bottom-color: var(--dr-accent) !important; }
+.SearchInput input::placeholder { color: var(--dr-dim) !important; }
+
+.AdvancedSearchButton,
+.AdvancedSearchContainer {
+  background: transparent !important;
+  border: none !important;
+  border-left: 1px solid var(--dr-line) !important;
+}
+.AdvancedSearchContainer:hover { background: var(--dr-raise) !important; }
+
+.AdvancedSearchPane {
+  background: var(--dr-panel) !important;
+  border: 1px solid var(--dr-line-strong) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .6) !important;
+}
+.AdvancedSearchPane .FilterStoreTag { background: transparent !important; border: 1px solid var(--dr-line-strong); }
+
+/* rows: the list reuses its rows, so only flat, cheap rules here */
+.ReactVirtualized__Grid__innerScrollContainer > .Panel { background: transparent !important; }
+.ReactVirtualized__Grid__innerScrollContainer > .Panel:hover { background: var(--dr-panel) !important; }
+.ReactVirtualized__Grid__innerScrollContainer .Selected {
+  background: var(--dr-raise) !important;
+  box-shadow: inset 3px 0 0 var(--dr-accent) !important;
+  color: #FFFFFF !important;
+}
+
+/* game list */
+.HomeBox .Bar .Label {
+  font-family: var(--dr-label-font) !important;
+  font-size: 12px !important;
+  text-transform: var(--dr-label-case);
+}
+.SearchBar .MenuHeader {
+  font-family: var(--dr-label-font) !important;
+  font-size: 11px !important;
+  text-transform: var(--dr-label-case);
+  border: 1px solid var(--dr-line) !important;
+}
+.SearchInput .DialogInput,
+.SearchInput input { font-family: var(--dr-label-font) !important; font-size: 12px !important; }
+
+.SectionHeaderContent .SectionName {
+  font-family: var(--dr-label-font) !important;
+  font-size: 11px !important;
+  text-transform: var(--dr-label-case);
+  color: var(--dr-dim) !important;
+}
+.SectionHeaderContent .SectionCount { font-family: var(--dr-label-font) !important; color: var(--dr-faint) !important; }
+.SectionHeaderContent .SectionRule { height: 1px !important; background: var(--dr-line) !important; border: none !important; align-self: center; }
+.CollapseIconParent svg { fill: var(--dr-faint) !important; color: var(--dr-faint) !important; }
+
+.GameListEntryContainer .GameListEntryName { font-size: 13px; }
+.Container.Installed .GameListEntryName { color: #E5E5E5 !important; }
+.Container.Uninstalled .GameListEntryName { color: var(--dr-dim) !important; }
+.Container.Updating .GameListEntryName,
+.GameListEntryLabels .DownloadProgress { color: var(--dr-accent) !important; font-family: var(--dr-label-font); font-size: 11px; }
+.Container.Updating .GameListEntryName { font-family: inherit; font-size: 13px; }
+.Container.Selected .GameListEntryName { color: #FFFFFF !important; }
+.Container.Selected { background: var(--dr-raise) !important; box-shadow: inset 3px 0 0 var(--dr-accent) !important; }
+.DownloadProgressSVG { color: var(--dr-accent) !important; }
+
+/* the HRS column (js/main/games.js puts each game's hours on its row) */
+.GameListEntryContainer { position: relative; }
+.GameListEntryContainer[data-dr-hrs]:not([data-dr-hrs=""]) { padding-right: 44px; box-sizing: border-box; }
+/* a long name ends in … instead of pushing the hours out of the list */
+.ReactVirtualized__Grid__innerScrollContainer > .Panel { max-width: 100%; }
+.GameListEntryContainer[data-dr-hrs] > :last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.GameListEntryContainer[data-dr-hrs]:not([data-dr-hrs=""])::after {
+  content: attr(data-dr-hrs);
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--dr-label-font);
+  font-size: 11px;
+  color: var(--dr-dim);
+  pointer-events: none;
+}
+html.dr-hrs .SectionHeaderContent { position: relative; padding-right: 44px; }
+html.dr-hrs .SectionHeaderContent::after {
+  content: var(--dr-hrs-label, "HRS");
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--dr-label-font);
+  font-size: 10px;
+  color: var(--dr-faint);
+}
+
+/* More of the library, collections, game page */
+
+/* the home button: no game art behind it */
+.GameListHomeAndSearch,
+.HomeBox,
+.HomeBox .Bar { background-image: none !important; }
+.HomeBox .Bar::before,
+.HomeBox .Bar::after { display: none !important; }
+
+/* the game list's type menu (Games / Software / Tools …) */
+.FocusNavigationRoot > .contextMenu.DropDown,
+.contextMenu.DropDown {
+  background: var(--dr-panel) !important;
+  border: 1px solid var(--dr-line-strong) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .6) !important;
+}
+.contextMenu.DropDown .Row.Checkbox:hover { background: var(--dr-raise) !important; }
+
+/* Library Filters: section names in the label face, not Steam blue */
+.FilterBucketLabel {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 11px !important;
+  color: var(--dr-muted) !important;
+}
+
+/* Small Mode (View → Small Mode): its own frame and list rows */
+.ContentFrame > .Container { background: var(--dr-bg) !important; background-image: none !important; }
+.ContentFrame > .Container > .Container { background: var(--dr-bg) !important; border-bottom: 1px solid var(--dr-line); }
+.CollapseIconParent { background: transparent !important; background-image: none !important; }
+.ReactVirtualized__Grid__innerScrollContainer .Container.Focusable:not(.Selected) { background: transparent !important; }
+.ReactVirtualized__Grid__innerScrollContainer .Container.Focusable:not(.Selected):hover { background: var(--dr-panel) !important; }
+
+/* game list: rows of names; icons are the «Game list icons» switch */
+/* each row: [friend playing] [icon] name, the marker in a slot right beside the icon */
+.GameListEntryContainer { padding-left: 8px !important; }
+.GameListEntryContainer .StatusIcon {
+  position: static !important;
+  flex: none;
+  display: flex; align-items: center; justify-content: center;
+  width: 14px !important;
+  margin: 0 4px 0 0 !important; padding: 0 !important;
+}
+.GameListEntryContainer .StatusIcon * { position: static !important; margin: 0 !important; padding: 0 !important; transform: none !important; }
+.GameListEntryContainer .StatusIcon svg { display: block; }
+.GameListEntryContainer .GameListEntryLabels { padding-left: 0 !important; }
+.SearchInput .DialogInput { height: 40px !important; padding-left: 14px !important; }

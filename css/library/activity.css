@@ -1,0 +1,88 @@
+/* Drifter - a game's page: news, activity, community posts. */
+
+.PartnerEvent,
+.PartnerEventFeatured,
+.PartnerEventLargeUpdate,
+.AppDetailsMain .Highlight,
+.AppDetailsMain .AdditionalItem.Panel,
+.AppDetailsMain .RightAchievementSection.Panel,
+.CommunityContentContainer .CommunityItem {
+  background: var(--dr-panel) !important;
+  background-image: none !important;
+  border: 1px solid var(--dr-line) !important;
+  box-shadow: none !important;
+}
+.PartnerEventLargeUpdate { border-left: 3px solid var(--dr-accent) !important; }
+/* "Major update": its class has no readable name; if Steam renames it, Steam's blue shows */
+.PartnerEventLargeUpdate ._1div5oCXL7E- { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-accent) !important; }
+
+.CommunityContentContainer .CommunityItem:not(.Blank):hover { border-color: var(--dr-line-hover) !important; }
+
+.PostTextEntryArea {
+  background: var(--dr-bg) !important;
+  border: 1px solid var(--dr-line) !important;
+}
+
+.AppDetailsMain .ReviewContainer,
+.AppDetailsMain .RatingContainer { background: var(--dr-panel) !important; border: 1px solid var(--dr-line); }
+.ReviewThumbButton { background: transparent !important; border: 1px solid var(--dr-line-strong) !important; }
+
+.PartnerEventFeaturedHeader {
+  background: transparent !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--dr-line);
+  color: var(--dr-accent) !important;
+}
+/* the feed's dates and "Featured": small labels like every other heading */
+.PartnerEventFeaturedHeader,
+.AppActivityDay > :first-child {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 12px !important;
+  letter-spacing: 0 !important;
+}
+/* achievements, screenshots and the like in the feed: the same flat card as the news */
+.AppActivityDay .Event.Panel > div:not(.Panel):has(> .Panel:only-child) {
+  background: var(--dr-panel) !important;
+  border: 1px solid var(--dr-line) !important;
+  box-shadow: none !important;
+}
+.AppActivityDay > :first-child { color: var(--dr-muted) !important; }
+.AppActivityDay > :first-child .Rule { background: var(--dr-line) !important; }
+.ActivityFeedContainer .EventBody,
+.EventBody { background-image: none !important; }
+.LikeButton .BackgroundEffects,
+.BackgroundEffects { background-image: none !important; }
+
+.EmoticonButton { background: transparent !important; }
+
+/* activity feed: hairline cards */
+.AppActivityDay .Event.Panel { border: 1px solid var(--dr-line); background: transparent !important; }
+.AppActivityDay > div:first-child { font-family: var(--dr-label-font); font-size: 11px; text-transform: var(--dr-label-case); color: var(--dr-dim); }
+
+/* community content: guides, artwork, screenshots */
+.ArtItem .BottomSection,
+.CommunityItem .AuthorSection {
+  background: var(--dr-panel) !important;
+  background-image: none !important;
+  border-top: 1px solid var(--dr-line);
+}
+.CommunityItem .MenuButton { background: var(--dr-bg) !important; border: 1px solid var(--dr-line-strong); }
+.CommunityItem .Controls .Control {
+  background: var(--dr-bg) !important;
+  border: 1px solid var(--dr-line-strong);
+  color: var(--dr-text) !important;
+}
+.CommunityItem .Controls .Control svg { fill: var(--dr-text) !important; }
+.Guide .GuideTitle {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 11px !important;
+  color: var(--dr-accent) !important;
+}
+.Guide .TopSection,
+.Guide .TopSection .TopSectionInner,
+.TopSection .TopSectionInner { background: var(--dr-panel) !important; }
+
+/* the award icon under community posts carries its blue in the drawing */
+.MainPanel path[fill="#2A83CF" i] { fill: var(--dr-muted) !important; }

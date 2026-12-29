@@ -1,6 +1,6 @@
 /* Drifter - web pages inside the client (Steam-WebKit).
    The store gets the Drifter look; community and profile pages are left alone.
-   html.dr-store and the data-dr-* marks come from js/drifter.js; until it has
+   html.dr-store and the data-dr-* marks come from js/store.js; until it has
    run, body.widestore (the store's own marker) stands in for the ground. */
 
 /* the label face, named directly: an @import would hold the whole sheet back */
@@ -30,7 +30,7 @@ html.dr-store div:is(.game_page_background_ctn, .game_media_and_summary_ctn, .ga
   border-color: transparent !important;
 }
 
-/* ─── Steam's colours, found by js/drifter.js ─── */
+/* ─── Steam's colours, found by js/store.js ─── */
 html.dr-store [data-dr-bg=accent] {
   background: var(--dr-accent, #C6F432) !important;
   background-image: none !important;
@@ -122,7 +122,7 @@ html.dr-store .home_tabs_row .tab.active { background: var(--dr-accent, #C6F432)
 html.dr-store .home_page_content h2,
 html.dr-store .home_ctn h2 { font-family: var(--dr-label-font); font-size: 13px !important; letter-spacing: .02em; text-transform: var(--dr-label-case); color: var(--dr-muted, #A3A3A3) !important; }
 
-/* the same marks on pseudo-elements (js/drifter.js: data-dr-pb = ::before, data-dr-pa = ::after) */
+/* the same marks on pseudo-elements (js/store.js: data-dr-pb = ::before, data-dr-pa = ::after) */
 html.dr-store [data-dr-pb=panel]::before,
 html.dr-store [data-dr-pa=panel]::after {
   background: var(--dr-panel, #111111) !important;
@@ -500,7 +500,7 @@ html.dr-store [data-dr-bg=accent] [data-dr-fg] { color: var(--dr-accent-ink, #0A
 html.dr-store [data-dr-bg=accent] [data-dr-fill] { fill: var(--dr-accent-ink, #0A0A0A) !important; }
 html.dr-store [data-dr-bg=accent] [data-dr-stroke] { stroke: var(--dr-accent-ink, #0A0A0A) !important; }
 
-/* Without js/drifter.js: when Steam starts, the store first loads before Millennium may
+/* Without js/store.js: when Steam starts, the store first loads before Millennium may
    run scripts there. These keep the largest blue parts of that first view dark. */
 [data-featuretarget="store-menu-v7"] > .PlaceholderInner,
 [data-featuretarget="store-menu-v7"] > * > * > * > * { background: var(--dr-panel, #111111) !important; }

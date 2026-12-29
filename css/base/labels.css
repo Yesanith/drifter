@@ -1,0 +1,24 @@
+/* Drifter - which texts are mono labels. */
+
+/* labels in the label face (was the «Mono labels» option file) */
+:where(:root:not(.MillenniumWindow_SteamBrowser)) {
+  & .SuperNavMenu .MenuButton,
+  & .ShowcaseHeader,
+  & .SectionHeader,
+  & .PlayBarDetailLabel,
+  & .PlayBarLabel,
+  & .RecentGameFooter .PlaytimeDetails.Header,
+  & .LibraryItemBoxSubscript,
+  & .LinksSection a,
+  & .LinksSection .AppDetailsButton,
+  & .PagedSettingsDialog_PageListItem,
+  & .friendsListSectionTitle,
+  & .chatSectionTitle,
+  & .friendGroup .groupName,
+  & .DialogButton,
+  & .BottomBar {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    letter-spacing: .02em;
+  }
+}

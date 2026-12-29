@@ -1,0 +1,48 @@
+/* Drifter - Millennium's themes page. */
+
+/* Millennium's themes page: the installed themes, and this theme's settings beside them */
+html.dr-mil-on .MillenniumSettings .DialogContent > :has(> #dr-s-mil) { display: grid !important; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 360px; column-gap: 28px; width: auto !important; max-width: none !important; height: 100% !important; box-sizing: border-box; }
+html.dr-mil-on .MillenniumSettings [id$="/themes_Content"] .DialogBody { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 12px !important; align-content: start; min-height: 0; }
+html.dr-mil-on .MillenniumSettings [id$="/themes_Content"] .DialogBody > :not(.MillenniumThemes_ThemeItem) { grid-column: 1 / -1; }
+html.dr-mil-on .MillenniumThemes_ThemeItem { margin: 0 !important; padding: 14px 16px !important; border: 1px solid var(--dr-line) !important; }
+html.dr-mil-on .MillenniumThemes_Description { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#dr-s-mil { grid-area: 1 / 2 / 3 / 3; min-height: 0; box-sizing: border-box; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--dr-line-strong) transparent; display: flex; flex-direction: column; gap: 22px; padding: 0 20px 20px; border-left: 1px solid var(--dr-line); color: var(--dr-text); font-size: 13px; }
+[role=tabpanel]:not([id$="/themes_Content"]) #dr-s-mil { display: none; }
+#dr-s-mil > * { flex: none; }
+#dr-s-mil header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+#dr-s-mil header span { font-size: 12px; color: var(--dr-muted); }
+#dr-s-mil h1 { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.02em; }
+#dr-s-mil h2 { font: 400 11px var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-muted); }
+#dr-s-mil section { display: flex; flex-direction: column; gap: 10px; }
+#dr-s-mil .acc { display: flex; gap: 6px; padding: 0 4px 4px; }
+#dr-s-mil .acc > * { flex: 1; height: 28px; min-width: 0; }
+#dr-s-mil .acc .on { outline: 2px solid var(--dr-text); outline-offset: 2px; }
+#dr-s-mil .acc input { padding: 0; border: 1px solid var(--dr-line-strong); background: transparent; border-radius: 0; cursor: pointer; }
+#dr-s-mil .acc input::-webkit-color-swatch-wrapper { padding: 5px; }
+#dr-s-mil .acc input::-webkit-color-swatch { border: 0; border-radius: 0; }
+#dr-s-mil .rows { display: flex; flex-direction: column; border: 1px solid var(--dr-line); }
+#dr-s-mil .rows button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; padding: 6px 10px; box-sizing: border-box; text-align: left; font-size: 13px; line-height: 18px; color: var(--dr-muted); }
+#dr-s-mil .rows button + button { border-top: 1px solid var(--dr-line); }
+#dr-s-mil .rows button:hover { background: var(--dr-raise); }
+#dr-s-mil .rows .on { color: var(--dr-text); }
+#dr-s-mil .sw { flex: none; display: block; width: 28px; height: 14px; box-sizing: border-box; border: 1px solid var(--dr-line-hover); padding: 2px; }
+#dr-s-mil .sw::before { content: ''; display: block; width: 8px; height: 8px; background: var(--dr-dim); }
+#dr-s-mil .on .sw { border-color: var(--dr-accent); }
+#dr-s-mil .on .sw::before { margin-left: auto; background: var(--dr-accent); }
+#dr-s-mil .picks { display: flex; flex-direction: column; gap: 10px; }
+#dr-s-mil .pick { display: flex; flex-direction: column; gap: 6px; }
+#dr-s-mil .seg { display: flex; border: 1px solid var(--dr-line-strong); }
+#dr-s-mil .seg button { flex: 1; min-width: 0; height: 28px; text-align: center; font: 11px var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-muted); }
+#dr-s-mil .seg button:hover { color: var(--dr-text); }
+#dr-s-mil .seg .on { background: var(--dr-accent); color: var(--dr-accent-ink); font-weight: 700; }
+#dr-s-mil button:focus-visible { outline: 2px solid var(--dr-accent); outline-offset: -2px; }
+/* the buttons stay in sight while the settings scroll */
+#dr-s-mil .acts { position: sticky; bottom: -20px; margin-bottom: -20px; padding: 12px 0 20px; background: var(--dr-bg); display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+#dr-s-mil .acts button { height: 36px; padding: 0 12px; text-align: center; border: 1px solid var(--dr-line-strong); font: 11px var(--dr-label-font); }
+#dr-s-mil .acts button:hover { border-color: var(--dr-text); }
+#dr-s-mil .acts .fill { background: var(--dr-accent); border-color: var(--dr-accent); color: var(--dr-accent-ink); font-weight: 700; }
+#dr-s-mil .acts .fill.idle { background: transparent; border-color: var(--dr-line-strong); color: var(--dr-muted); font-weight: 400; }
+@media (max-width: 1100px) {
+  html.dr-mil-on .MillenniumSettings .DialogContent > :has(> #dr-s-mil) { grid-template-columns: minmax(0, 1fr) 290px; column-gap: 16px; }
+  #dr-s-mil { padding-inline: 14px; }
+}

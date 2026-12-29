@@ -1,0 +1,104 @@
+/* Drifter - the top row's own cells: add a game, downloads, friends (js/main/top-bar.js). */
+
+/* ─── the bar once the script has drawn its cells (js/main/top-bar.js, topCells): one row of
+   full-height cells [+][downloads][friends][news][bell][screen][account], no bottom bar ─── */
+html.dr-bar .TopBar > *,
+html.dr-bar .TopBar > .TitleBar > * { flex-shrink: 0; }
+html.dr-bar .TopBar .DragArea { flex: 1 0 40px; }
+html.dr-bar .TopBar .TitleBarControls { gap: 0; margin: 0 !important; }
+html.dr-bar .TopBar .TitleBarControls .Button,
+html.dr-bar .TopBar .TitleBarControls .AccountMenu,
+.dr-cell {
+  height: 44px !important;
+  box-sizing: border-box !important;
+  border: 0 !important; border-left: 1px solid var(--dr-line) !important;
+  -webkit-app-region: no-drag;
+}
+html.dr-bar .TopBar .TitleBarControls .Button { width: auto !important; min-width: 43px; padding: 0 13px !important; gap: 7px; }
+#dr-cells { display: flex !important; height: 44px; }
+.dr-cell { display: flex; align-items: center; gap: 7px; margin: 0; padding: 0 13px; background: transparent; color: var(--dr-muted); font: 11px var(--dr-label-font); white-space: nowrap; cursor: pointer; position: relative; }
+.dr-cell:hover { background: var(--dr-raise); color: var(--dr-text); }
+.dr-cell:focus-visible { outline: 1px solid var(--dr-accent); outline-offset: -2px; }
+.dr-cell svg { display: block; flex: none; }
+.dr-cell b { padding: 1px 5px; background: var(--dr-accent); color: var(--dr-accent-ink); font-weight: 400; }
+.dr-cell [hidden] { display: none; }
+/* Steam's three buttons: the same line icons as the cells */
+html.dr-bar .TopBar .TitleBarControls :is(.AnnouncementsButton, .NotificationsButton, .GamepadUIToggle) > * { display: none !important; }
+html.dr-bar .TopBar .TitleBarControls :is(.AnnouncementsButton, .NotificationsButton, .GamepadUIToggle)::before { content: ""; flex: none; width: 16px; height: 16px; background: var(--dr-muted); -webkit-mask: var(--dr-i) center / 16px no-repeat; }
+.TopBar .TitleBarControls .AnnouncementsButton { --dr-i: var(--dr-i-news); }
+.TopBar .TitleBarControls .NotificationsButton { --dr-i: var(--dr-i-bell); }
+.TopBar .TitleBarControls .GamepadUIToggle { --dr-i: var(--dr-i-screen); }
+html.dr-bar .TopBar .TitleBarControls .Button:hover::before { background: var(--dr-text); }
+.TopBar .NotificationsButton[data-dr-n]::after { content: attr(data-dr-n); font: 11px var(--dr-label-font); color: var(--dr-accent); }
+/* something new: lime, with a line on top */
+#dr-c-pals.hot, #dr-cells.run #dr-c-down { color: var(--dr-accent); }
+#dr-c-pals.hot,
+html.dr-bar .TopBar .TitleBarControls .AnnouncementsButton.Active,
+html.dr-bar .TopBar .NotificationsButton[data-dr-n] { box-shadow: inset 0 2px var(--dr-accent) !important; }
+html.dr-bar .TopBar .TitleBarControls .AnnouncementsButton.Active::before,
+html.dr-bar .TopBar .TitleBarControls .NotificationsButton[data-dr-n]::before { background: var(--dr-accent); }
+/* downloads: fixed widths, so the bar does not twitch with every number */
+#dr-c-down :is(.pct, .spd, .gr) { display: none; }
+#dr-cells.busy #dr-c-down :is(.pct, .spd) { display: block; }
+#dr-cells.run #dr-c-down .gr { display: block; }
+#dr-c-down .pct { min-width: 3ch; }
+#dr-c-down .spd { min-width: 10ch; color: var(--dr-muted); }
+#dr-c-down .gr { width: 70px; height: 18px; }
+#dr-c-down polyline { fill: none; stroke: var(--dr-accent); stroke-width: 1.2; }
+#dr-c-down polygon { fill: var(--dr-accent); opacity: .22; }
+#dr-cells.busy #dr-c-down::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: var(--dr-pct, 0%); background: var(--dr-dim); }
+#dr-cells.run #dr-c-down::after { background: var(--dr-accent); }
+/* account: picture, name, status, arrow */
+/* its box is marked in js/main/top-bar.js: :has(.AccountMenu) cost 7 ms on every change on any page */
+html.dr-bar .TopBar .TitleBarControls > [data-dr-account] { order: 1; }
+html.dr-bar .TopBar .AccountMenu { padding: 0 14px !important; gap: 8px; }
+html.dr-bar .TopBar .AccountMenu > * { margin: 0 !important; }
+html.dr-bar .TopBar .AccountMenu::before { order: 1; margin: 0; }
+html.dr-bar .TopBar .AccountMenu > .Chevron { order: 2; }
+/* the name has no class of its own */
+html.dr-bar .TopBar .AccountMenu > :not(.avatarHolder, .Chevron) { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.dr-bar .TopBar .WindowControls { border-left: 1px solid var(--dr-line); }
+
+/* the bottom bar: out of sight, its buttons still there to be pressed.
+   Its container stays: it also holds Steam's own alerts */
+html.dr-bar .BottomBarContainer .BottomBar { position: fixed !important; left: 0; top: 0; width: 0 !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden; visibility: hidden; }
+
+/* resting on the download cell */
+#dr-dl-tip { position: fixed; z-index: 5000; width: 290px; box-sizing: border-box; padding: 14px; display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; background: var(--dr-panel); border: 1px solid var(--dr-line-strong); color: var(--dr-muted); font: 11px/16px var(--dr-label-font); -webkit-app-region: no-drag; }
+#dr-dl-tip[hidden] { display: none; }
+#dr-dl-tip > * { grid-column: 1 / -1; min-width: 0; }
+#dr-dl-tip .st { color: var(--dr-accent); text-transform: var(--dr-label-case); }
+#dr-dl-tip.paused .st { color: var(--dr-muted); }
+#dr-dl-tip .nm { font: 600 15px/20px "Motiva Sans", Arial, sans-serif; color: var(--dr-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dr-dl-tip .bar { height: 4px; background: var(--dr-line); }
+#dr-dl-tip .bar i { display: block; height: 100%; width: var(--dr-pct, 0%); background: var(--dr-accent); }
+#dr-dl-tip.paused .bar i { background: var(--dr-dim); }
+#dr-dl-tip .sz { grid-column: 1; white-space: nowrap; }
+#dr-dl-tip .le { grid-column: 2; white-space: nowrap; }
+#dr-dl-tip .go { height: 30px; margin: 4px 0 0; padding: 0 12px; display: flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1px solid var(--dr-line-strong); color: var(--dr-text); font: inherit; cursor: pointer; }
+#dr-dl-tip .go:hover { border-color: var(--dr-text); }
+#dr-dl-tip:not(.paused) .go svg + svg, #dr-dl-tip.paused .go svg:first-child { display: none; }
+
+/* a narrow window: what goes first, one step at a time (js/main/top-bar.js, fitBar) */
+html.dr-f1 #dr-cells.run #dr-c-down .gr { display: none; }
+html.dr-f2 .TopBar .SuperNavMenu .MenuButton { display: block !important; line-height: 44px; padding: 0 16px !important; white-space: nowrap; }
+/* only the last tab, the profile name, may be cut short */
+html.dr-f2 .TopBar .SuperNavMenu:not(:has(~ .SuperNavMenu)) .MenuButton { max-width: 132px; overflow: hidden; text-overflow: ellipsis; }
+html.dr-f2 .TopBar .SuperNavMenu .MenuButton::before { content: none; }
+html.dr-f3 #dr-cells.busy #dr-c-down .spd { display: none; }
+html.dr-f4 .TopBar .AccountMenu > :not(.avatarHolder, .Chevron),
+html.dr-f4 #dr-c-pals .cnt { display: none !important; }
+html.dr-f5 .TopBar .RootMenuBar { padding: 0 6px 0 2px; }
+html.dr-f5 .TopBar .RootMenuButton { margin: 0 !important; padding: 0 5px !important; }
+html.dr-f5 .TopBar .RootMenuButton::before { content: none; }
+html.dr-f5 .TopBar .SuperNavMenu .MenuButton { padding: 0 9px !important; font-size: 11px !important; }
+html.dr-f5 .TopBar .SuperNavMenu:not(:has(~ .SuperNavMenu)) .MenuButton { max-width: 90px; }
+html.dr-f5 .dr-cell,
+html.dr-f5 .TopBar .TitleBarControls .Button,
+html.dr-f5 .TopBar .AccountMenu { min-width: 0 !important; padding: 0 8px !important; gap: 5px; }
+html.dr-f6 .TopBar .SuperNavMenu .MenuButton { padding: 0 7px !important; }
+html.dr-f6 .TopBar .SuperNavMenu:not(:has(~ .SuperNavMenu)) .MenuButton { max-width: 74px; }
+html.dr-f6 .TopBar .AccountMenu > .Chevron { display: none !important; }
+/* Big Picture is in the View menu too */
+html.dr-f7 .TopBar .TitleBarControls .tool-tip-source:has(> .GamepadUIToggle) { display: none !important; }
+html.dr-f7 .TopBar .RootMenuButton { padding: 0 3px !important; }

@@ -1,0 +1,5 @@
+/* Drifter - the install window: drives. */
+
+/* install window: the drives to choose from (the chosen one stays in the accent) */
+html .DesktopUI .FolderOption { background: var(--dr-panel); border-radius: 0; box-shadow: inset 0 0 0 1px var(--dr-line); }
+html .DesktopUI .FolderOption :is(div, span, svg):not(#dr) { color: inherit; }

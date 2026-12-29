@@ -1,0 +1,59 @@
+/* Drifter - game covers, wherever they are. */
+
+.LibraryItemBox {
+  border: 1px solid var(--dr-line);
+  background: var(--dr-panel) !important;
+  box-shadow: none !important;
+}
+.LibraryItemBox:hover { border-color: var(--dr-line-hover); }
+
+.LibraryItemActionButton { background: var(--dr-bg) !important; border: 1px solid var(--dr-line-strong); }
+.LibraryItemActionButton.Play:not(.Disabled) { background: var(--dr-accent) !important; border-color: var(--dr-accent); }
+.LibraryItemActionButton.Play:not(.Disabled) .SVGIcon_Play { fill: var(--dr-accent-ink) !important; }
+
+.AppPortraitBanner { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
+
+.AppPortraitBanner { font-family: var(--dr-label-font) !important; text-transform: var(--dr-label-case); }
+.LibraryItemIcons .NumberOfCopies { background: var(--dr-bg) !important; border: 1px solid var(--dr-line-strong); font-family: var(--dr-label-font); }
+.LibraryItemIcons .UninstalledIcon { background: var(--dr-bg) !important; border: 1px solid var(--dr-line-strong); }
+
+/* the card that comes up over a cover */
+.AppPortraitHover {
+  background: var(--dr-panel) !important;
+  border: 1px solid var(--dr-line-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .6) !important;
+}
+.AppPortraitHover .Header,
+.AppPortraitHover .PlaytimeDetails .Header {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 11px !important;
+  color: var(--dr-dim) !important;
+}
+.AppPortraitHover .Owners { color: var(--dr-soft) !important; }
+.AppPortraitHover .ScreenshotCrossfade { background: var(--dr-bg) !important; }
+
+/* covers: art only, no name/hours caption (the game list already shows both). */
+.LibraryItemBox { position: relative; }
+/* Steam's sort label (date added, %, hours, size…): a flat strip on the
+   cover's bottom edge instead of a floating pill */
+.LibraryItemBoxSubscript {
+  border-radius: 0 !important;
+  background: rgba(10, 10, 10, .88) !important;
+  border: 1px solid var(--dr-line) !important;
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 10px !important;
+  letter-spacing: .04em;
+  color: var(--dr-muted) !important;
+}
+
+/* LAYOUT - covers: INSTALLED tag (Collections board) */
+.LibraryItemBox > .dr-tag {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  padding: 2px 6px;
+  background: var(--dr-bg);
+  font-family: var(--dr-label-font); text-transform: var(--dr-label-case);
+  font-size: 10px; color: var(--dr-accent);
+  pointer-events: none;
+}

@@ -1,0 +1,179 @@
+/* Drifter - a game's page: art, title, boxes. */
+
+/* The game page's layers sit over the hero art: they stay see-through,
+   the window behind them is already black. */
+.AppDetailsMain,
+.AppDetailsMain > .Container,
+.AppDetailsMain .Body.InnerContainer,
+.AppDetailsOverviewPanel,
+.AppDetailsOverviewPanel > .Container,
+.AppGameInfoContainer > .Container,
+.Container.Glassy > .Backdrop .BackdropGlass {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+.ScrollToTop,
+.ScrollToTop svg { background: var(--dr-accent) !important; fill: var(--dr-accent-ink) !important; color: var(--dr-accent-ink) !important; }
+
+/* game page */
+
+/* the hero fades into the black at the bottom */
+.Header .TopCapsule .HeaderBackgroundImage img.ImgSrc {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+/* one picture, edge to edge: Steam stops it at 1660 px and fills the sides with blurred copies */
+.Header .TopCapsule .HeaderBackgroundImage canvas,
+.Header .TopCapsule .ImgBlurBackdrop { display: none !important; }
+.MainPanel .Header .TopCapsule { height: clamp(320px, 36vh, 560px) !important; max-height: none !important; }
+.MainPanel .Header .TopCapsule .HeaderBackgroundImage { max-height: none !important; }
+.MainPanel .Header .TopCapsule .HeaderBackgroundImage img.ImgSrc { width: 100% !important; max-width: none !important; object-position: center 30%; }
+
+/* the page behind everything, and the blue haze Steam lays under the play bar */
+.AppDetailsMain .ScrollContainer.Glassy { background: var(--dr-bg) !important; }
+.AppDetailsMain .InnerContainer > .Panel > .Container > div:first-child:not(.Container) > div:only-child { background: none !important; backdrop-filter: none !important; }
+
+.Header .HeaderFeatures .InCollection {
+  background: var(--dr-bg) !important;
+  border: 1px solid var(--dr-line-strong);
+  color: var(--dr-text) !important;
+}
+
+/* sections and the activity feed: hairlines, no slabs */
+.AppDetailsSection,
+.AppDetailsSection.Panel,
+.AppDetailsSectionContainer.Panel,
+.ActivityFeedContainer .Panel { background: transparent !important; box-shadow: none !important; }
+
+.ScrollToTopButton { color: var(--dr-text) !important; }
+
+.AppDetailsMain .Alert,
+.Alert { background: var(--dr-panel) !important; border: 1px solid var(--dr-line); border-left: 3px solid var(--dr-accent); }
+
+.ControlSection .CloseButton,
+.ControlSection .ScrollButton { background: var(--dr-panel) !important; border: 1px solid var(--dr-line-strong); }
+.ControlSection .CloseButton:hover,
+.ControlSection .ScrollButton:hover { background: var(--dr-raise) !important; }
+
+.SectionHeader { background-image: none !important; }
+
+/* the details strip under the bar */
+.AppGameInfoContainer .GameDescription { color: var(--dr-soft) !important; }
+.AppGameInfoContainer .Label,
+.AppGameInfoContainer .AssociationList .Label { font-family: var(--dr-label-font); font-size: 11px; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
+.AppGameInfoContainer .SectionContainer { border-left: 1px solid var(--dr-line); }
+.ZoomInButton { background: var(--dr-bg) !important; border: 1px solid var(--dr-line-strong); }
+
+/* sections: mono headings; right column sections are boxes with a header row */
+.SectionHeader .LabelText,
+.SectionHeader .Label {
+  font-family: var(--dr-label-font) !important;
+  font-size: 12px !important;
+  text-transform: var(--dr-label-case);
+  color: var(--dr-muted) !important;
+}
+.RightColumn .AppDetailsSection { border: 1px solid var(--dr-line); margin-bottom: 20px; }
+.RightColumn .AppDetailsSection > .SectionHeader {
+  margin: 0 !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--dr-line);
+}
+.RightColumn .AppDetailsSection > .SectionHeader .Label { padding: 0 !important; font-size: 11px !important; }
+.SubsectionHeader { font-family: var(--dr-label-font); font-size: 11px !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important; }
+
+/* friends who play: white names, the game in the accent */
+.MainPanel .playerName { color: var(--dr-text) !important; }
+.MainPanel .LabelHolder.ingame .richPresenceLabel { color: var(--dr-accent) !important; }
+.MainPanel .LabelHolder.online .richPresenceLabel,
+.MainPanel .LabelHolder.offline .richPresenceLabel { color: var(--dr-dim) !important; }
+
+/* Your Collections */
+.AppDetailsMain > .Container > .ScrollContainer { background: transparent !important; background-image: none !important; }
+.AppDetailsMain .Body.ScrollContainer > .Header > .Label {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  font-size: 13px !important;
+  color: var(--dr-muted) !important;
+}
+
+/* achievements box */
+.UnachievedSection .Label { font-family: var(--dr-label-font) !important; text-transform: var(--dr-label-case); font-size: 11px !important; color: var(--dr-dim) !important; }
+.RightColumn .AchievementProgressRow,
+.RightColumn [class*=AchievementProgress] { background: transparent !important; }
+
+/* "New content released" (DLC rollup) */
+.Rollup .Contents { background: var(--dr-panel) !important; background-image: none !important; }
+.Rollup { border: 1px solid var(--dr-line) !important; background: transparent !important; }
+.DLCArt .Gloss { display: none !important; }
+/* DLC pictures fill their half of the box */
+.RightColumn .Item.Panel:has(> .DLCArt),
+.RightColumn .DLCArt,
+.RightColumn .DLCArt > .Container,
+.RightColumn .DLCArt > .Container > img { width: 100% !important; max-width: none !important; }
+
+/* the achievements box's own bar (a different component from the play bar's) */
+.HighlightDiv .ProgressRow .ProgressBar { background: var(--dr-line-strong) !important; border-radius: 0 !important; }
+/* Steam nests the filled part one box deeper, beside an empty one */
+.HighlightDiv .ProgressRow .ProgressBar > :has(> *) { background: transparent !important; }
+.HighlightDiv .ProgressRow .ProgressBar > :not(:has(> *)),
+.HighlightDiv .ProgressRow .ProgressBar > * > :first-child,
+.HighlightDiv .ProgressRow .ProgressBar::before,
+.HighlightDiv .ProgressRow .ProgressBar::after { background: var(--dr-accent) !important; border-radius: 0 !important; }
+
+/* LAYOUT - game page title */
+html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { display: none !important; }
+#dr-title {
+  position: absolute;
+  left: 32px; right: 32px; bottom: 36px;
+  z-index: 3;
+  display: flex; flex-direction: column; gap: 8px;
+  pointer-events: none;
+}
+#dr-title .dr-path { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 12px; color: var(--dr-accent); }
+#dr-title h1 { margin: 0; font-size: 64px; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--dr-text); text-shadow: 0 2px 24px rgba(0, 0, 0, .6); }
+
+/* Easy SteamGrid marks the game page header it listens on (double click opens
+   EasyGrid). Its "expand hero" option drops the fade: keep ours over it. */
+.Header .TopCapsule.easygrid-header .HeaderBackgroundImage img.ImgSrc {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%) !important;
+}
+
+/* Easy SteamGrid: SGDB button in the game page header (js/main/game-title.js),
+   top right over the hero art, outlined like the theme's other buttons */
+#dr-sgdb {
+  position: absolute; top: 16px; right: 24px; z-index: 3;
+  height: 28px; padding: 0 12px;
+  background: rgba(10, 10, 10, .78);
+  border: 1px solid var(--dr-line-strong);
+  border-radius: 0;
+  font-family: var(--dr-label-font); text-transform: var(--dr-label-case);
+  font-size: 11px; letter-spacing: .06em;
+  color: var(--dr-accent);
+  cursor: pointer;
+}
+#dr-sgdb:hover { border-color: var(--dr-accent); background: var(--dr-bg); }
+
+/* a long title wraps before it reaches the HLTB strip in the same corner row */
+.Header .TopCapsule:has(> #hltb-for-millennium) > #dr-title { right: 540px !important; }
+/* in a narrow window there is no room beside the strip: the title stands above it */
+@media (max-width: 1180px) {
+  .Header .TopCapsule:has(> #hltb-for-millennium) > #dr-title { right: 32px !important; bottom: 80px; }
+  #dr-title h1 { font-size: 48px; }
+  /* and the achievement bar would shrink to a dot */
+  .PlayBar .MiniAchievements .DetailsProgressContainer { display: none !important; }
+}
+
+/* the page of one collection: Steam's navy glow. No colour here: one of these
+   layers lies over the page */
+.AppDetailsMain > :not(.PlayBar) { background-image: none !important; }
+
+/* Steam paints a glass edge and a haze on every section with a picture */
+.AppDetailsMain .AppDetailsSectionContainer { border-image: none !important; box-shadow: none !important; }
+.MainPanel .LinksSection .AppDetailsSectionContainer { background: none !important; border: none !important; }
+
+/* "back to top" at the foot of long pages */
+.ScrollToTopButton div {
+  background: var(--dr-panel) !important; border: 1px solid var(--dr-line-strong); border-radius: 0 !important; box-shadow: none !important;
+  font-family: var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-text) !important;
+}
+.ScrollToTopButton div:hover { background: var(--dr-raise) !important; border-color: var(--dr-line-hover); }

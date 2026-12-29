@@ -1,0 +1,49 @@
+/* Drifter - Recordings: stage and days. */
+
+/* Recordings: stage and days */
+#dr-s-rec { position: fixed; z-index: 5; display: flex; flex-direction: column; background: var(--dr-bg); color: var(--dr-text); font-size: 14px; }
+#dr-s-rec.off { top: auto !important; bottom: 0; height: 44px !important; }
+#dr-s-rec .stage { flex: 1 1 52%; min-height: 220px; max-height: 620px; display: grid; grid-template-columns: minmax(0, 1fr) 400px; border-bottom: 1px solid var(--dr-line); }
+#dr-s-rec .view { position: relative; overflow: hidden; border-right: 1px solid var(--dr-line); background: #000; }
+#dr-s-rec .view .shot { position: absolute; inset: 0; width: 100%; height: 100%; }
+#dr-s-rec .view .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#dr-s-rec .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; display: flex; align-items: center; gap: 18px; background: rgba(10, 10, 10, .88); }
+#dr-s-rec .bar .go { width: 60px; height: 60px; background: var(--dr-accent); color: var(--dr-accent-ink); font-size: 22px; text-align: center; }
+#dr-s-rec .bar .go:hover { background: var(--dr-text); }
+#dr-s-rec .bar button:not(.go) { width: 44px; height: 60px; text-align: center; font-size: 18px; color: var(--dr-soft); }
+#dr-s-rec .bar button:not(.go):hover { color: var(--dr-text); background: var(--dr-raise); }
+#dr-s-rec .m { font-family: var(--dr-label-font); font-size: 12px; }
+#dr-s-rec .sp { flex: 1; }
+#dr-s-rec .info { padding: 28px; display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow: auto; }
+#dr-s-rec .info h1 { font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+#dr-s-rec .info .sub { color: var(--dr-muted); }
+#dr-s-rec dl { margin: 14px 0 20px; font-size: 13px; }
+#dr-s-rec dl div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--dr-row); }
+#dr-s-rec dt { color: var(--dr-muted); }
+#dr-s-rec dd { margin: 0; text-align: right; }
+#dr-s-rec .fill { margin-top: auto; height: 44px; flex: none; text-align: center; background: var(--dr-accent); color: var(--dr-accent-ink); font: 700 12px var(--dr-label-font); }
+#dr-s-rec .fill:hover { background: var(--dr-text); }
+#dr-s-rec .ruler { display: flex; height: 44px; flex: none; align-items: center; border-bottom: 1px solid var(--dr-line); font: 11px var(--dr-label-font); color: var(--dr-dim); }
+#dr-s-rec .ruler > span { width: 200px; padding: 0 20px; color: var(--dr-muted); }
+#dr-s-rec .ruler > div { flex: 1; margin-right: 28px; display: flex; justify-content: space-between; }
+#dr-s-rec .tracks { flex: 1 1 40%; min-height: 0; overflow-y: scroll; }
+#dr-s-rec .day { display: grid; grid-template-columns: 200px minmax(0, 1fr); border-bottom: 1px solid var(--dr-row); }
+#dr-s-rec .day.on { background: var(--dr-panel); }
+#dr-s-rec .day .d { padding: 12px 20px; display: flex; flex-direction: column; gap: 3px; justify-content: center; }
+#dr-s-rec .day .d b { font-weight: 600; }
+#dr-s-rec .day .d i { font: 11px var(--dr-label-font); color: var(--dr-dim); }
+#dr-s-rec .line { position: relative; height: 44px; margin: 9px 20px 9px 0; }
+#dr-s-rec .line button { position: absolute; top: 0; bottom: 0; }
+#dr-s-rec .line .clip { min-width: 78px; overflow: hidden; border: 1px solid var(--dr-line-strong); }
+#dr-s-rec .line .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#dr-s-rec .line .tick { width: 12px; margin-left: -4px; }
+#dr-s-rec .line .tick::before { content: ''; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 4px; background: var(--dr-text); }
+#dr-s-rec .line .tick:hover::before, #dr-s-rec .line .tick.on::before { background: var(--dr-accent); top: 2px; bottom: 2px; }
+#dr-s-rec .line .clip:hover { border-color: var(--dr-text); z-index: 1; }
+#dr-s-rec .line .clip.on { outline: 2px solid var(--dr-accent); outline-offset: 1px; z-index: 2; }
+#dr-s-rec .older { display: block; width: 100%; padding: 16px 20px; font: 11px var(--dr-label-font); color: var(--dr-muted); }
+#dr-s-rec nav { height: 44px; flex: none; display: flex; align-items: center; gap: 24px; padding: 0 20px; border-top: 1px solid var(--dr-line); font: 11px var(--dr-label-font); overflow: hidden; }
+#dr-s-rec nav button { color: var(--dr-muted); text-transform: var(--dr-label-case); white-space: nowrap; }
+#dr-s-rec nav button:hover { color: var(--dr-text); }
+#dr-s-rec nav .on { color: var(--dr-accent); }
+#dr-s-rec .none { margin: auto; font-size: 18px; }

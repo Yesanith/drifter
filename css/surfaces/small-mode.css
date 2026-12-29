@@ -1,0 +1,46 @@
+/* Drifter - Small Mode: launcher. */
+
+/* Small Mode: launcher */
+#dr-s-mini { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; flex-direction: column; background: var(--dr-bg); color: var(--dr-text); font-size: 14px; }
+#dr-s-mini .hero { position: relative; height: 250px; flex: 0 1 250px; min-height: 120px; overflow: hidden; background: var(--dr-panel); }
+#dr-s-mini .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#dr-s-mini .hero .nm { position: absolute; left: 0; right: 72px; bottom: 0; min-height: 72px; padding: 14px 16px 12px; background: var(--dr-bg); display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+#dr-s-mini h1 { font-size: 24px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
+#dr-s-mini .hero .nm span { font: 11px var(--dr-label-font); color: var(--dr-muted); text-transform: var(--dr-label-case); }
+#dr-s-mini .go { position: absolute; right: 0; bottom: 0; width: 72px; height: 72px; background: var(--dr-accent); color: var(--dr-accent-ink); font-size: 26px; text-align: center; }
+#dr-s-mini .go:hover { background: var(--dr-text); }
+#dr-s-mini .find { height: 46px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 16px; border: solid var(--dr-line); border-width: 1px 0; font: 12px var(--dr-label-font); }
+#dr-s-mini .find input { flex: 1; width: 0; min-width: 60px; height: 100%; padding: 0; background: transparent; border: 0; outline: 0; color: var(--dr-text); font: inherit; }
+#dr-s-mini .find input::placeholder { color: var(--dr-muted); }
+#dr-s-mini nav { display: flex; gap: 12px; }
+#dr-s-mini nav button { font: 11px var(--dr-label-font); color: var(--dr-muted); height: 44px; }
+#dr-s-mini nav button:hover { color: var(--dr-text); }
+#dr-s-mini nav .on { color: var(--dr-accent); }
+#dr-s-mini .mid { flex: 1; min-height: 0; display: flex; }
+#dr-s-mini .list { position: relative; flex: 1; min-width: 0; overflow-y: auto; }
+#dr-s-mini .g { position: relative; width: 100%; height: 44px; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 0 16px; border-bottom: 1px solid var(--dr-row); content-visibility: auto; contain-intrinsic-height: 44px; }
+#dr-s-mini .g > i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--dr-panel); }
+#dr-s-mini .g > span { position: relative; }
+#dr-s-mini .g:hover { background: var(--dr-raise); }
+#dr-s-mini .g .n { font: 11px var(--dr-label-font); color: var(--dr-dim); }
+#dr-s-mini .g .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#dr-s-mini .g.away .t { color: var(--dr-muted); }
+#dr-s-mini .g .h { font: 12px var(--dr-label-font); color: var(--dr-muted); }
+#dr-s-mini .g.on { background: var(--dr-raise); }
+#dr-s-mini .g.on > i { background: color-mix(in srgb, var(--dr-accent) 18%, var(--dr-bg)); }
+#dr-s-mini .g.on .t { font-weight: 600; color: var(--dr-text); }
+#dr-s-mini .g.on .n { color: var(--dr-accent); }
+#dr-s-mini .az { width: 28px; flex: none; border-left: 1px solid var(--dr-line); display: flex; flex-direction: column; }
+#dr-s-mini .az button { flex: 1 1 0; min-height: 0; text-align: center; font: 10px/1 var(--dr-label-font); color: var(--dr-soft); overflow: hidden; }
+#dr-s-mini .az button:hover { color: var(--dr-accent-ink); background: var(--dr-accent); }
+#dr-s-mini .az button:disabled { color: var(--dr-line-strong); background: transparent; cursor: default; }
+#dr-s-mini footer { flex: none; height: 52px; padding: 0 16px; border-top: 1px solid var(--dr-line); display: flex; align-items: center; justify-content: space-between; }
+#dr-s-mini .pals { display: flex; align-items: center; font-size: 12px; color: var(--dr-soft); height: 100%; }
+#dr-s-mini .pals img { width: 28px; height: 28px; object-fit: cover; }
+#dr-s-mini .pals span { padding-left: 10px; }
+#dr-s-mini .dl { font: 11px var(--dr-label-font); color: var(--dr-muted); height: 100%; }
+#dr-s-mini footer button:hover { color: var(--dr-text); }
+/* Steam's own list (collections, right-click menus) behind the STEAM tab */
+html.dr-mini-steam #dr-s-mini { top: auto !important; }
+html.dr-mini-steam #dr-s-mini :is(.hero, .mid, .find input) { display: none; }
+html.dr-mini-steam #dr-s-mini .find { justify-content: center; }

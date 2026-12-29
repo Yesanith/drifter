@@ -1,0 +1,53 @@
+/* Drifter - a game's page: store page, DLC, guides …. */
+
+/* the page links: one bordered strip of mono cells */
+.LinksSection .Links.Panel { border: 1px solid var(--dr-line); gap: 0 !important; padding: 0 !important; }
+.LinksSection .LinkInner { border-right: 1px solid var(--dr-line); margin: 0 !important; padding: 0 !important; }
+.LinksSection .Anchor.Panel,
+.LinksSection .Link { background: transparent !important; border: none !important; box-shadow: none !important; }
+.LinksSection .Link { padding: 10px 22px !important; }
+.LinksSection .Link .Text {
+  font-family: var(--dr-label-font) !important;
+  font-size: 12px !important;
+  letter-spacing: .02em !important;
+  font-weight: 500 !important;
+  text-transform: var(--dr-label-case);
+  color: var(--dr-muted) !important;
+}
+.LinksSection .LinkInner:hover { background: var(--dr-raise) !important; }
+.LinksSection .LinkInner:hover .Text { color: var(--dr-text) !important; }
+
+/* the page links go on where the numbers end when they fit there (js/main/links.js
+   measures and says "up"); otherwise they keep their own row below */
+html.dr-bar .MainPanel .LinksSection:not([data-dr-links]) { position: absolute !important; top: 0; left: 0; right: 0; opacity: 0; }
+.MainPanel .LinksSection[data-dr-links=up] {
+  position: absolute !important;
+  top: var(--dr-links-y); left: var(--dr-links-x); width: var(--dr-links-w);
+  z-index: 3;
+  margin: 0 !important; padding: 0 !important;
+  border: none !important;
+}
+.MainPanel .LinksSection[data-dr-links=up] .AppDetailsSectionContainer { margin: 0 !important; padding: 0 !important; }
+.MainPanel .LinksSection[data-dr-links=up] .Body { padding: 0 !important; }
+.MainPanel .LinksSection[data-dr-links=up] .Links.Panel { display: flex !important; height: 64px !important; border: none !important; }
+/* Steam places them by hand, in columns: here they are a plain row */
+.MainPanel .LinksSection[data-dr-links=up] .LinkInner { position: static !important; flex: none; height: 64px !important; }
+.MainPanel .LinksSection[data-dr-links=up] .LinkInner > * { display: flex !important; height: 64px !important; }
+.MainPanel .LinksSection[data-dr-links=up] .Link { display: flex !important; align-items: center; height: 64px !important; box-sizing: border-box; padding: 0 22px !important; }
+/* on their own row the frame goes round the links, not round the room left over */
+.MainPanel .LinksSection[data-dr-links=down] .Links.Panel { border-color: transparent transparent transparent var(--dr-line) !important; }
+.MainPanel .LinksSection[data-dr-links=down] .LinkInner::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  border: solid var(--dr-line); border-width: 1px 0;
+}
+
+/* the same links in the stuck bar (js/main/links.js: they press the real ones) */
+.dr-links { position: absolute; top: 0; left: var(--dr-links-x); height: 48px; display: flex; z-index: 3; }
+.dr-links button {
+  height: 48px; padding: 0 22px; margin: 0;
+  background: transparent; border: none; border-right: 1px solid var(--dr-line); border-radius: 0;
+  font-family: var(--dr-label-font); font-size: 12px; font-weight: 500; letter-spacing: .02em;
+  text-transform: var(--dr-label-case); white-space: nowrap;
+  color: var(--dr-muted); cursor: pointer;
+}
+.dr-links button:hover { background: var(--dr-raise); color: var(--dr-text); }

@@ -1,4 +1,4 @@
-/* switch «Address bar → no». Back and forward sit in that bar (css/library.css), so
+/* switch «Address bar → no». Back and forward sit in that bar (css/library/link-bar.css), so
    on pages that have one Steam's own arrows come back beside the tabs */
 body .URLBar { display: none !important; }
 body:has(.URLBar) .SuperNavBar .Arrow {

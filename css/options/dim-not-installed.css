@@ -1,4 +1,4 @@
-/* switch «Dim games not installed»: js/drifter.js marks the covers (data-dr-away).
+/* switch «Dim games not installed»: js/main/covers.js marks the covers (data-dr-away).
    Opacity, not a filter: «Monochrome artwork» owns the filter */
 body .LibraryItemBox[data-dr-away] img,
 #dr-home .dr-card[data-dr-away] img { opacity: .4 !important; transition: opacity .2s, filter .2s; }

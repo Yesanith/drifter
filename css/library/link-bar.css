@@ -1,0 +1,51 @@
+/* Drifter - the link bar over web pages, and the back and forward buttons. */
+
+.URLBar { background: var(--dr-bg) !important; border-bottom: 1px solid var(--dr-line); }
+.URLBarText {
+  background: var(--dr-panel) !important;
+  border: 1px solid var(--dr-line);
+  color: var(--dr-muted) !important;
+}
+.URLBarText .URL { color: var(--dr-text) !important; }
+.URLBar .Button:hover { background: var(--dr-raise) !important; }
+
+/* the link bar: one 32 px row of full-height cells, [←][→][reload][lock address] */
+.URLBar {
+  height: 32px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  align-items: stretch !important;
+  box-shadow: none !important;
+}
+.dr-nav { display: flex; flex: none; }
+.dr-nav button,
+.URLBar .ReloadButton {
+  display: flex !important; align-items: center; justify-content: center;
+  flex: none;
+  box-sizing: border-box !important;
+  width: 36px !important; height: auto !important;
+  margin: 0 !important; padding: 0 !important;
+  background: transparent; border: 0; border-right: 1px solid var(--dr-line); border-radius: 0 !important;
+  color: var(--dr-muted) !important; cursor: pointer;
+}
+.dr-nav button svg { display: block; width: 12px; height: 12px; }
+.URLBar .ReloadButton svg { display: block; width: 16px !important; height: 16px !important; }
+.dr-nav button:hover,
+.URLBar .ReloadButton:hover { background: var(--dr-raise) !important; color: var(--dr-accent) !important; }
+.dr-nav button:disabled { color: var(--dr-line-strong) !important; background: transparent !important; cursor: default; }
+/* the same pair in the library, at the start of the Home row */
+.GameListHomeAndSearch > .dr-nav { align-self: center; height: 32px; margin-right: 4px; border: 1px solid var(--dr-line); }
+.GameListHomeAndSearch > .dr-nav button { width: 26px !important; }
+.GameListHomeAndSearch > .dr-nav button:last-child { border-right: 0; }
+.GameListHomeAndSearch > .dr-nav ~ .HomeBox { flex: 1 1 0 !important; min-width: 0 !important; width: auto !important; }
+.GameListHomeAndSearch > .dr-nav ~ .HomeBox .Label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.URLBar .URLBarText {
+  height: auto !important;
+  margin: 0 !important; padding: 0 16px 0 12px !important;
+  gap: 8px;
+  border: 0 !important; border-right: 1px solid var(--dr-line) !important; border-radius: 0 !important;
+}
+.URLBar .URLBarText:hover { background: var(--dr-raise) !important; }
+.URLBar .URLBarText .LockIcon { display: flex; align-items: center; width: 14px; height: 14px !important; padding: 0 !important; margin: 0 !important; }
+.URLBar .URLBarText .LockIcon svg { display: block; width: 14px !important; height: 14px !important; }
+.URLBar .URLBarText .URL { font-family: var(--dr-label-font) !important; font-size: 11px !important; line-height: 16px !important; }

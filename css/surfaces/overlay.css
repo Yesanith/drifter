@@ -1,0 +1,121 @@
+/* Drifter - the in-game overlay: console.
+   One block on the left: the clock, the tools as tiles, back to the game. The rest of the
+   screen belongs to the game and the tools' own windows. No blur, shadows or movement
+   here: Steam draws the overlay on top of a running game. */
+
+html[data-dr-ov=main] {
+  --ov-w: 440px; --ov-x: 64px; --ov-y: 72px; --ov-tile: 104px; --ov-pad: 11px; --ov-font: 11px; --ov-icon: 20px; --ov-back: 56px; --ov-exit: 104px;
+
+  & body, & #popup_target { background: transparent !important; }
+  & [data-dr-deck], & [data-dr-deck] * { box-sizing: border-box; transition: none !important; }
+
+  /* the game behind it, darker to the left */
+  & #popup_target:has([data-dr-deck])::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgb(10 10 10 / .93), rgb(10 10 10 / .72) 28%, rgb(10 10 10 / .38) 62%, rgb(10 10 10 / .32));
+  }
+  /* four corner marks */
+  & #popup_target:has([data-dr-deck])::after {
+    content: ""; position: fixed; inset: 20px; pointer-events: none;
+    --c: var(--dr-accent);
+    background:
+      linear-gradient(var(--c), var(--c)) 0 0 / 22px 2px, linear-gradient(var(--c), var(--c)) 0 0 / 2px 22px,
+      linear-gradient(var(--c), var(--c)) 100% 0 / 22px 2px, linear-gradient(var(--c), var(--c)) 100% 0 / 2px 22px,
+      linear-gradient(var(--c), var(--c)) 0 100% / 22px 2px, linear-gradient(var(--c), var(--c)) 0 100% / 2px 22px,
+      linear-gradient(var(--c), var(--c)) 100% 100% / 22px 2px, linear-gradient(var(--c), var(--c)) 100% 100% / 2px 22px;
+    background-repeat: no-repeat;
+  }
+
+  & [data-dr-deck] {
+    position: absolute; left: var(--ov-x); top: var(--ov-y); width: var(--ov-w); height: auto;
+    display: flex; flex-direction: column; align-items: stretch; background: none !important; box-shadow: none !important;
+    z-index: 1; font-family: var(--dr-label-font);
+  }
+  & [data-dr-deck] > .TopSection { display: contents; }
+
+  /* clock, date, session */
+  & .TimeStats { order: 1; width: 100%; display: flex; flex-flow: row wrap; align-items: baseline; gap: 6px 20px; margin-bottom: 20px; }
+  & .TimeStats > * {
+    margin: 0 !important; font: 400 calc(var(--ov-font) + 1px) / 1.4 var(--dr-label-font) !important; text-transform: var(--dr-label-case) !important;
+    letter-spacing: .02em !important; color: var(--dr-soft) !important; white-space: nowrap;
+  }
+  & .TimeStats > :first-child { width: 100%; display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px !important; }
+  & .TimeStats .CurrentTime {
+    font: 800 calc(var(--ov-w) / var(--dr-chars, 5) / .56) / .84 var(--dr-mono) !important; letter-spacing: -.07em !important;
+    margin-left: -.045em; color: var(--dr-text) !important; white-space: nowrap;
+  }
+  & .TimeStats > :nth-child(3) { color: var(--dr-accent) !important; }
+  & .TimeStats > :empty { display: none; }
+
+  /* ping and the like, only while Steam has something to say */
+  & .TopSectionRightSide { order: 4; width: 100%; display: flex; flex-direction: column; }
+  & .TopSectionRightSide > :not(.BackToGame) { order: -1; margin: 0 0 12px !important; font-family: var(--dr-label-font); font-size: var(--ov-font); color: var(--dr-soft); text-align: start; }
+  /* Steam measures the timeline by this one, so it keeps a width though nothing is in it */
+  & .TopSectionMiddle { position: fixed !important; top: 20px; left: calc(var(--ov-x) + var(--ov-w)); right: 0; width: auto !important; max-width: none; padding: 0 !important; height: 0; visibility: hidden; }
+
+  /* the tools */
+  & [data-dr-deck] > :has(> .ToolbarContainer) { order: 3; width: 100%; max-width: none; margin: 0; padding: 0; flex: none; }
+  & .ToolbarContainer { position: static !important; display: block !important; height: auto !important; }
+  & .ToolbarContainer .Toolbar {
+    display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; padding: 0; width: 100%; max-width: none; height: auto !important;
+    background: var(--dr-bg) !important; border: 1px solid var(--dr-line-strong); box-shadow: none; overflow: hidden;
+  }
+  & .ToolbarContainer .Toolbar > * { display: block; margin: 0; padding: 0; width: auto; min-width: 0; max-width: none; box-shadow: 0 0 0 1px var(--dr-line-strong); /* the lines: a row need not be full */ }
+  & .ToolbarContainer .ToolbarButton {
+    width: 100% !important; height: var(--ov-tile) !important; min-width: 0; max-width: none !important; margin: 0 !important; padding: var(--ov-pad) !important;
+    display: flex !important; flex-direction: column; align-items: flex-start; justify-content: space-between;
+    background: var(--dr-bg) !important; border: 0 !important; color: var(--dr-soft) !important; box-shadow: none !important; filter: none !important; opacity: 1;
+  }
+  & .ToolbarContainer .ToolbarButton svg { width: var(--ov-icon) !important; height: var(--ov-icon) !important; margin: 0 !important; flex: none; color: inherit; }
+  & .ToolbarContainer .ToolbarButton::after {
+    content: attr(data-dr-name); font: 400 var(--ov-font) / 1.25 var(--dr-label-font); text-transform: var(--dr-label-case); letter-spacing: 0;
+    text-align: start; white-space: normal; overflow-wrap: anywhere; max-height: 2.5em; overflow: hidden;
+  }
+  & .ToolbarContainer .ToolbarToolTip { display: none; }
+  & .ToolbarContainer .ToolbarButton:hover, & .ToolbarContainer .ToolbarButton:focus-visible { background: var(--dr-raise) !important; color: var(--dr-text) !important; }
+  & .ToolbarContainer .ToolbarButton:focus-visible { outline: 2px solid var(--dr-accent); outline-offset: -2px; }
+  & .ToolbarContainer .ToolbarButton[data-dr-on] { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
+  & .ToolbarContainer .ToolbarButton[data-dr-on]::after { font-weight: 700; }
+  & .ToolbarContainer .ToolbarButton.Disabled { background: var(--dr-bg) !important; color: var(--dr-line-hover) !important; }
+  /* minimize: a low row of its own at the end */
+  & .ToolbarContainer .Toolbar > :last-child { grid-column: 1 / -1; }
+  & .ToolbarContainer .Toolbar > :last-child .ToolbarButton { height: calc(var(--ov-tile) / 2) !important; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; }
+
+  /* back to the game, and out of it */
+  & .BackToGame {
+    position: relative; margin: 14px 0 0; width: calc(100% - var(--ov-exit) - 14px); height: var(--ov-back); padding: 0 18px;
+    display: flex !important; align-items: center; justify-content: space-between; background: var(--dr-accent); color: var(--dr-accent-ink);
+  }
+  & .BackToGame .TextContainer { display: contents; }
+  & .BackToGame .GameName, & .BackToGame .KBShortcut { position: relative; z-index: 1; pointer-events: none; font: 700 calc(var(--ov-font) + 1px) / 1.2 var(--dr-label-font) !important; text-transform: var(--dr-label-case) !important; color: inherit !important; }
+  & .BackToGame .GameName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: start !important; }
+  & .BackToGame .KBShortcut { font-size: 0 !important; margin: 0 0 0 10px; }
+  & .BackToGame .KBShortcut::after { content: attr(data-dr-key); font-size: var(--ov-font); border: 1px solid; padding: 2px 6px; white-space: nowrap; }
+  & .BackToGame .BackToGameBtn { position: absolute; inset: 0; width: 100% !important; height: 100% !important; margin: 0 !important; background: transparent !important; border: 0 !important; }
+  & .BackToGame .BackToGameBtn svg { display: none; }
+  & .BackToGame:hover { background: color-mix(in srgb, var(--dr-accent) 86%, #fff); }
+  & .BackToGame .BackToGameBtn:focus-visible { outline: 2px solid var(--dr-accent-ink); outline-offset: -5px; }
+  & .TimeStats .ExitGameBtn {
+    position: absolute; right: 0; bottom: 0; width: var(--ov-exit) !important; height: var(--ov-back); padding: 0 8px !important; overflow: hidden; text-overflow: ellipsis;
+    background: var(--dr-bg) !important; border: 1px solid var(--dr-line-strong) !important; color: var(--dr-muted) !important; filter: none !important; text-align: center;
+  }
+  & .TimeStats .ExitGameBtn:hover { border-color: var(--dr-line-hover) !important; color: var(--dr-text) !important; }
+}
+
+/* smaller games: a smaller console */
+@media (max-width: 1500px), (max-height: 880px) {
+  html[data-dr-ov=main] {
+    --ov-w: 300px; --ov-x: 36px; --ov-y: 40px; --ov-tile: 66px; --ov-pad: 8px; --ov-font: 10px; --ov-icon: 16px; --ov-back: 42px; --ov-exit: 76px;
+    & #popup_target:has([data-dr-deck])::after { inset: 12px; }
+    & .TimeStats { gap: 4px 12px; margin-bottom: 14px; }
+    & .ToolbarContainer .ToolbarButton::after { content: attr(data-dr-short); }
+    & .TimeStats .ExitGameBtn { white-space: normal; line-height: 1.25 !important; padding: 0 4px !important; }
+    & .BackToGame { margin-top: 10px; width: calc(100% - var(--ov-exit) - 10px); padding: 0 12px; }
+  }
+}
+@media (max-height: 640px) {
+  html[data-dr-ov=main] {
+    --ov-y: 24px; --ov-x: 24px; --ov-tile: 52px; --ov-pad: 7px;
+    & .TimeStats .CurrentTime { font-size: 54px !important; }
+  }
+}
