@@ -2,7 +2,7 @@
   "name": "Drifter",
   "description": "Black ground, thin lines, square corners, monospace labels and one lime accent. New layouts for the library, game pages, chat, notifications and more.",
   "author": "Yesanith",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "tags": [
     "Dark",
     "Minimal",
@@ -392,6 +392,7 @@
         "js/surfaces/servers.js",
         "js/surfaces/small-mode.js",
         "js/surfaces/themes-page.js",
+        "js/surfaces/wishlist.js",
         "js/surfaces/words.js",
         "js/surfaces.js"
       ]

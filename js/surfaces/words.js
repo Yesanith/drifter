@@ -4,7 +4,7 @@ import { TR, calm } from '../common.js';
 // 1 CLIP, 2 CLIPS (Turkish has no plural after a number)
 export const many = (n, w) => n + ' ' + (n === 1 && !TR ? w.slice(0, -1) : w);
 export const S = calm(TR ? {
-  sale: 'İndirimde', people: 'Kişiler', steam: 'Steam', readAll: 'TÜMÜNÜ GÖRÜNTÜLE →', none: 'Yeni bildirim yok', noneSub: 'İndirimler, arkadaşlar ve Steam haberleri burada görünür.',
+  sale: 'İndirimde', people: 'Kişiler', steam: 'Steam', readAll: 'TÜMÜNÜ GÖRÜNTÜLE →', wishlist: 'İSTEK LİSTESİ →', none: 'Burada bir şey yok',
   waiting: 'YANIT BEKLİYOR', open: 'AÇ', friendAsk: 'arkadaşın olmak istiyor', gift: 'sana bir hediye gönderdi', comment: 'yorum yaptı', playing: 'OYUNDA', online: 'ÇEVRİMİÇİ', message: 'MESAJ', ready: 'HAZIR', ach: 'BAŞARIM', invite: 'DAVET',
   onDisk: 'DİSKTE', drive: 'SÜRÜCÜ', version: 'SÜRÜM', played: 'SON OYNAMA', hours: 'SÜRE', pub: 'Genel', notInst: 'YÜKLÜ DEĞİL',
   items: 'ÖĞE', clips: 'KLİP', shots: 'GÖRÜNTÜ', today: 'Bugün', yesterday: 'Dün', openClip: 'KLİBİ AÇ', openShot: 'GÖRÜNTÜYÜ AÇ', game: 'Oyun', len: 'Uzunluk', size: 'Boyut', res: 'Çözünürlük', when: 'Tarih', older: 'DAHA ESKİ GÜNLER', allGames: 'TÜM OYUNLAR', list: 'IZGARA', days: 'GÜNLER', noMedia: 'Henüz kayıt ya da ekran görüntüsü yok', shot: 'Ekran görüntüsü', clipOne: 'Klip',
@@ -12,7 +12,7 @@ export const S = calm(TR ? {
   playedToday: 'BUGÜN OYNANDI', friendsOn: (n) => n + ' arkadaş çevrimiçi', idle: 'BOŞTA', play: 'OYNA', install: 'YÜKLE',
   by: 'Yapan:', h: ' SA'
 } : {
-  sale: 'On sale', people: 'People', steam: 'Steam', readAll: 'VIEW ALL →', none: 'Nothing new', noneSub: 'Sales, friends and Steam news show up here.',
+  sale: 'On sale', people: 'People', steam: 'Steam', readAll: 'VIEW ALL →', wishlist: 'WISHLIST →', none: 'Nothing here',
   waiting: 'WAITING FOR YOU', open: 'OPEN', friendAsk: 'wants to be friends', gift: 'sent you a gift', comment: 'left a comment', playing: 'PLAYING', online: 'ONLINE', message: 'MESSAGE', ready: 'READY', ach: 'ACHIEVEMENT', invite: 'INVITE',
   onDisk: 'ON DISK', drive: 'DRIVE', version: 'VERSION', played: 'LAST PLAYED', hours: 'PLAYTIME', pub: 'Public', notInst: 'NOT INSTALLED',
   items: 'ITEMS', clips: 'CLIPS', shots: 'SHOTS', today: 'Today', yesterday: 'Yesterday', openClip: 'OPEN CLIP', openShot: 'OPEN SCREENSHOT', game: 'Game', len: 'Length', size: 'Size', res: 'Resolution', when: 'Taken', older: 'OLDER DAYS', allGames: 'ALL GAMES', list: 'GRID', days: 'DAYS', noMedia: 'No recordings or screenshots yet', shot: 'Screenshot', clipOne: 'Clip',
