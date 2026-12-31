@@ -1,0 +1,4 @@
+/* Drifter - menus and pop-ups: the part of css/surfaces.css they need. */
+@import url("surfaces/shared.css"); /* for all windows with a layout of their own */
+@import url("surfaces/bell.css"); /* the bell menu: lanes */
+@import url("surfaces/popups.css"); /* pop-ups: posters */

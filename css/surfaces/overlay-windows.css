@@ -85,6 +85,9 @@ html[data-dr-ov=tool] {
   & .Achievements [role=switch][aria-checked=true] > :last-child { background: var(--dr-accent-ink) !important; }
   & .Achievements .Separator { background: var(--dr-line) !important; }
 
+  /* screenshots: Steam pins their heading and foot to the window; here they start below the title bar */
+  & .TopList { position: relative; }
+
   /* notes */
   & .GameNotes > .NotesPagedSettings { flex: 1; height: auto !important; min-height: 0; }
   & .GameNotes .PagedSettingsDialog_PageListColumn { background: var(--dr-bg) !important; border-inline-end: 1px solid var(--dr-line); }

@@ -10,7 +10,7 @@ const failed = (e) => { window.__drifterErr = 'start: ' + String((e && e.stack) 
 
 /* ─── the stylesheets: fetched once per session, made quick to match, and shared by
    every window ─── */
-const ORDER = ['base', 'bigpicture', 'library', 'surfaces'];
+const ORDER = ['base', 'bigpicture', 'library', 'small', 'surfaces'];
 const BASE = new URL('../css/', import.meta.url).href;
 // finished text at once when it is there, otherwise a promise of it
 function sheet(name) {
@@ -81,8 +81,10 @@ if (!onWeb && !window.__drifterLoaded) {
   if (/_uid[1-9]\d*$/.test(window.name)) {
     document.documentElement.dataset.drOv = /^desktopoverlay_/.test(window.name) ? 'main' : /^OverlayTimeline_/.test(window.name) ? 'line' : /«/.test(window.name) ? 'tool' : /^(friendslist|chat)_/.test(window.name) ? 'people' : 'ask';
   }
+  // menus and pop-ups open often and need little: css/small.css and two scripts (js/surfaces.js)
+  window.__drSmall = /^(contextmenu|notificationtoasts)_/.test(window.name) && !document.documentElement.dataset.drOv;
   wear('base');
-  wear('surfaces');
+  wear(window.__drSmall ? 'small' : 'surfaces');
   // the theme's own styles go on first: they cover nearly everything in view
   worn.then(() => import('./styles/blue.js')).then((m) => m.noBlue()).catch(failed);
   start();

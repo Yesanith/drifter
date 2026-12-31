@@ -182,6 +182,7 @@ function paintNew() {
   // parts that load while scrolling can get their own styles a moment later
   for (const r of roots) late.add(r);
   scanLate();
+  watchList();
 }
 // before the next frame is drawn, so new parts never show Steam's colours first
 function flush() {
@@ -204,11 +205,35 @@ function markMenu() {
   if (bar && !bar.dataset.drMenu && bar.offsetHeight <= 60) bar.dataset.drMenu = '1';
 }
 
+// The wishlist has a fixed height, worked out before add-ons put their lines (other
+// shops' prices) into the rows: the last games end up under the footer. The list may
+// grow to where its rows really end.
+let list = null;
+const fitList = () => {
+  const box = list && list.parentElement;
+  if (!box) return;
+  const end = Math.ceil((parseFloat(list.style.top) || 0) + list.offsetHeight);
+  const min = end > Math.ceil(parseFloat(box.style.height)) ? end + 'px' : '';
+  if (box.style.minHeight !== min) box.style.minHeight = min;
+};
+const listSize = new ResizeObserver(fitList), listMoves = new MutationObserver(fitList);
+function watchList() {
+  if (!location.pathname.startsWith('/wishlist') || (list && list.isConnected)) return;
+  list = [...document.querySelectorAll('div[style*="position: absolute"][style*="width: 100%"]')]
+    .find((e) => e.parentElement.style.height && e.parentElement.style.position === 'relative') || null;
+  listSize.disconnect();
+  listMoves.disconnect();
+  if (!list) return;
+  listSize.observe(list);
+  for (const e of [list, list.parentElement]) listMoves.observe(e, { attributes: true, attributeFilter: ['style'] });
+}
+
 function start() {
   if (!document.body) { setTimeout(start, 200); return; }
   document.documentElement.classList.add('dr-store');
   scan(document.body);
   markMenu();
+  watchList();
   // «Blur mature images»: Steam's own notice is gone from the page, but the game's tags
   // are listed in a script with numbers that are the same in every language
   const tags = [...document.scripts].map((x) => x.textContent).find((x) => x.includes('InitAppTagModal')) || '';

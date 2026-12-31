@@ -4,19 +4,25 @@
 // expected, nothing is drawn and Steam's own layout stays.
 // Nothing is sent anywhere and nothing is stored.
 import { lanes } from './surfaces/bell.js';
-import { chat } from './surfaces/chat.js';
-import { dlc } from './surfaces/dlc.js';
-import { overlay } from './surfaces/overlay.js';
 import { toast } from './surfaces/popups.js';
-import { pages } from './surfaces/properties-pages.js';
-import { props } from './surfaces/properties.js';
-import { recordings } from './surfaces/recordings.js';
 import { start } from './surfaces/run.js';
-import { servers } from './surfaces/servers.js';
-import { smallMode } from './surfaces/small-mode.js';
-import { millennium } from './surfaces/themes-page.js';
+
+// Steam makes a dozen menus as it starts and a window for every pop-up. They need the two
+// above and no more; a whole window gets the rest, asked for all at once (files that only
+// others import are named too, or they would load level by level)
+const REST = {
+  properties: 'props', dlc: 'dlc', 'properties-pages': 'pages', recordings: 'recordings', servers: 'servers',
+  'small-mode': 'smallMode', 'themes-page': 'millennium', chat: 'chat', overlay: 'overlay',
+  'chat-parts': '', 'tabs/artwork': '', 'tabs/controller': '', 'tabs/files': '', 'tabs/general': '', 'tabs/parts': '',
+  'tabs/privacy': '', 'tabs/recording': '', 'tabs/updates': '', 'tabs/versions': '', 'tabs/words': ''
+};
+const part = (file) => import('./surfaces/' + file + '.js').catch((e) => { window.__drifterErr = file + ': ' + String(e).slice(0, 200); return {}; });
 
 if (!window.__drSurfaces && (!location.hostname || location.hostname === 'steamloopback.host')) {
   window.__drSurfaces = true;
-  start(toast, lanes, props, dlc, pages, recordings, servers, smallMode, millennium, chat, overlay);
+  if (window.__drSmall) start(toast, lanes);
+  else {
+    const files = Object.keys(REST);
+    Promise.all(files.map(part)).then((got) => start(toast, lanes, ...files.map((f, i) => got[i][REST[f]]).filter(Boolean)));
+  }
 }

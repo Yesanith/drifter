@@ -1,14 +1,14 @@
 /* Drifter - dialogs. */
 
 :where(:root:not(.MillenniumWindow_SteamBrowser)) {
-  /* dialogs and settings windows */
-  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody,
-  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody #popup_target,
-  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .PopupFullWindow,
-  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .ModalPosition_Content,
-  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .DialogContent,
-  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .PagedSettingDialog_ContentColumn,
-  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .PagedSettingsDialog_PageContent,
+  /* dialogs and settings windows (not the overlay's timeline: it must stay clear) */
+  & body.ModalDialogBody.ModalDialogBody:not(:where([data-dr-ov=line] *)),
+  & body.ModalDialogBody.ModalDialogBody:not(:where([data-dr-ov=line] *)) #popup_target,
+  & body.ModalDialogBody.ModalDialogBody:not(:where([data-dr-ov=line] *)) .PopupFullWindow,
+  & body.ModalDialogBody.ModalDialogBody:not(:where([data-dr-ov=line] *)) .ModalPosition_Content,
+  & body.ModalDialogBody.ModalDialogBody:not(:where([data-dr-ov=line] *)) .DialogContent,
+  & body.ModalDialogBody.ModalDialogBody:not(:where([data-dr-ov=line] *)) .PagedSettingDialog_ContentColumn,
+  & body.ModalDialogBody.ModalDialogBody:not(:where([data-dr-ov=line] *)) .PagedSettingsDialog_PageContent,
   & body.DesktopUI .FullModalOverlay .ModalPosition .ModalPosition_Content,
   & body.DesktopUI .FullModalOverlay .ModalPosition .DialogContent {
     background: var(--dr-bg) !important;
@@ -22,15 +22,15 @@
     box-shadow: 0 20px 48px rgba(0, 0, 0, .7) !important;
   }
 
-  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .ModalPosition_TopBar,
-  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .SettingsTitleBar,
+  & body.ModalDialogBody.ModalDialogBody:not(:where([data-dr-ov=line] *)) .ModalPosition_TopBar,
+  & body.ModalDialogBody.ModalDialogBody:not(:where([data-dr-ov=line] *)) .SettingsTitleBar,
   & body.DesktopUI .FullModalOverlay .ModalPosition_TopBar {
     /* these bars lie over the top of the page: a fill would cut off its headings */
     background: transparent !important;
     background-image: none !important;
   }
 
-  & :where(html:not([data-dr-ov=line])) body.ModalDialogBody.ModalDialogBody .PagedSettingsDialog_PageListColumn {
+  & body.ModalDialogBody.ModalDialogBody:not(:where([data-dr-ov=line] *)) .PagedSettingsDialog_PageListColumn {
     background: var(--dr-bg) !important;
     border-right: 1px solid var(--dr-line);
   }
