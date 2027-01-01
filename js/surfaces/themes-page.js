@@ -14,9 +14,10 @@ const COND_TR = {
   'Address bar': ['Adres çubuğu', 'Mağazanın ve diğer web sayfalarının üstündeki adres satırı. Kapalıyken geri ve ileri düğmeleri sekmelerin yanına geçer.'],
   'Density': ['Yoğunluk', 'Oyun listesinin yazı boyutu (satır yüksekliğini Steam belirler).'],
   'Game list icons': ['Oyun listesi simgeleri', 'Oyun listesinde her oyunun simgesini gösterir. Kapalıyken yalnızca adlar görünür.'],
-  'Home banner': ['Ana sayfa afişi', 'Kütüphane ana sayfasında son oynadığın oyunun büyük afişi. Kapalıyken Steam\'in kendi ana sayfası görünür.'],
-  'Text game titles': ['Yazıyla oyun başlıkları', 'Oyunun adı, sayfasında büyük yazıyla gösterilir. Kapalıyken oyunun kendi logosu görünür.'],
-  "What's New": ['Yenilikler', 'Kütüphane ana sayfasındaki haber satırı. Sıkışık: resimsiz kartlar.'],
+  'Library home': ['Kütüphane ana sayfası', 'Yeni: son oyunlar, oynayan arkadaşlar ve haberler. Klasik: Drifter 0.9\'un geniş afişi. Steam: Steam\'in kendi ana sayfası.'],
+  'Game page': ['Oyun sayfası', 'Yeni: haberler, arkadaşlar ve saatlerin; gerisi açılan kutularda. Klasik: Drifter 0.9\'un sayfası, Steam\'in kendi bölümleriyle.'],
+  'Text game titles': ['Yazıyla oyun başlıkları', 'Oyunun adı, sayfasında büyük yazıyla gösterilir. Kapalıyken logo görünür: oyunun kendisininki ya da senin seçtiğin.'],
+  "What's New": ['Yenilikler', 'Kütüphane ana sayfasındaki ve oyun sayfalarındaki haberler. Sıkışık, yalnızca Steam\'in kendi satırını değiştirir (ana sayfa Klasik ya da Steam iken): resimsiz kartlar.'],
   'Add shelf button': ['Raf ekle düğmesi', 'Kütüphane ana sayfasındaki "Raf ekle" satırı.'],
   'Monochrome artwork': ['Soluk oyun görselleri', 'Yüklü olmayan oyunların görselleri ve kapakları, üzerlerine gelene kadar soluk renkte görünür. Kütüphanede ve Big Picture\'da geçerlidir.'],
   'Dim games not installed': ['Yüklü olmayanları karart', 'Yüklü olmayan oyunların kapakları, üzerlerine gelene kadar daha koyu görünür.'],
@@ -25,7 +26,7 @@ const COND_TR = {
   'Blur mature images': ['Yetişkin görsellerini bulanıklaştır', 'Yetişkin olarak etiketlenmiş oyunların sayfalarındaki resimler ve videolar, üzerlerine gelene kadar bulanık görünür.'],
   'Wallet balance': ['Cüzdan bakiyesi', 'Adının yanındaki ve hesap menüsündeki Steam Cüzdanı bakiyen. Bulanık: üzerine gelince okunur.']
 };
-const WORD_TR = { Look: 'Görünüm', Library: 'Kütüphane', Store: 'Mağaza', Privacy: 'Gizlilik', Show: 'Göster', Hide: 'Gizle', Blur: 'Bulanık', Compact: 'Sıkışık', Default: 'Varsayılan', Roomy: 'Geniş' };
+const WORD_TR = { Look: 'Görünüm', Library: 'Kütüphane', Store: 'Mağaza', Privacy: 'Gizlilik', Show: 'Göster', Hide: 'Gizle', Blur: 'Bulanık', Compact: 'Sıkışık', Default: 'Varsayılan', Roomy: 'Geniş', New: 'Yeni', Classic: 'Klasik' };
 const condName = (c) => (TR && COND_TR[c] ? COND_TR[c][0] : c);
 const condText = (c, cond) => (TR && COND_TR[c] ? COND_TR[c][1] : cond.description || '');
 const word = (w) => (TR && WORD_TR[w]) || w;

@@ -20,14 +20,27 @@
 
 /* the hero fades into the black at the bottom */
 .Header .TopCapsule .HeaderBackgroundImage img.ImgSrc {
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent 100%);
 }
 /* one picture, edge to edge: Steam stops it at 1660 px and fills the sides with blurred copies */
 .Header .TopCapsule .HeaderBackgroundImage canvas,
 .Header .TopCapsule .ImgBlurBackdrop { display: none !important; }
-.MainPanel .Header .TopCapsule { height: clamp(320px, 36vh, 560px) !important; max-height: none !important; }
-.MainPanel .Header .TopCapsule .HeaderBackgroundImage { max-height: none !important; }
-.MainPanel .Header .TopCapsule .HeaderBackgroundImage img.ImgSrc { width: 100% !important; max-width: none !important; object-position: center 30%; }
+/* the whole picture, a little smaller than the page is wide (js/main/game-art.js knows its
+   shape), over a dark blurred copy of itself */
+.MainPanel .Header .TopCapsule { height: auto !important; aspect-ratio: var(--dr-art, 3.871); max-height: none !important; }
+.MainPanel .Header .TopCapsule .HeaderBackgroundImage {
+  height: 100% !important; max-height: none !important; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent 100%);
+}
+.MainPanel .Header .TopCapsule .HeaderBackgroundImage::before {
+  content: ""; position: absolute; inset: -40px;
+  background: var(--dr-art-pic, none) center / cover; filter: blur(28px) brightness(.4);
+}
+.MainPanel .Header .TopCapsule .ImgContainer { height: 100% !important; } /* Steam's 120% cuts the bottom off */
+.MainPanel .Header .TopCapsule .HeaderBackgroundImage img.ImgSrc {
+  width: auto !important; height: 100% !important; max-width: 100% !important; object-fit: contain !important;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent) !important;
+}
 
 /* the page behind everything, and the blue haze Steam lays under the play bar */
 .AppDetailsMain .ScrollContainer.Glassy { background: var(--dr-bg) !important; }
@@ -121,7 +134,8 @@
 .HighlightDiv .ProgressRow .ProgressBar::after { background: var(--dr-accent) !important; border-radius: 0 !important; }
 
 /* LAYOUT - game page title */
-html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { display: none !important; }
+html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer,
+html.dr-title-on .AppDetailsMain .Header .TopCapsule svg text { display: none !important; } /* a game without a logo has its name drawn */
 #dr-title {
   position: absolute;
   left: 32px; right: 32px; bottom: 36px;
@@ -135,7 +149,7 @@ html.dr-title-on .AppDetailsMain .Header .TopCapsule .TitleImageContainer { disp
 /* Easy SteamGrid marks the game page header it listens on (double click opens
    EasyGrid). Its "expand hero" option drops the fade: keep ours over it. */
 .Header .TopCapsule.easygrid-header .HeaderBackgroundImage img.ImgSrc {
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%) !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent 100%) !important;
 }
 
 /* Easy SteamGrid: SGDB button in the game page header (js/main/game-title.js),

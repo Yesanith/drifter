@@ -1,0 +1,58 @@
+/* Drifter - a game's page in smaller windows. js/main/game-page.js counts with the same sizes. */
+
+/* smaller windows: by the same limits as the heights above */
+@media (max-height: 940px), (max-width: 1500px) {
+  html.dr-game-on .Header .TopCapsule > #dr-title#dr-title { bottom: 14px !important; }
+  html.dr-game-on #dr-title h1 { font-size: 36px; }
+  html.dr-game-on .MainPanel .PlayBar .PlayButtonContainer { min-width: 150px; }
+  html.dr-game-on .MainPanel .PlayBar .AppButtonsContainer .MenuButton { width: 56px !important; }
+  #dr-game { font-size: 14px; }
+  #dr-game h2 { font-size: 14px; }
+  #dr-game .dr-mid > section { padding-top: 18px; padding-bottom: 18px; }
+  #dr-game header { margin-bottom: 10px; }
+  #dr-game .ln { min-height: 54px; padding: 6px 0; }
+  #dr-game .face { width: 36px; height: 36px; }
+  #dr-game .dr-faces { padding-top: 14px; gap: 6px; }
+  #dr-game .dr-faces .face { width: 32px; height: 32px; }
+  #dr-game .dr-body.alone .rows { column-gap: 28px; }
+  #dr-game .dr-gstory b { font-size: 18px; line-height: 24px; }
+  #dr-game .dr-gstory { flex: 1; display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  #dr-game .dr-gstory .pic { flex: 1 1 150px; height: 0; min-height: 130px; aspect-ratio: auto; }
+  #dr-game .dr-gstory b { -webkit-line-clamp: 2; }
+  #dr-game .dr-gstory .k { margin: 14px 0 8px; }
+  #dr-game .dr-gstory .sum { display: none; }
+  #dr-game .dr-ghours .big { margin-bottom: 12px; }
+  #dr-game .dr-ghours .big b { font-size: 28px; }
+  #dr-game .dr-tile { padding: 14px 14px 10px; }
+  #dr-game .dr-tile .nm { font-size: 13px; }
+  #dr-game .dr-tile .num { font-size: 13px; }
+  #dr-game .dr-tile .num b { font-size: 22px; }
+  #dr-game .dr-tile .sub { display: none; }
+  #dr-game .dr-mid.open { padding-top: 16px; padding-bottom: 18px; }
+  #dr-game .dr-top { margin-bottom: 12px; }
+  #dr-game .dr-top h2 { font-size: 20px; }
+  #dr-game .dr-body.three, #dr-game .dr-body.two, #dr-game .dr-body.wide { column-gap: 28px; }
+  #dr-game .dr-body.three { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  #dr-game .dr-shots { gap: 8px; }
+  #dr-game .dr-body section > .ln:has(> .d:first-child) { min-height: 34px; padding: 4px 0; }
+  #dr-game .dr-say { height: 46px; }
+  #dr-game .wide:is(img) { width: 86px; height: 40px; }
+  #dr-game .ic { width: 38px; height: 38px; }
+  #dr-game .dr-cards.eight { gap: 10px; margin-bottom: 8px; }
+}
+/* low windows: the tiles in two short lines, so that the page fits under the art */
+@media (max-height: 800px) {
+  #dr-game .dr-mid > section { padding-top: 14px; padding-bottom: 10px; }
+  #dr-game .ln { min-height: 50px; }
+  #dr-game .dr-gstory .pic { min-height: 110px; }
+  #dr-game .dr-tile { padding: 8px 14px 6px; }
+  #dr-game .dr-tile .nm { line-height: 18px; }
+  #dr-game .dr-tile .num { line-height: 26px; }
+  #dr-game .dr-tile .num b { font-size: 20px; }
+}
+@container dr-game (max-width: 760px) {
+  #dr-game .dr-mid, #dr-game .dr-mid.few, #dr-game .dr-body.wide { grid-template-columns: minmax(0, 1fr); }
+  #dr-game .dr-dock { grid-template-columns: repeat(4, minmax(0, 1fr)); height: auto; }
+  #dr-game .dr-tile { height: 100px; border-bottom: 1px solid var(--dr-line); }
+  #dr-game .dr-cards.four, #dr-game .dr-cards.eight { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

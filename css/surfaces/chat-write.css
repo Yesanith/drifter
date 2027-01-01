@@ -1,0 +1,105 @@
+/* Drifter - chat: the message box, and a call with one person. */
+
+/* what you write: a block like a terminal's, then Steam's buttons and SEND */
+html.dr-chat-on .chatEntry {
+  padding: 0 !important; transition: none !important; min-height: 50px; height: auto !important; box-sizing: border-box;
+  display: flex !important; align-items: stretch !important; background: var(--dr-bg) !important;
+  border-top: 1px solid var(--dr-line-strong) !important;
+}
+html.dr-chat-on .chatEntry > .chatEntryControls { display: contents !important; }
+html.dr-chat-on .chatEntry .chatTextarea {
+  field-sizing: content; max-height: 150px !important; order: 1; flex: 1 1 0 !important; min-width: 0; height: auto !important;
+  min-height: 50px; margin: 0 !important; padding: 14px 12px 15px 34px !important; border: 0 !important; box-shadow: none !important;
+  box-sizing: border-box; background: linear-gradient(var(--dr-accent), var(--dr-accent)) 18px 17px / 8px 16px no-repeat !important;
+  color: var(--dr-text) !important; line-height: 21px !important; font-size: 15px; caret-color: var(--dr-accent);
+}
+html.dr-chat-on .chatEntry .chatTextarea::placeholder { color: var(--dr-dim); opacity: 1; }
+html.dr-chat-on .chatEntry > .chatEntryActionsContainer {
+  align-self: flex-end !important; order: 2; display: flex !important; align-items: stretch; width: auto !important;
+  max-height: none !important; height: auto !important; margin: 0 8px 0 0 !important; padding: 0 !important;
+}
+html.dr-chat-on .chatEntry .chatEntryActionsGroup {
+  display: flex !important; width: auto !important; height: 50px !important; margin: 0 !important; padding: 0 !important;
+  border: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+html.dr-chat-on .chatEntry .chatEntryActionsGroup button,
+html.dr-chat-on .chatEntry .VoiceToggle {
+  flex: none !important; width: 38px !important; min-width: 0 !important; height: 50px !important; max-height: none !important;
+  margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important;
+  color: var(--dr-muted) !important; display: flex !important; align-items: center; justify-content: center;
+}
+html.dr-chat-on .chatEntry .chatEntryActionsGroup button:hover,
+html.dr-chat-on .chatEntry .VoiceToggle:hover { background: var(--dr-raise) !important; color: var(--dr-text) !important; }
+html.dr-chat-on .chatEntry .chatEntryActionsGroup button svg { width: 20px !important; height: 20px !important; fill: currentColor; }
+html.dr-chat-on .chatEntry .chatEntryActionsGroup .tool-tip-source { position: static !important; width: auto !important; height: auto !important; margin: 0 !important; display: flex; }
+html.dr-chat-on .chatEntry .NewEmoticonIndicator { display: none !important; }
+html.dr-chat-on .chatEntry .chatEntryControls > .chatSubmitButton,
+html.dr-chat-on .chatEntry .chatEntryControls > .chatSubmitButton:disabled {
+  order: 3; flex: none; align-self: stretch !important; white-space: nowrap; width: auto !important; min-width: 82px !important;
+  max-width: none !important; box-sizing: border-box !important; text-align: center; height: auto !important; min-height: 50px !important;
+  max-height: none !important; margin: 0 !important; padding: 0 16px 0 20px !important; border: 0 !important; box-shadow: none !important;
+  background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; opacity: 1 !important;
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
+}
+html.dr-chat-on .chatEntry .chatEntryControls > .chatSubmitButton:not(:disabled):hover { background: var(--dr-text) !important; }
+html.dr-chat-on .chatEntry .chatEntryControls > .chatSubmitButton::after { content: var(--dr-send, "SEND"); font: 700 11px var(--dr-label-font); }
+html.dr-chat-on .chatEntry .chatEntryControls > .chatSubmitButton svg { display: none !important; }
+/* a call with one person: the same three buttons in the message box, without Steam's green */
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive),
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive) :is(.buttonsContainer, .activeVoiceControls, .activeVoiceFlexBox, .activeVoiceButtons) {
+  display: flex !important; align-items: center; width: auto !important; min-width: 0 !important; height: 50px !important;
+  margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive),
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive) .buttonsContainer { position: static !important; flex: none !important; max-width: none !important; justify-content: flex-start; }
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive) { border-left: 1px solid var(--dr-line) !important; }
+html.dr-chat-on .chatEntry .activeVoiceButtons button {
+  flex: none !important; display: flex !important; align-items: center; justify-content: center; width: 38px !important;
+  min-width: 38px !important; max-width: none !important; height: 50px !important; max-height: none !important; margin: 0 !important;
+  padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+html.dr-chat-on .chatEntry .activeVoiceButtons button:hover { background: var(--dr-raise) !important; }
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive) :is(.VoiceToggleIconCtn, .VoiceIconCtn) {
+  position: static !important; display: flex !important; width: 20px !important; height: 20px !important; margin: 0 !important;
+  padding: 0 !important;
+}
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive) svg {
+  position: static !important; display: block; width: 20px !important; height: 20px !important; margin: 0 !important;
+  filter: none !important;
+}
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive) svg * { fill: var(--dr-accent) !important; }
+html.dr-chat-on .chatEntry .ChatMessageEntryVoice:not(.Inactive) button.disabled svg * { fill: var(--dr-dim) !important; }
+/* and the bar Steam puts above the messages for it */
+html.dr-chat-on .OneOnOneVoiceRoomControls {
+  box-sizing: border-box; min-height: 44px; padding: 0 12px !important; margin: 0 !important; align-items: center !important; gap: 10px;
+  background: var(--dr-panel) !important; border: 0 !important; border-bottom: 1px solid var(--dr-line-strong) !important;
+  box-shadow: inset 0 2px 0 var(--dr-accent) !important;
+}
+html.dr-chat-on .OneOnOneVoiceRoomControls::before, html.dr-chat-on .OneOnOneVoiceRoomControls::after { display: none !important; }
+html.dr-chat-on .OneOnOneVoiceRoomControls .VoiceToggleIconCtn svg * { fill: var(--dr-muted) !important; }
+html.dr-chat-on .OneOnOneVoiceRoomControls .OneOnOneVoiceMembers { flex: 1 1 0 !important; min-width: 0; align-items: center !important; gap: 8px; background: transparent !important; }
+html.dr-chat-on .OneOnOneVoiceRoomControls button.inviteButton {
+  flex: none; height: 28px !important; min-height: 0 !important; margin: 0 !important; padding: 0 14px !important; border: 0 !important;
+  border-radius: 0 !important; background: var(--dr-accent) !important; background-image: none !important; box-shadow: none !important;
+  color: var(--dr-accent-ink) !important; font: 700 11px/28px var(--dr-label-font) !important; text-transform: var(--dr-label-case);
+  text-shadow: none !important; clip-path: var(--dr-cut);
+}
+html.dr-chat-on .OneOnOneVoiceRoomControls button.inviteButton:hover { background: var(--dr-text) !important; }
+html.dr-chat-on .OneOnOneVoiceRoomControls .friend {
+  width: 30px !important; height: 30px !important; min-height: 0 !important; margin: 0 6px 0 0 !important; padding: 0 !important;
+  box-sizing: border-box; flex: none; background: transparent !important; box-shadow: none !important;
+  border: 1px solid var(--dr-line-strong) !important;
+}
+html.dr-chat-on .OneOnOneVoiceRoomControls .friend.speaking { border-color: var(--dr-accent) !important; }
+html.dr-chat-on .OneOnOneVoiceRoomControls .friend :is(.avatarHolder, img.avatar) {
+  position: static !important; display: block; width: 28px !important; height: 28px !important; margin: 0 !important; padding: 0 !important;
+  border: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+html.dr-chat-on .OneOnOneVoiceRoomControls .friend :is(.avatarStatus, .labelHolder) { display: none !important; }
+html.dr-chat-on .OneOnOneVoiceRoomControls .OneOnOneVoiceStatusLabel {
+  flex: 1 1 0; min-width: 0; height: auto !important; margin: 0 !important; padding: 0 !important; font-size: 12px !important;
+  line-height: 16px !important; color: var(--dr-muted) !important; text-shadow: none !important; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.dr-chat-on .window_resize_grip { opacity: 0 !important; }

@@ -1,0 +1,116 @@
+/* Drifter - chat: the messages. */
+
+/* messages: who and when, then what they said, on a line; yours in the accent */
+html.dr-chat-on .chatHistoryScroll {
+  display: flex !important; flex-direction: column; padding: 0 !important;
+  background: var(--dr-bg) radial-gradient(color-mix(in srgb, var(--dr-line) 75%, var(--dr-bg)) 1px, transparent 1px) 0 0 / 16px 16px !important;
+}
+html.dr-chat-on .chatHistory { margin: auto 0 0 !important; width: auto !important; padding: 20px 18px 26px !important; flex: none; background: transparent !important; }
+html.dr-chat-on .chatHistory .ChatMessageBlock {
+  display: block !important; margin: 0 0 12px !important; padding: 0 0 0 14px !important; border: 0 !important;
+  border-left: 2px solid var(--dr-line-strong) !important; background: transparent !important;
+}
+html.dr-chat-on .chatHistory .ChatMessageBlock:has(> .ChatSpeaker.isCurrentUser) { border-left-color: var(--dr-accent) !important; }
+html.dr-chat-on .chatHistory .ChatMessageBlock > .ChatSpeaker,
+html.dr-chat-on .chatHistory .ChatMessageBlock > .ChatSpeaker > .speaker {
+  display: flex !important; align-items: center; gap: 10px; float: none !important; width: auto !important; height: auto !important;
+  min-width: 0; margin: 0 !important; padding: 0 !important; background: transparent !important;
+}
+html.dr-chat-on .chatHistory .ChatSpeaker .speakerHoverArea {
+  display: block !important; flex: 0 1 auto; min-width: 0; width: auto !important; height: auto !important; margin: 0 !important;
+  padding: 0 !important; text-align: left; background: transparent !important;
+}
+html.dr-chat-on .chatHistory .ChatSpeaker :is(.speakerStatus, .rankIcon, .avatarStatus),
+html.dr-chat-on .chatHistory .ChatSpeaker .speakerHoverArea > :has(> .speakerAvatar) { display: none !important; }
+html.dr-chat-on .chatHistory .ChatSpeaker .speakerName {
+  display: block !important; float: none !important; margin: 0 !important; padding: 0 !important;
+  font: 700 11px/17px var(--dr-label-font) !important; text-transform: var(--dr-label-case) !important; letter-spacing: 0 !important;
+  color: var(--dr-text) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html.dr-chat-on .chatHistory .ChatSpeaker.isCurrentUser .speakerName { font-size: 0 !important; line-height: 0 !important; }
+html.dr-chat-on .chatHistory .ChatSpeaker.isCurrentUser .speakerName::after { display: block; content: var(--dr-you, "you"); font: 700 11px/17px var(--dr-label-font); color: var(--dr-accent); }
+html.dr-chat-on .chatHistory .ChatSpeaker .speakerTimeStamp { flex: none; float: none !important; margin: 0 !important; padding: 0 !important; }
+html.dr-chat-on .chatHistory :is(.speakerTimeStamp, .FriendChatTimeStamp) {
+  font: 400 11px/17px var(--dr-label-font) !important; color: var(--dr-dim) !important; text-transform: none !important;
+  letter-spacing: 0 !important; border: 0 !important; white-space: nowrap; opacity: 1 !important;
+}
+html.dr-chat-on .chatHistory .ChatMessageBlock > .msg {
+  position: relative; margin: 0 !important; padding: 1px 0 2px !important; min-width: 0; width: auto !important; border: 0 !important;
+  background: transparent !important; color: var(--dr-text) !important; line-height: 1.45 !important;
+}
+html.dr-chat-on .chatHistory .ChatMessageBlock > .msg .msgText { margin: 0 !important; padding: 0 !important; line-height: 1.45 !important; color: var(--dr-text) !important; overflow-wrap: anywhere; }
+/* the time of the later lines shows when you point at them */
+html.dr-chat-on .chatHistory .ChatMessageBlock > .msg > .FriendChatTimeStamp {
+  position: absolute !important; right: 0 !important; left: auto !important; top: 0 !important; width: auto !important; margin: 0 !important;
+  padding: 3px 0 3px 10px !important; background: var(--dr-bg) !important; opacity: 0 !important; pointer-events: none;
+}
+html.dr-chat-on .chatHistory .ChatMessageBlock > .msg:hover > .FriendChatTimeStamp { opacity: 1 !important; }
+html.dr-chat-on .chatHistory .msg.timeDivision {
+  display: flex !important; align-items: center; gap: 10px; margin: 10px 0 14px !important; padding: 0 !important;
+  font: 400 11px/16px var(--dr-label-font) !important; text-transform: var(--dr-label-case); color: var(--dr-dim) !important;
+  background: transparent !important;
+}
+html.dr-chat-on .chatHistory .msg.timeDivision :is(.preHorizDivider, .horizDivider) {
+  flex: 1 !important; width: auto !important; height: 1px !important; margin: 0 !important; background: var(--dr-line) !important;
+  border: 0 !important;
+}
+html.dr-chat-on .chatHistory .msg.timeDivision .preHorizDivider { order: -2; }
+html.dr-chat-on .chatHistory .msg.timeDivision .horizDivider { order: 2; }
+html.dr-chat-on .chatHistory .msg.timeDivision::before { content: '//'; order: -1; margin-right: -2px; }
+html.dr-chat-on .chatHistory .msg img:not(.emoticon, .avatar) { border-radius: 0 !important; }
+html.dr-chat-on .chatHistory .mention { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; padding: 1px 5px; font-weight: 600; }
+
+/* game invites */
+html.dr-chat-on .chatHistory .ChatMessageInvite {
+  display: flex !important; align-items: stretch !important; margin: 0 0 12px !important; padding: 0 !important; min-height: 64px;
+  border: 1px solid var(--dr-line-strong) !important; background: var(--dr-bg) !important; background-image: none !important;
+  box-shadow: none !important; border-radius: 0 !important; overflow: hidden !important;
+}
+html.dr-chat-on .chatHistory .ChatMessageInvite .leftInviteContainer {
+  position: relative; flex: none; width: 137px !important; height: auto !important; margin: 0 !important; padding: 0 !important;
+  overflow: hidden !important;
+}
+html.dr-chat-on .chatHistory .ChatMessageInvite .leftInviteContainer img {
+  position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important;
+  object-fit: cover; box-shadow: none !important;
+}
+html.dr-chat-on .chatHistory .ChatMessageInvite :is(.productImageBlur, .noisePattern) { display: none !important; }
+html.dr-chat-on .chatHistory .ChatMessageInvite .rightInviteContainer {
+  position: relative; flex: 1; min-width: 0; display: flex !important; flex-direction: row !important; align-items: stretch !important;
+  margin: 0 !important; padding: 0 !important; background: transparent !important;
+}
+html.dr-chat-on .chatHistory .ChatMessageInvite .centerBlock {
+  flex: 1; min-width: 0; display: flex !important; flex-direction: column; justify-content: center; gap: 3px; margin: 0 !important;
+  padding: 10px 14px !important;
+}
+html.dr-chat-on .chatHistory .ChatMessageInvite .invitedTimeLabel { display: none !important; }
+html.dr-chat-on .chatHistory .ChatMessageInvite .productName {
+  order: -1; letter-spacing: 0 !important; text-transform: none !important; font-size: 14px !important; line-height: 1.2 !important;
+  font-weight: 600 !important; color: var(--dr-text) !important; margin: 0 !important; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.dr-chat-on .chatHistory .ChatMessageInvite .inviteLabel {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0 !important; font-size: 12px !important;
+  line-height: 1.2 !important; color: var(--dr-muted) !important; margin: 0 !important;
+}
+html.dr-chat-on .chatHistory .ChatMessageInvite .acceptButtonsGroup {
+  flex: none; display: flex !important; flex-direction: row !important; height: auto !important; min-width: 0 !important;
+  align-items: stretch; margin: 0 !important; padding: 0 !important;
+}
+html.dr-chat-on .chatHistory .ChatMessageInvite button {
+  align-self: stretch; height: auto !important; max-height: none !important; width: auto !important; min-width: 0 !important;
+  margin: 0 !important; padding: 0 20px !important; border: 0 !important; border-radius: 0 !important;
+  background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; font: 700 11px var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+}
+html.dr-chat-on .chatHistory .ChatMessageInvite .closeButton {
+  position: static !important; width: 32px !important; height: auto !important; margin: 0 !important; padding: 0 10px !important;
+  box-sizing: border-box; display: flex !important; align-items: center; border-left: 1px solid var(--dr-line); opacity: 1 !important;
+  background: transparent !important;
+}
+
+/* typing, and the way back down */
+html.dr-chat-on .FriendChatTypingNotification {
+  left: 0 !important; right: 14px !important; width: auto !important; margin: 0 !important; padding: 6px 20px 10px 18px !important;
+  background: var(--dr-bg) !important; color: var(--dr-dim) !important; text-transform: none !important;
+}

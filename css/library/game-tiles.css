@@ -1,0 +1,130 @@
+/* Drifter - a game's page (js/main/game-page.js): the art and the bar, then the news, friends
+   and hours over a row of tiles. Everything here waits for html.dr-game-on: with the
+   switch off, Steam's own page keeps its sizes. */
+
+/* js/main/game-page.js counts with the same sizes, and sets --dr-hero-h: the whole picture */
+html.dr-game-on { --dr-bar-h: 72px; --dr-dock-h: 168px; --dr-side: 40px; }
+@media (max-height: 940px), (max-width: 1500px) {
+  html.dr-game-on { --dr-bar-h: 60px; --dr-dock-h: 116px; --dr-side: 24px; }
+}
+@media (max-height: 800px) { html.dr-game-on { --dr-dock-h: 64px; } }
+
+html.dr-game-on .MainPanel .Header .TopCapsule { height: var(--dr-hero-h, auto) !important; min-height: 0 !important; }
+html.dr-game-on .MainPanel .Header .TopCapsule .HeaderBackgroundImage { height: 100% !important; }
+html.dr-game-on .Header .TopCapsule > #dr-title#dr-title { left: var(--dr-side); right: 140px !important; bottom: 28px !important; }
+html.dr-game-on #dr-title .dr-path { display: none; }
+/* shade under the name, for art that is bright there; a logo needs none */
+html.dr-game-on.dr-title-on .MainPanel .Header .TopCapsule::after {
+  content: ""; position: absolute; z-index: 2; inset: 50% 0 0; pointer-events: none;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--dr-bg) 88%, transparent), color-mix(in srgb, var(--dr-bg) 45%, transparent) 45%, transparent);
+}
+html.dr-game-on #dr-title h1 { font-size: 52px; letter-spacing: -.03em; line-height: 1.05; }
+/* the plugin's strip: its hours are in the page */
+html.dr-game-on .Header .TopCapsule > #hltb-for-millennium { display: none !important; }
+
+/* the bar: achievements and the size are tiles now, the links a menu */
+html.dr-game-on .MainPanel .PlayBar { --dr-bar: var(--dr-bar-h); }
+html.dr-game-on .AppDetailsMain > .PlayBar.Container,
+html.dr-game-on .AppDetailsMain > .PlayBar.Container .PlayBar { --dr-bar: 48px; }
+html.dr-game-on .MainPanel .PlayBar .PlayButtonContainer { min-width: 220px; }
+html.dr-game-on .MainPanel .PlayBar .GameStatsSection > :is([data-size-on-disk], :has(.MiniAchievements), .MiniAchievements) { display: none !important; }
+html.dr-game-on .MainPanel .PlayBar .AppButtonsContainer .MenuButton { width: 60px !important; }
+html.dr-game-on .MainPanel .LinksSection { display: none !important; }
+
+html.dr-game-on .MainPanel .PlayBar .RightControls { flex-direction: row !important; }
+#dr-goto { position: relative; display: flex; }
+#dr-goto button {
+  border: none; background: none; border-radius: 0; margin: 0; cursor: pointer; white-space: nowrap;
+  font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 12px; color: var(--dr-muted);
+}
+#dr-goto > button { height: var(--dr-bar); padding: 0 24px; border-left: 1px solid var(--dr-line); }
+#dr-goto > button::after { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 2px 3px 12px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+#dr-goto button:is(:hover, :focus-visible, [aria-expanded=true]) { background: var(--dr-raise); color: var(--dr-text); }
+#dr-goto .list { position: absolute; top: 100%; right: 0; z-index: 20; min-width: 200px; background: var(--dr-panel); border: 1px solid var(--dr-line-strong); }
+#dr-goto .list[hidden] { display: none; }
+#dr-goto .list button { display: block; width: 100%; height: 40px; padding: 0 20px; text-align: left; border-bottom: 1px solid var(--dr-row); }
+html.dr-game-on .MainPanel .PlayBar, html.dr-game-on .MainPanel .PlayBar .InnerContainer.Panel { overflow: visible !important; }
+
+[data-dr-bar] { position: relative; z-index: 5 !important; } /* Steam gives every part 1 */
+
+/* Steam's own sections wait behind */
+html.dr-game-on:not(.dr-game-stock) [data-dr-stock] { display: none !important; }
+html.dr-game-stock #dr-game { min-height: 0; }
+html.dr-game-stock #dr-game .dr-dock { display: none; }
+
+#dr-game {
+  container: dr-game / inline-size; position: relative; z-index: 1;
+  display: flex; flex-direction: column; box-sizing: border-box;
+  min-height: calc(var(--dr-game-room, 100vh) - var(--dr-hero-h, 320px) - var(--dr-bar-h) - 2px);
+  background: var(--dr-bg); color: var(--dr-text); font-size: 15px;
+}
+#dr-game button { font: inherit; color: inherit; text-align: left; background: none; border: none; border-radius: 0; padding: 0; cursor: pointer; }
+#dr-game h2 { margin: 0; font-size: 15px; line-height: 20px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--dr-muted); }
+#dr-game .k { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 11px; line-height: 14px; color: var(--dr-dim); white-space: nowrap; }
+#dr-game .a { color: var(--dr-accent); }
+#dr-game .d { color: var(--dr-dim); }
+#dr-game b { font-weight: 600; }
+#dr-game p { margin: 0; padding: 12px 0; color: var(--dr-dim); line-height: 1.5; }
+#dr-game img { display: block; object-fit: cover; flex: none; }
+#dr-game header { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 20px; margin-bottom: 16px; }
+#dr-game .more { flex: none; color: var(--dr-muted); font-size: 14px; }
+#dr-game button.more:is(:hover, :focus-visible) { color: var(--dr-accent); }
+#dr-game .ln { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; box-sizing: border-box; padding: 8px 0; border-bottom: 1px solid var(--dr-row); }
+#dr-game .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; line-height: 19px; }
+#dr-game .tx > *, #dr-game .tx.one { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dr-game .tx.one { display: block; color: var(--dr-muted); }
+#dr-game .tx.one b { color: var(--dr-text); }
+#dr-game .tx .d, #dr-game .tx .a { font-size: 14px; }
+#dr-game .face { width: 40px; height: 40px; }
+#dr-game .dr-faces { display: flex; align-items: center; gap: 8px; padding-top: 22px; }
+#dr-game .dr-faces .face { width: 34px; height: 34px; }
+#dr-game .dr-b {
+  flex: none; height: 30px; padding: 0 14px; border: 1px solid var(--dr-line-strong);
+  font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+#dr-game .dr-b:is(:hover, :focus-visible) { border-color: var(--dr-accent); color: var(--dr-accent); }
+#dr-game .dr-b:disabled { border-color: var(--dr-line); color: var(--dr-faint); cursor: default; }
+#dr-game .dr-b.fill { align-self: flex-start; background: var(--dr-accent); border-color: var(--dr-accent); color: var(--dr-accent-ink); }
+#dr-game .dr-b.link { border: none; padding: 0; color: var(--dr-accent); }
+#dr-game :is(button, input):focus-visible { outline: 1px solid var(--dr-accent); outline-offset: 2px; }
+#dr-game .sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; color: var(--dr-muted); font-size: 14px; line-height: 1.5; }
+#dr-game .track { height: 6px; background: var(--dr-raise); }
+#dr-game .track i { display: block; height: 100%; background: var(--dr-accent); }
+
+/* nothing open: news, friends, hours */
+#dr-game .dr-mid { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr); }
+#dr-game .dr-mid.few { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+#dr-game .dr-mid > section { padding: 30px var(--dr-side); border-right: 1px solid var(--dr-line); }
+#dr-game .dr-mid > section:last-child { border-right: none; }
+#dr-game .dr-mid.back { display: flex; flex: none; padding: 16px var(--dr-side); border-bottom: 1px solid var(--dr-line); }
+#dr-game .dr-gnews { display: flex; flex-direction: column; min-height: 0; }
+#dr-game .dr-gnews .pic { width: 100%; flex: 1 1 150px; height: 0; min-height: 150px; max-height: 460px; }
+/* the picture whole, its story beside it */
+#dr-game .dr-gstory { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); grid-template-rows: auto auto 1fr; column-gap: 28px; align-items: start; }
+#dr-game .dr-gstory .pic { grid-row: 1 / span 3; width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: 16 / 9; }
+#dr-game .dr-gstory > :not(.pic) { grid-column: 2; }
+#dr-game .dr-gstory .k { margin: 2px 0 12px; font-size: 12px; }
+#dr-game .dr-gstory b { font-size: 24px; line-height: 30px; letter-spacing: -.01em; overflow-wrap: anywhere; }
+#dr-game .dr-gstory b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+#dr-game .dr-gstory .sum { margin-top: 10px; -webkit-line-clamp: 4; }
+#dr-game .dr-gstory:hover b { color: var(--dr-accent); }
+#dr-game .older { margin-top: 24px; border-top: 1px solid var(--dr-row); }
+#dr-game .older .ln:last-child { border-bottom: none; }
+#dr-game .dr-ghours .gap { height: 36px; }
+#dr-game .dr-ghours .big { padding: 0; margin: 0 0 20px; font-size: 17px; line-height: 40px; }
+#dr-game .dr-ghours .big b { font-size: 34px; letter-spacing: -.02em; color: var(--dr-text); }
+#dr-game .dr-ghours .track { margin-bottom: 16px; }
+#dr-game .dr-ghours .ln { min-height: 44px; justify-content: space-between; }
+
+/* the tiles */
+#dr-game .dr-dock { flex: none; display: grid; grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr)); height: var(--dr-dock-h); border-top: 1px solid var(--dr-line); }
+#dr-game .dr-tile { display: flex; flex-direction: column; min-width: 0; padding: 22px 24px 20px; border-right: 1px solid var(--dr-line); }
+#dr-game .dr-tile:last-child { border-right: none; }
+#dr-game .dr-tile > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dr-game .dr-tile .nm { color: var(--dr-muted); line-height: 20px; }
+#dr-game .dr-tile .num { margin-top: auto; font-size: 17px; line-height: 36px; color: var(--dr-dim); }
+#dr-game .dr-tile .num b { font-size: 29px; letter-spacing: -.02em; color: var(--dr-text); }
+#dr-game .dr-tile .sub { font-size: 13px; line-height: 20px; min-height: 20px; color: var(--dr-dim); }
+#dr-game .dr-tile:hover { background: var(--dr-raise); }
+#dr-game .dr-tile.on, #dr-game .dr-tile.on :is(span, b) { background: var(--dr-accent); color: var(--dr-accent-ink); }
+#dr-game .dr-tile:focus-visible { outline-offset: -3px; }

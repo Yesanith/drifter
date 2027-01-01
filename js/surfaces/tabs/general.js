@@ -6,10 +6,17 @@ import { act, big, field, isMenu, meter, propsIn, radio, setting, toggle, wish, 
 
 const view = { open: '' }; // the row whose choices are shown
 
-// "5.82 MB" or "5,82 MB" as a number
+// "5.82 MB", "5,82 MB" or "1,024.5 MB" as a number: the last sign is the decimal one, unless
+// three digits follow a single sign of its kind and no other is there ("1,024 KB")
+const num = (t) => {
+  const at = Math.max(t.lastIndexOf('.'), t.lastIndexOf(',')), all = t.replace(/[.,]/g, '');
+  const signs = t.length - all.length, tail = t.length - at - 1;
+  if (at < 0 || (tail === 3 && new Set(t.replace(/\d/g, '')).size === 1 && !/^0/.test(t))) return Number(all);
+  return signs ? Number(t.slice(0, at).replace(/[.,]/g, '') + '.' + t.slice(at + 1)) : Number(all);
+};
 const size = (t) => {
   const m = String(t || '').match(/([\d.,]+)\s*([KMGT]?)i?B/i);
-  return m ? parseFloat(m[1].replace(',', '.')) * 1024 ** ' KMGT'.indexOf((m[2] || ' ').toUpperCase()) : 0;
+  return m ? num(m[1]) * 1024 ** ' KMGT'.indexOf((m[2] || ' ').toUpperCase()) : 0;
 };
 
 export function general(ctx) {

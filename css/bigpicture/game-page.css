@@ -1,0 +1,38 @@
+/* Drifter - Big Picture: a game's page, the settings' menu, the overlay. */
+
+/* ═══════════ LAYOUT - Big Picture game page board: the name as text ═══════════ */
+html.dr-title-on body.GamepadUIPopupWindowBody .Header .TopCapsule .TitleImageContainer { display: none !important; }
+body.GamepadUIPopupWindowBody .Header .TopCapsule .TopGradient { background: linear-gradient(0deg, var(--dr-bg), transparent) !important; top: auto !important; bottom: 0 !important; height: 60% !important; }
+body.GamepadUIPopupWindowBody #dr-title {
+  position: absolute;
+  left: 48px; right: 48px; bottom: 40px;
+  z-index: 3;
+  display: flex; flex-direction: column; gap: 10px;
+  pointer-events: none;
+}
+body.GamepadUIPopupWindowBody #dr-title .dr-path { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 15px; color: var(--dr-accent); }
+body.GamepadUIPopupWindowBody #dr-title h1 { margin: 0; font-size: 72px; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--dr-text); }
+/* the play strip: one bordered row of cells */
+body.GamepadUIPopupWindowBody .PlayBar .InnerContainer { border: 1px solid var(--dr-line) !important; background: var(--dr-bg) !important; }
+body.GamepadUIPopupWindowBody .PlayBar .GameStat { border-left: 1px solid var(--dr-line); padding: 0 22px !important; }
+body.GamepadUIPopupWindowBody .PlayBar .GameStatIcon { display: none !important; }
+body.GamepadUIPopupWindowBody .PlayBarDetailLabel { color: var(--dr-text) !important; font-size: 20px !important; font-weight: 600; }
+/* settings: the menu with an accent bar on the open page */
+body.GamepadUIPopupWindowBody .PagedSettingsDialog_PageListItem {
+  font-family: var(--dr-label-font) !important;
+  text-transform: var(--dr-label-case);
+  border-left: 3px solid transparent;
+}
+body.GamepadUIPopupWindowBody .PagedSettingsDialog_PageListItem.Active,
+body.GamepadUIPopupWindowBody .PagedSettingsDialog_PageListItem.gpfocus {
+  border-left-color: var(--dr-accent);
+  background: var(--dr-raise) !important;
+  color: var(--dr-text) !important;
+}
+body.GamepadUIPopupWindowBody .PagedSettingsDialog_Title { font-size: 32px !important; font-weight: 700; letter-spacing: -.02em; }
+
+/* The overlay a controller opens over a game is Big Picture's window too: nothing of its own
+   behind the page there, or the game could not be seen. Its menu is a view of its own. */
+html[data-dr-ov=pad] body.GamepadUIPopupWindowBody,
+html[data-dr-ov=pad] body.GamepadUIPopupWindowBody .BasicUI.GamepadMode,
+html.dr-bpm-view body:has(.AppRunningControls) { background: transparent !important; }

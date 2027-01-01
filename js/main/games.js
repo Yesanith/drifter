@@ -1,5 +1,5 @@
 // Drifter - Steam's list of games: finding one, its numbers, its pictures, opening it.
-import { PLAIN, CDN, mayShow, fmtHours, daysSince, locale } from '../common.js';
+import { PLAIN, CDN, shared, quiet, mayShow, fmtHours, daysSince, locale } from '../common.js';
 import { L } from './words.js';
 
 function appList() {
@@ -13,6 +13,8 @@ function appList() {
   return null;
 }
 
+const listed = (a) => (a.visible_in_game_list === false ? 0 : 1);
+const played = (a) => a.minutes_playtime_forever || 0;
 let byName = null;
 export let byId = null;
 let builtAt = 0;
@@ -24,7 +26,9 @@ export function hoursIndex() {
   byId = new Map();
   for (const a of list) {
     if (!a || !a.display_name) continue;
-    byName.set(a.display_name.trim(), a);
+    // two with the same name: the one in the list, then the one played more
+    const name = a.display_name.trim(), had = byName.get(name);
+    if (!had || listed(a) - listed(had) > 0 || (listed(a) === listed(had) && played(a) > played(had))) byName.set(name, a);
     byId.set(String(a.appid), a);
   }
   builtAt = Date.now();
@@ -55,15 +59,17 @@ export function setImg(img, urls) {
   img.onerror = next;
   next();
 }
-export function portraitUrls(o, app) {
-  const out = [];
-  for (const fn of ['GetCachedVerticalCapsuleURL', 'GetVerticalCapsuleURLForApp']) {
-    try { const v = o.appStore[fn](app); if (v) out.push(...(Array.isArray(v) ? v : [v])); } catch (e) { /* not in this client */ }
-  }
-  out.push('/assets/' + app.appid + '/library_600x900.jpg', CDN(app.appid) + '/library_600x900.jpg');
-  return out;
-}
-export const heroUrls = (app) => ['/assets/' + app.appid + '/library_hero.jpg', CDN(app.appid) + '/library_hero.jpg'];
+// Steam's own addresses first: the user's own artwork, then the store's newest
+export const heroUrls = (app) => [
+  quiet('hero', () => shared().appDetailsStore.GetHeroImage(app).strHeroURL),
+  '/assets/' + app.appid + '/library_hero.jpg', CDN(app.appid) + '/library_hero.jpg'
+].filter(Boolean);
+// a wide picture with the game's name on it
+export const wideUrls = (app) => [
+  // a game that is not in the library is known by its number only
+  ...(app.display_name && quiet('wide', () => shared().appDetailsStore.GetHeaderImages(app)) || []),
+  '/assets/' + app.appid + '/header.jpg', CDN(app.appid) + '/header.jpg'
+];
 export function openGame(o, id) {
   try { o.SteamUIStore.Navigate('/library/app/' + id); } catch (e) {
     try { o.SteamClient.URL.ExecuteSteamURL('steam://nav/games/details/' + id); } catch (e2) { /* stays */ }
@@ -88,5 +94,5 @@ export function recentGames(o, n) {
 export function gameOf(node) {
   const img = node.querySelector('img');
   const m = img && (img.currentSrc || img.src).match(/\/(?:assets|apps|customimages)\/(\d+)/);
-  return m && byId.get(m[1]);
+  return m && byId && byId.get(m[1]);
 }

@@ -1,0 +1,79 @@
+/* Drifter - the library home as it was until 0.9.3, for the switch «Library home → Classic». */
+
+/* LAYOUT - library home (js/main/home-classic.js draws #dr-home-old)
+   banner two fifths of the window · "// LAST PLAYED · OPEN GAME PAGE →" · 56 px title · PLAY
+   · four-cell stats strip · one row of recent games · Steam's own news row */
+html.dr-home-classic .ShowcaseOuter:has(.RecentGame) { display: none !important; }
+
+#dr-home-old { position: relative; display: flex; flex-direction: column; color: var(--dr-text); margin-bottom: 8px; }
+#dr-home-old button { font: inherit; color: inherit; cursor: pointer; }
+#dr-home-old .dr-hero {
+  position: relative;
+  height: clamp(320px, 40vh, 620px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--dr-line);
+  background: var(--dr-panel);
+}
+#dr-home-old .dr-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+#dr-home-old .dr-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--dr-bg), color-mix(in srgb, var(--dr-bg) 20%, transparent) 80%); }
+
+#dr-home-old .dr-head {
+  position: relative;
+  margin-top: -110px;
+  padding: 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+#dr-home-old .dr-head-left { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+#dr-home-old .dr-kicker {
+  align-self: flex-start;
+  background: none; border: none; padding: 0;
+  font-family: var(--dr-label-font);
+  text-transform: var(--dr-label-case);
+  font-size: 12px;
+  color: var(--dr-accent);
+}
+#dr-home-old .dr-kicker:hover { text-decoration: underline; }
+#dr-home-old .dr-title { margin: 0; font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dr-home-old .dr-actions { display: flex; }
+#dr-home-old .dr-play {
+  height: 52px; padding: 0 40px; border: none;
+  background: var(--dr-accent); color: var(--dr-accent-ink);
+  font-family: var(--dr-label-font); text-transform: var(--dr-label-case);
+  font-weight: 700; font-size: 15px;
+}
+#dr-home-old .dr-play:hover { filter: brightness(1.08); }
+#dr-home-old .dr-more {
+  width: 52px; height: 52px;
+  border: 1px solid var(--dr-line-strong); border-left: none;
+  background: var(--dr-bg); font-size: 18px;
+}
+#dr-home-old .dr-more:hover { background: var(--dr-raise); }
+
+#dr-home-old .dr-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 28px 24px 0;
+  border: 1px solid var(--dr-line);
+}
+#dr-home-old .dr-stat { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid var(--dr-line); }
+#dr-home-old .dr-stat:last-child { border-right: none; }
+#dr-home-old .dr-stat-k { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 11px; color: var(--dr-dim); }
+#dr-home-old .dr-stat-v { font-size: 22px; font-weight: 600; }
+
+#dr-home-old .dr-recent { display: flex; flex-direction: column; gap: 14px; padding: 24px 24px 8px; }
+#dr-home-old .dr-recent-head h2 { margin: 0; font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 12px; font-weight: 500; color: var(--dr-muted); }
+/* one row, as many covers as fit; the rest are cut off */
+#dr-home-old .dr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-rows: 0; grid-template-rows: auto; gap: 0 12px; overflow: clip; }
+#dr-home-old .dr-card {
+  display: flex; flex-direction: column; padding: 0; text-align: left;
+  border: 1px solid var(--dr-line); background: var(--dr-panel);
+}
+#dr-home-old .dr-card:hover { border-color: var(--dr-line-hover); }
+#dr-home-old .dr-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+#dr-home-old .dr-card-meta { width: 100%; box-sizing: border-box; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+#dr-home-old .dr-card-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#dr-home-old .dr-card-hrs { font-family: var(--dr-label-font); font-size: 11px; color: var(--dr-dim); }

@@ -1,0 +1,47 @@
+/* Drifter - Big Picture: the Steam menu and Quick Access. */
+
+/* The Steam menu and Quick Access (views dressed by js/main/big-picture.js). Their own
+   class names are unknown to the theme, so the rules are general: dark panels,
+   square corners, the accent on what is selected or focused. */
+html.dr-bpm-view body {
+  & [class*=Panel],
+  & [class*=Container]:not([class*=Image]) { border-radius: 0 !important; }
+  & .gpfocus,
+  & .gpfocuswithin > .gpfocus { box-shadow: inset 3px 0 0 var(--dr-accent) !important; }
+  & .gpfocus { background: var(--dr-raise) !important; }
+  & .Toggle { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line-hover) !important; }
+  & .Toggle.On { background: var(--dr-accent) !important; box-shadow: none !important; }
+  & .Toggle .ToggleRail,
+  & .Toggle .ToggleRail::before { opacity: 0 !important; }
+  & .Toggle .ToggleSwitch { background: var(--dr-dim) !important; transform: scale(.64); }
+  & .Toggle.On .ToggleSwitch { background: var(--dr-accent-ink) !important; }
+  & .SliderTrack { background: var(--dr-line-strong) !important; }
+  & .SliderTrack::before { background: var(--dr-accent) !important; }
+  & .SliderHandle { background: var(--dr-text) !important; }
+}
+
+/* the Steam menu (MainMenu view) and Quick Access (QuickAccess view) */
+html.dr-bpm-view body {
+  & .Menu,
+  & .Menu.Panel {
+    background: var(--dr-panel) !important;
+    background-image: none !important;
+    box-shadow: inset -1px 0 0 var(--dr-line) !important;
+  }
+  & .FooterBoxShadow { background: none !important; box-shadow: none !important; }
+  & .ActiveDot { background: var(--dr-accent) !important; border-radius: 0 !important; }
+  & .Item.Active { background: var(--dr-raise) !important; }
+  & .Item.gpfocus,
+  & .Item:hover { background: var(--dr-raise) !important; box-shadow: inset 3px 0 0 var(--dr-accent) !important; }
+  & .ItemLabel,
+  & .ItemLabel .Content {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-size: 15px !important;
+  }
+  & .TabList .Tab.Selected { background: var(--dr-accent) !important; color: var(--dr-accent-ink) !important; }
+  & .TabList .Tab.Selected svg { fill: var(--dr-accent-ink) !important; }
+  & .PanelOuterNav { background: var(--dr-panel) !important; }
+  & .QuickAccessMenu,
+  & .QuickAccessMenu .AllTabContents > div > div:first-child { background: var(--dr-panel) !important; }
+}

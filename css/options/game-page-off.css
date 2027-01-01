@@ -1,0 +1,2 @@
+/* switch «Game page → Classic»: the page as it was until 0.9.3, with Steam's own sections. js/main/game-page.js reads this */
+:root { --dr-game-page: off; }

@@ -5,12 +5,17 @@
 @import url("surfaces/popups.css"); /* pop-ups: posters */
 @import url("surfaces/properties.css"); /* game properties: header sheet */
 @import url("surfaces/properties-pages.css"); /* game properties: its pages */
+@import url("surfaces/properties-tabs.css"); /* game properties: what one page has alone */
 @import url("surfaces/recordings.css"); /* Recordings: stage and days */
 @import url("surfaces/servers.css"); /* Game Servers: seats */
 @import url("surfaces/small-mode.css"); /* Small Mode: launcher */
 @import url("surfaces/themes-page.css"); /* Millennium's themes page */
 @import url("surfaces/chat.css"); /* chat */
+@import url("surfaces/chat-side.css"); /* chat: who it is */
+@import url("surfaces/chat-messages.css"); /* chat: the messages */
+@import url("surfaces/chat-write.css"); /* chat: the message box */
 @import url("surfaces/group-chat.css"); /* chat: groups, channels, voice */
+@import url("surfaces/group-people.css"); /* chat: people in groups and calls */
 @import url("surfaces/chat-small.css"); /* chat: narrow and short windows */
 @import url("surfaces/install.css"); /* the install window: drives */
 @import url("surfaces/overlay.css"); /* the in-game overlay: console */

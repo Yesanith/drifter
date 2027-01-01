@@ -18,8 +18,11 @@ function media(o, game, done) {
   kept.set(game, now);
   const pics = async () => {
     const n = await o.SteamClient.Screenshots.GetAllAppsLocalScreenshotsCount(), out = [];
+    // reading every picture is long: only when there are more or fewer than before
+    if (had && had.all === n && had.pics) return had.pics;
     for (let i = 0; i < n; i += 1000) out.push(...await o.SteamClient.Screenshots.GetAllAppsLocalScreenshotsRange(i, Math.min(n, i + 1000) - 1));
-    return out.filter((x) => String(x.strGameID) === game).map((x) => ({ at: x.nCreated, pic: /^\w+:/.test(x.strUrl) ? x.strUrl : '/' + x.strUrl, url: 'screenshots/' + game + '/' + (x.bUploaded && x.ugcHandle ? x.ugcHandle : game + '_' + x.hHandle) }));
+    now.all = n;
+    return now.pics = out.filter((x) => String(x.strGameID) === game).map((x) => ({ at: x.nCreated, pic: /^\w+:/.test(x.strUrl) ? x.strUrl : '/' + x.strUrl, url: 'screenshots/' + game + '/' + (x.bUploaded && x.ugcHandle ? x.ugcHandle : game + '_' + x.hHandle) }));
   };
   const clips = async () => {
     const a = await (await steamService(o, 'GetClips')).GetClips({ game_id: game });

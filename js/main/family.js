@@ -24,10 +24,12 @@ function familyTexts() {
   return found.length ? (famTexts = found) : found;
 }
 export function familyCell() {
-  const row = [...document.querySelectorAll('.MainPanel .GameStatsSection')].find((e) => !e.closest('.AppDetailsMain > .PlayBar.Container'));
+  const main = document.querySelector('.AppDetailsMain'); // searched in, not the whole window
+  if (!main) return;
+  const row = [...main.querySelectorAll('.GameStatsSection')].find((e) => !e.closest('.AppDetailsMain > .PlayBar.Container'));
   if (!row) return;
   let say = null, line = null;
-  for (const r of document.querySelectorAll('.MainPanel .PlayBar .Row')) {
+  for (const r of main.querySelectorAll('.PlayBar .Row')) {
     if (r.querySelector('.GameStatsSection')) continue;
     const text = [...r.childNodes].filter((n) => !(n.matches && n.matches('[role=button]'))).map((n) => n.textContent).join('').trim();
     let hit = null;

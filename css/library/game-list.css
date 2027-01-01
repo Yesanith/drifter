@@ -83,7 +83,7 @@
 .Container.Selected { background: var(--dr-raise) !important; box-shadow: inset 3px 0 0 var(--dr-accent) !important; }
 .DownloadProgressSVG { color: var(--dr-accent) !important; }
 
-/* the HRS column (js/main/games.js puts each game's hours on its row) */
+/* the HRS column (js/main/game-list.js puts each game's hours on its row) */
 .GameListEntryContainer { position: relative; padding-left: 8px !important; }
 .GameListEntryContainer[data-dr-hrs]:not([data-dr-hrs=""]) { padding-right: 44px; box-sizing: border-box; }
 /* a long name ends in … instead of pushing the hours out of the list */

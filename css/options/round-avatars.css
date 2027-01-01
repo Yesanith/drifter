@@ -8,6 +8,9 @@ html body .currentUserAvatar.currentUserAvatar img,
 html body .Avatar.Avatar img,
 html body .AvatarContainer.AvatarContainer img,
 #dr-lanes .dr-person .pic,
-#dr-s-mini .pals img { border-radius: 50% !important; }
+#dr-s-mini .pals img,
+#dr-home .face,
+#dr-game .face,
+#dr-poster .txt img { border-radius: 50% !important; }
 /* Steam's straight status line cuts a round picture; the square beside the name says the same */
 html body .avatarHolder.avatarHolder.X-Small > .avatarStatus.right { display: none !important; }

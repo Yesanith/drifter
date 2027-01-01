@@ -1,0 +1,2 @@
+/* switch «Library home → Classic»: the home as it was until 0.9.3. js/main/home.js reads this */
+:root { --dr-home-new: off; }

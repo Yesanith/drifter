@@ -6,11 +6,17 @@
 @import url("library/top-cells.css"); /* the top row's own cells: add a game, downloads, friends */
 @import url("library/game-list.css"); /* the game list on the left, Small Mode's included */
 @import url("library/home.css"); /* the library home */
+@import url("library/home-classic.css"); /* the library home until 0.9.3 */
+@import url("library/news.css"); /* the News page */
 @import url("library/covers.css"); /* game covers, wherever they are */
 @import url("library/downloads.css"); /* the downloads page */
+@import url("library/download-now.css"); /* the downloads page: the current download */
 @import url("library/collections.css"); /* the collections, and the page of one collection */
 @import url("library/game-page.css"); /* a game's page: art, title, boxes */
 @import url("library/activity.css"); /* a game's page: news, activity, community posts */
 @import url("library/play-bar.css"); /* a game's page: the play bar */
 @import url("library/links.css"); /* a game's page: store page, DLC, guides … */
+@import url("library/game-tiles.css"); /* a game's page: the head, news, friends, hours, the tiles */
+@import url("library/game-panels.css"); /* a game's page: what an open tile shows */
+@import url("library/game-small.css"); /* a game's page: smaller windows */
 @import url("library/bottom-bar.css"); /* the bottom bar, and its message about updates */

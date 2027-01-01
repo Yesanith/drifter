@@ -36,7 +36,7 @@ export function recordings() {
   if (rec.game && !all.some((x) => x.game === rec.game)) rec.game = '';
   const list = all.filter((x) => !rec.game || x.game === rec.game);
   const sel = list.find((x) => x.id === rec.sel) || list[0] || null;
-  const key = [all.map((x) => x.id), dayKey(new Date()), rec.game, sel && sel.id, rec.grid, top, p.bHasNextPage, p.bFetchingNextPage].join('|');
+  const key = [all.map((x) => x.id + x.title), [...new Set(all.map((x) => x.game))].map((g) => appName(o, g)), dayKey(new Date()), rec.game, sel && sel.id, rec.grid, top, p.bHasNextPage, p.bFetchingNextPage].join('|');
   if (box.dataset.key === key) return;
   box.dataset.key = key;
   const again = () => { box.dataset.key = ''; quiet('recordings', recordings); };

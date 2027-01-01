@@ -96,6 +96,9 @@ function collectionBar() {
     }
     head.append(bar);
   }
+  // «friends playing»: Steam draws the covers again only when asked
+  const now = core.want === 'friends' ? [...core.playing()].sort().join() : null;
+  if (now !== coll.now) { const drawn = now !== null && coll.now != null; coll.now = now; if (drawn) coll.page.forceUpdate(); }
   const n = core.counts();
   for (const b of bar.children) {
     const k = b.dataset.k, on = core.want === k;

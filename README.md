@@ -38,9 +38,15 @@ Found a bug that isn't listed below? [Open an issue](https://github.com/Yesanith
 
 Most themes recolour Steam. Drifter also moves things around.
 
+### Library home
+
+Your last game with a play button, the ones before it, your hours, friends who are playing, and the news. **View all** opens a News page of its own.
+
 ### Game pages
 
-The game's name in large text, and one bar for everything: play, cloud status, playtime, achievements, and links to the store, guides and support.
+The whole header picture, one bar to play, and then news, friends and your hours. Achievements, screenshots, DLC, Workshop, trading cards, notes and game info are tiles that open in place.
+
+Prefer the old pages? Both have a **Classic** setting, and the home can go back to Steam's own.
 
 ![Game page](images/game.jpg)
 
@@ -78,10 +84,10 @@ The top bar, recordings, the server browser, settings and menus are redesigned t
 
 <img src="images/options.jpg" alt="Drifter's options" width="300" align="right">
 
-Pick an accent colour, or use your own. There are 18 more options beside the theme list in Millennium's settings:
+Pick an accent colour, or use your own. There are 19 more options beside the theme list in Millennium's settings:
 
 - **Look:** monospace labels, round avatars, less motion, top bar buttons
-- **Library:** list size and icons, home banner, news row, games that aren't installed
+- **Library:** new or classic home and game pages, list size and icons, news, games that aren't installed
 - **Store:** broadcasts, footer, blurring mature images
 - **Privacy:** show, blur or hide your wallet balance
 

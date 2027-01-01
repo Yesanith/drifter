@@ -1,13 +1,16 @@
 /* switch «Monochrome artwork»: art of games that are not installed is desaturated until
    pointed at; installed games keep their colours. js/main/covers.js marks what is not
    installed (data-dr-away) */
-[data-dr-away]:is(.LibraryItemBox, .dr-hero, .dr-card, .BasicGameCarouselItem, .GameCapsule) img,
+[data-dr-away]:is(.LibraryItemBox, .dr-last, .dr-row, #dr-home-old .dr-hero, #dr-home-old .dr-card, .BasicGameCarouselItem, .GameCapsule) img,
 .Header .TopCapsule[data-dr-away] .HeaderBackgroundImage img.ImgSrc {
   filter: saturate(.2) !important;
   transition: filter .2s, opacity .2s;
 }
-[data-dr-away]:is(.LibraryItemBox, .dr-hero, .dr-card):hover img,
-.dr-card[data-dr-away]:focus-visible img,
+[data-dr-away]:is(.LibraryItemBox, .dr-last, .dr-row, #dr-home-old .dr-hero, #dr-home-old .dr-card):hover img,
+.dr-row[data-dr-away]:focus-within img,
+#dr-home-old .dr-card[data-dr-away]:focus-visible img,
 .Header .TopCapsule[data-dr-away]:hover .HeaderBackgroundImage img.ImgSrc,
 body.GamepadUIPopupWindowBody .gpfocus img,
 body.GamepadUIPopupWindowBody .gpfocuswithin img { filter: none !important; }
+.Header .TopCapsule[data-dr-away] .HeaderBackgroundImage::before { filter: blur(28px) brightness(.4) saturate(.2) !important; }
+.Header .TopCapsule[data-dr-away]:hover .HeaderBackgroundImage::before { filter: blur(28px) brightness(.4) !important; }

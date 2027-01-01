@@ -5,7 +5,9 @@ const FRESH = 15 * 60e3, AGAIN = 60e3; // asked again after this long; sooner wh
 let ids = null, askedAt = -1e9, busy = false;
 
 async function ask(o) {
-  const country = (o.location.href.match(/COUNTRY=([A-Z]{2})/) || location.href.match(/COUNTRY=([A-Z]{2})/) || [])[1];
+  // Steam refuses the question without a country. Its main window drops it from the address once a page is opened; the address it started with keeps it
+  const first = o.performance.getEntriesByType('navigation').map((e) => e.name);
+  const country = ([o.location.href, location.href, ...first].join(' ').match(/COUNTRY=([A-Z]{2})/) || [])[1];
   const a = await askSteam(o, 'Wishlist', 'GetWishlistSortedFiltered', {
     steamid: o.App.m_CurrentUser.strSteamID,
     context: { language: 'english', steam_realm: 1, ...(country && { country_code: country }) },

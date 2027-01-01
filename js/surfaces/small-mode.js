@@ -4,6 +4,15 @@ import { root, fold, byText, friendPic, dayKey, openUrl, ago, hrs, setImg, wideA
 import { S } from './words.js';
 
 const mini = { mode: 'recent', q: '', sel: 0, steam: false };
+// every game by name: put in order again every half minute, or when one comes or goes
+let shelf = { at: 0 };
+function gamesOf(o) {
+  const all = o.appStore.allApps || [];
+  if (shelf.n === all.length && Date.now() - shelf.at < 30000) return shelf;
+  const games = all.filter((a) => a && a.visible_in_game_list !== false && a.app_type !== 4 && a.app_type !== 1073741824 && a.display_name && mayShow(o, a.appid))
+    .sort((a, b) => byText(a.sort_as || a.display_name, b.sort_as || b.display_name));
+  return (shelf = { at: Date.now(), n: all.length, games, folded: null });
+}
 export function smallMode() {
   if (!document.body.matches('.DesktopUI')) return;
   const o = shared();
@@ -16,15 +25,13 @@ export function smallMode() {
   let area = grid;
   while (area.parentElement && area.parentElement !== document.body && area.parentElement.getBoundingClientRect().top > 20) area = area.parentElement;
   const top = Math.round(area.getBoundingClientRect().top);
-  const games = (o.appStore.allApps || []).filter((a) => a && a.visible_in_game_list !== false && a.app_type !== 4 && a.app_type !== 1073741824 && a.display_name && mayShow(o, a.appid));
+  const store = gamesOf(o), games = store.games;
   const q = fold(mini.q.trim());
-  const name = (a, b) => byText(a.sort_as || a.display_name, b.sort_as || b.display_name);
   // each name is folded once, not again at every comparison
-  const folded = new Map(q ? games.map((a) => [a, fold(a.display_name)]) : []);
+  const folded = q ? store.folded || (store.folded = new Map(games.map((a) => [a, fold(a.display_name)]))) : null;
   let list = q ? games.filter((a) => folded.get(a).includes(q)) : mini.mode === 'recent' ? games.filter((a) => a.rt_last_time_played) : mini.mode === 'installed' ? games.filter((a) => a.installed) : games;
   if (q) list.sort((a, b) => (folded.get(b).startsWith(q) - folded.get(a).startsWith(q)) || (b.rt_last_time_played || 0) - (a.rt_last_time_played || 0));
   else if (mini.mode === 'recent') list = list.sort((a, b) => b.rt_last_time_played - a.rt_last_time_played).slice(0, 40);
-  else list.sort(name);
   const pals = quiet('pals', () => o.friendStore.allFriends.filter((f) => f.persona && f.persona.is_online)) || [];
   const dl = quiet('dl', () => o.downloadsStore.LocalDownloadOverview || o.downloadsStore.m_DownloadOverview) || {};
   const pct = dl.update_appid ? Math.floor(dl.overall_percent_complete || 0) : 0;

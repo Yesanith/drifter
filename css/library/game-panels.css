@@ -1,0 +1,79 @@
+/* Drifter - a game's page: what an open tile shows (js/main/game-panels*.js). */
+
+/* a tile open */
+#dr-game .dr-mid.open { display: block; padding: 26px var(--dr-side) 30px; }
+#dr-game .dr-top { display: flex; align-items: center; gap: 12px; min-height: 36px; margin-bottom: 22px; }
+#dr-game .dr-top h2 { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -.01em; color: var(--dr-text); }
+#dr-game .dr-top .sp { flex: 1; }
+#dr-game .dr-x { position: relative; width: 36px; height: 36px; margin-right: -10px; }
+#dr-game .dr-x::before, #dr-game .dr-x::after { content: ""; position: absolute; left: 10px; top: 17px; width: 16px; height: 1.6px; background: var(--dr-muted); transform: rotate(45deg); }
+#dr-game .dr-x::after { transform: rotate(-45deg); }
+#dr-game .dr-x:is(:hover, :focus-visible)::before, #dr-game .dr-x:is(:hover, :focus-visible)::after { background: var(--dr-accent); }
+#dr-game .dr-body.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 48px; }
+#dr-game .dr-body.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 48px; }
+#dr-game .dr-body.wide { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0 48px; }
+#dr-game .dr-body section { min-width: 0; }
+#dr-game .dr-body.alone .rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; }
+#dr-game .rows.long { max-height: calc(var(--dr-game-list, 340px) - 4px); overflow-y: auto; scrollbar-width: none; }
+#dr-game .rows.long::-webkit-scrollbar { display: none; }
+#dr-game button.ln:is(:hover, :focus-visible) b { color: var(--dr-accent); }
+#dr-game .ic { width: 44px; height: 44px; }
+#dr-game .wide:is(img) { width: 108px; height: 50px; }
+#dr-game .dr-gicons { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 6px; max-height: calc(var(--dr-game-list, 340px) - 4px); overflow-y: auto; scrollbar-width: none; }
+#dr-game .dr-gicons::-webkit-scrollbar { display: none; }
+#dr-game .dr-gicons img { width: 100%; height: auto; aspect-ratio: 1; }
+#dr-game .dr-gicons .no { opacity: .35; filter: grayscale(1); }
+
+#dr-game .dr-shots { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; grid-auto-rows: clamp(130px, calc(var(--dr-game-list, 380px) / 2 + 12px), 320px); gap: 12px; }
+#dr-game .dr-shots > :first-child { grid-row: span 2; }
+#dr-game .dr-shots:is(.n1, .n2, .n3, .n4) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#dr-game .dr-shots:is(.n1, .n2, .n3, .n4) { grid-auto-rows: auto !important; }
+#dr-game .dr-shots:is(.n1, .n2, .n3, .n4) > * { grid-row: auto; aspect-ratio: 16 / 9; }
+#dr-game .dr-shot { position: relative; overflow: hidden; background: var(--dr-panel); }
+#dr-game .dr-shot img { width: 100%; height: 100%; }
+#dr-game .dr-shot:hover img { filter: brightness(1.12); }
+#dr-game .dr-shot .k { position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 5px 8px; background: var(--dr-bg); color: var(--dr-text); }
+#dr-game .dr-shot .k svg { width: 11px; height: 11px; }
+#dr-game .dr-shot .new { background: var(--dr-accent); color: var(--dr-accent-ink); font-weight: 700; }
+
+#dr-game .dr-say { display: flex; align-items: center; height: 52px; margin-bottom: 8px; padding-right: 10px; border: 1px solid var(--dr-line-strong); }
+#dr-game .dr-say:focus-within { border-color: var(--dr-accent); }
+#dr-game .dr-say input { flex: 1; min-width: 0; height: 100%; padding: 0 16px; background: none; border: none; outline: none; font: inherit; font-size: 14px; color: var(--dr-text); }
+#dr-game .dr-say input::placeholder { color: var(--dr-dim); }
+#dr-game .shot:is(img) { width: 76px; height: 43px; }
+#dr-game .grp { margin-bottom: 24px; }
+#dr-game .grp header { margin-bottom: 0; }
+#dr-game .grp .dr-faces { padding-top: 10px; }
+
+#dr-game .dr-sw { flex: none; position: relative; width: 36px; height: 20px; border: 1px solid var(--dr-line-strong); }
+#dr-game .dr-sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 12px; height: 12px; background: var(--dr-dim); }
+#dr-game .dr-sw.on { background: var(--dr-accent); border-color: var(--dr-accent); }
+#dr-game .dr-sw.on::after { left: 19px; background: var(--dr-accent-ink); }
+#dr-game .song .cover { width: 92px; height: 92px; }
+#dr-game .song .tx { gap: 14px; }
+
+#dr-game .dr-cards { display: grid; gap: 24px 20px; margin-bottom: 20px; }
+#dr-game .dr-cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#dr-game .dr-cards.eight { grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr)); gap: 16px 12px; }
+#dr-game .card .pic { display: block; width: 100%; background: var(--dr-panel); }
+#dr-game .card .pic img { width: 100%; aspect-ratio: 16 / 9; }
+#dr-game .card.tc .pic img { aspect-ratio: 4 / 5; }
+#dr-game .card.no .pic img { opacity: .35; filter: grayscale(1); }
+#dr-game .card .ln { border-bottom: none; }
+#dr-game .card.tc .ln { min-height: 40px; justify-content: space-between; gap: 6px; font-size: 13px; }
+#dr-game .card.tc b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dr-game .card.no b { color: var(--dr-dim); }
+#dr-game .dr-prog { display: flex; align-items: center; gap: 20px; }
+#dr-game .dr-prog .track { flex: 1; }
+
+#dr-game .box { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 22px; border: 1px solid var(--dr-line); }
+#dr-game .box b { font-size: 17px; }
+#dr-game .box .sum { padding: 0; -webkit-line-clamp: 5; }
+#dr-game .box .row { display: flex; gap: 10px; }
+#dr-game .box .row .dr-b { height: 38px; padding: 0 26px; }
+#dr-game .dr-note { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 16px 20px; margin-bottom: 10px; border: 1px solid var(--dr-line); }
+#dr-game .dr-note:is(:hover, :focus-visible) { border-color: var(--dr-line-hover); }
+#dr-game .dr-note .sum { -webkit-line-clamp: 2; }
+#dr-game .dr-body section > .ln:has(> .d:first-child) { min-height: 44px; justify-content: space-between; }
+#dr-game .ln > .d:first-child { flex: none; }
+#dr-game .ln > .d:first-child + b { min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

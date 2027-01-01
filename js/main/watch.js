@@ -6,11 +6,13 @@ import { coverMarks } from './covers.js';
 import { downloadsLayout } from './downloads.js';
 import { familyCell } from './family.js';
 import { tagRows } from './game-list.js';
+import { gamePage } from './game-page.js';
 import { gameTitle, sgdbButton } from './game-title.js';
 import { hltbStrip } from './hltb.js';
 import { homeHeader } from './home.js';
 import { linksUp, stuckLinks, whenLinksMove } from './links.js';
 import { navButtons } from './nav.js';
+import { newsPage } from './news-page.js';
 import { safeReload } from './reload.js';
 import { topCells, refreshCells, hideTip, fitBar, cells } from './top-bar.js';
 
@@ -33,11 +35,13 @@ function layout() {
   part('reload', safeReload);
   part('family', familyCell);
   part('cells', topCells, () => document.documentElement.classList.remove('dr-bar'));
+  part('game page', gamePage);
   part('links', linksUp, () => { const s = document.querySelector('.LinksSection'); if (s) s.dataset.drLinks = 'down'; });
   part('stuck links', stuckLinks);
   part('collection', collectionPage);
   part('nav', navButtons);
   part('home', homeHeader);
+  part('news', newsPage);
   part('title', gameTitle);
   part('sgdb', sgdbButton);
   part('covers', () => coverMarks(true));
@@ -78,6 +82,8 @@ export function watch() {
   setInterval(cellsNow, 1000);
   addEventListener('resize', throttle(() => { hideTip(0); fitBar(); }, 60));
   document.fonts.ready.then(() => { cells.fit = ''; fitBar(); });
+  // friends start and stop playing without a change on the page
+  setInterval(seenOnly(() => { if (document.body.matches('.DesktopUI')) { part('home', homeHeader); part('game page', gamePage); part('collection', collectionPage); } }), 10000);
   // moves that no observer reports (animations) would leave the links out of line
   setInterval(() => { if (!document.hidden) try { linksUp(); } catch (e) { /* layout() reports it */ } }, 1000);
   // the downloads page changes only text while it runs: refresh it on a clock

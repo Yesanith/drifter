@@ -24,7 +24,7 @@ export function versions(ctx) {
       if (view.id !== id) return;
       view.sel = r.strName; view.say = T.verFound; view.code = ''; if (ctx.kept.code) ctx.kept.code.value = '';
       again();
-    }).catch(() => { view.say = T.verWrong; again(); });
+    }).catch(() => { if (view.id !== id) return; view.say = T.verWrong; again(); });
   };
   return {
     key: [used, cur && cur.key, view.say, list.map((x) => [x.key, x.text, x.at])],

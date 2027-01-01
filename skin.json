@@ -2,7 +2,7 @@
   "name": "Drifter",
   "description": "Black ground, thin lines, square corners, monospace labels and one lime accent. New layouts for the library, game pages, chat, notifications and more.",
   "author": "Yesanith",
-  "version": "0.9.3",
+  "version": "0.10.0",
   "tags": [
     "Dark",
     "Minimal",
@@ -154,13 +154,21 @@
         }
       }
     },
-    "Home banner": {
-      "description": "A large banner of your last played game on the library home. Off: Steam's own home page.",
+    "Library home": {
+      "description": "New: the last games, friends who are playing, and the news. Classic: the wide banner of Drifter 0.9. Steam: Steam's own home page.",
       "tab": "Library",
-      "default": "yes",
+      "default": "New",
       "values": {
-        "yes": {},
-        "no": {
+        "New": {},
+        "Classic": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "css/options/home-classic.css"
+          }
+        },
+        "Steam": {
           "TargetCss": {
             "affects": [
               ".*"
@@ -170,8 +178,24 @@
         }
       }
     },
+    "Game page": {
+      "description": "New: news, friends and your hours, with everything else as tiles that open. Classic: the page of Drifter 0.9, with Steam's own sections.",
+      "tab": "Library",
+      "default": "New",
+      "values": {
+        "New": {},
+        "Classic": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "css/options/game-page-off.css"
+          }
+        }
+      }
+    },
     "Text game titles": {
-      "description": "The game's name in large text on its page. Off: the game's own logo.",
+      "description": "The game's name in large text on its page. Off: the logo, the game's own or the one you chose.",
       "tab": "Library",
       "default": "yes",
       "values": {
@@ -187,7 +211,7 @@
       }
     },
     "What's New": {
-      "description": "The news row on the library home. Compact: cards without pictures.",
+      "description": "The news on the library home and on a game's page. Compact changes only Steam's own row, when Library home is Classic or Steam: cards without pictures.",
       "tab": "Library",
       "default": "Show",
       "values": {
@@ -351,16 +375,32 @@
         "js/main/collection-core.js",
         "js/main/collection.js",
         "js/main/covers.js",
+        "js/main/dates.js",
         "js/main/downloads.js",
         "js/main/family.js",
+        "js/main/game-art.js",
+        "js/main/game-data.js",
+        "js/main/game-facts.js",
+        "js/main/game-goto.js",
         "js/main/game-list.js",
+        "js/main/game-overview.js",
+        "js/main/game-page.js",
+        "js/main/game-panels-about.js",
+        "js/main/game-panels-extra.js",
+        "js/main/game-panels.js",
+        "js/main/game-stock.js",
         "js/main/game-title.js",
+        "js/main/game-words.js",
         "js/main/games.js",
         "js/main/hltb.js",
+        "js/main/home-classic.js",
+        "js/main/home-lists.js",
         "js/main/home.js",
         "js/main/icons.js",
         "js/main/links.js",
         "js/main/nav.js",
+        "js/main/news-page.js",
+        "js/main/news.js",
         "js/main/reload.js",
         "js/main/switches.js",
         "js/main/top-bar.js",
@@ -392,6 +432,10 @@
     },
     {
       "MatchRegexString": "^https?://([^/]+\\.)?store\\.steampowered\\.com(/.*)?$",
+      "TargetCss": [
+        "css/store/game-page.css",
+        "css/store/search.css"
+      ],
       "TargetJs": "js/store.js"
     }
   ]

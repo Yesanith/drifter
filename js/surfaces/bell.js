@@ -69,7 +69,7 @@ export function lanes() {
   const deals = [];
   const deal = (id, x) => {
     const it = storeItem(o, id), p = it && quiet('price', () => it.GetBestPurchaseOption());
-    if (!it && !asked.has(id)) { asked.add(id); askStore(o, id).then(() => setTimeout(lanesSoon, 100)); }
+    if (!it && !asked.has(id)) { asked.add(id); askStore(o, id).then(() => setTimeout(lanesSoon, 100), () => { /* the card stays without a price */ }); }
     const l = x ? x.lines : [];
     return { x, id: String(id), name: appName(o, id) || l[1] || l[0] || '', cut: (p && p.discount_pct) || 0, now: (p && p.formatted_final_price) || '', was: (p && p.discount_pct && p.formatted_original_price) || '' };
   };
@@ -103,7 +103,7 @@ export function lanes() {
     r.click();
   });
   const asking = waiting.filter((w) => PINNED_PEOPLE.has(w.kind)), rest = waiting.filter((w) => !PINNED_PEOPLE.has(w.kind));
-  const personCards = people.slice(0, 8).map((x) => {
+  const personCards = people.map((x) => {
     const b = x.body;
     const from = b.requestor_id || b.gifter_account || b.account_id || b.steamid || '';
     const f = friendOf(o, from) || (Number(from) > 0 && Number(from) < 4294967296 && playerOf(o, from)) || null;
@@ -120,7 +120,7 @@ export function lanes() {
     return card;
   });
   const persons = lane(S.people, people.length + asking.length, 'people', [...asking.map(pin), ...personCards]);
-  const fromSteam = lane(S.steam, other.length + rest.length, 'steam', rest.map(pin).concat(other.slice(0, 10).map((x) => {
+  const fromSteam = lane(S.steam, other.length + rest.length, 'steam', rest.map(pin).concat(other.map((x) => {
     const l = x.lines.length ? x.lines : [x.body.title || x.body.body || 'Steam'];
     return btn('dr-sys' + (x.fresh ? ' fresh' : ''), el('span', null, el('i', null, ago(x.at)), el('b', null, l[0]), l[1] && el('span', null, l.slice(1).join(' · '))), press(x));
   })));

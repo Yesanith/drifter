@@ -31,14 +31,18 @@ export async function askSteam(o, service, name, question, how) {
 
 // one of Steam's services by a function it has: they answer what the way above may not
 const found = new Map();
-export async function steamService(o, fn) {
-  if (found.has(fn)) return found.get(fn);
+export function steamService(o, fn) {
+  // the search is long: two that ask at once share it
+  if (!found.has(fn)) { found.set(fn, findService(o, fn)); found.get(fn).catch(() => found.delete(fn)); }
+  return found.get(fn);
+}
+async function findService(o, fn) {
   const load = new o.Function('u', 'return import(u)');
   for (const l of o.document.querySelectorAll('link[rel=modulepreload]')) {
     const all = await load(l.href);
     for (const k of Object.keys(all)) {
       const v = quiet('part', () => all[k]);
-      if (v && typeof v === 'object' && quiet('part', () => typeof v[fn] === 'function' && typeof v[fn + 'Handler'] === 'object')) { found.set(fn, v); return v; }
+      if (v && typeof v === 'object' && quiet('part', () => typeof v[fn] === 'function' && typeof v[fn + 'Handler'] === 'object')) return v;
     }
   }
   throw new Error(fn + ': not found in this Steam');

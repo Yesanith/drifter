@@ -22,7 +22,7 @@ export function servers() {
   const ask = tab.id + ':' + pr.appid;
   if (busy || all.length) srv.asked.add(ask);
   let box = pane.querySelector(':scope > #dr-s-srv');
-  const key = [tab.id, all.length, busy, sel && sel.ip + sel.port + sel.players, pr.appid, pr.ping, pr.NoFull, pr.NoEmpty, pr.NoPassword, pr.Secure, srv.sort, srv.show].join('|');
+  const key = [tab.id, all.length, all.reduce((n, s) => (n * 31 + s.ping * 7 + s.players) % 1000000007, 7), busy, sel && sel.ip + sel.port + sel.players, pr.appid, pr.ping, pr.NoFull, pr.NoEmpty, pr.NoPassword, pr.Secure, srv.sort, srv.show].join('|');
   if (box && box.dataset.key === key) return;
   const again = () => { const b = pane.querySelector(':scope > #dr-s-srv'); if (b) b.dataset.key = ''; quiet('servers', servers); };
   if (!box) {
@@ -34,6 +34,11 @@ export function servers() {
     root.classList.add('dr-srv-on');
   }
   box.dataset.key = key;
+  // each tab has its own name and map; not while one is being typed
+  for (const [cls, v] of [['nm', pr.name], ['mp', pr.map]]) {
+    const i = box.querySelector('input.' + cls);
+    if (i && i !== document.activeElement && i.value !== (v || '')) i.value = v || '';
+  }
   const chip = (text, on, fn) => { const b = btn(on ? 'on' : '', text, () => { srv.show = 80; fn(); again(); }); b.setAttribute('aria-pressed', String(on)); return b; };
   const pings = [0, 50, 100, 150];
   box.querySelector('.set').replaceChildren(
@@ -60,7 +65,7 @@ export function servers() {
   list.replaceChildren(
     el('header', null, el('h1', null, all.length ? all.length.toLocaleString(locale) + ' ' + S.servers : busy ? S.searching + '…' : !game && tab.id === 'internet' ? S.pick : srv.asked.has(ask) ? S.zero : S.unasked),
       all.length > 0 && btn('', S.sort[srv.sort] + ' ▾', () => { srv.sort = order[(order.indexOf(srv.sort) + 1) % order.length]; again(); }),
-      !all.length && !busy && game && btn('', S.search + ' →', () => { srv.asked.add(ask); tab.StartSearch(); again(); })),
+      !busy && game && btn('', (all.length ? S.refresh + ' ↻' : S.search + ' →'), () => { srv.asked.add(ask); tab.StartSearch(); again(); })),
     ...(all.length || busy || game ? [] : [el('p', null, S.pickSub)]),
     ...rows.slice(0, srv.show).map((s) => {
       const b = btn('row' + (same(s, sel) ? ' on' : ''), null, () => { tab.SetSelectedServer(s); again(); });

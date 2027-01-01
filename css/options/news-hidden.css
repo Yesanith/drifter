@@ -1,2 +1,4 @@
 /* switch «What's New → Hide» */
 body .UpdatesContainer { display: none !important; }
+/* js/main/home-lists.js reads this */
+:root { --dr-home-news: off; }

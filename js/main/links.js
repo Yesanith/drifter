@@ -9,6 +9,7 @@ const linksWatched = new WeakSet();
 export function linksUp() {
   const sec = document.querySelector('.MainPanel .LinksSection');
   if (!sec) return;
+  if (document.documentElement.classList.contains('dr-game-on')) { sec.dataset.drLinks = 'menu'; return; } // js/main/game-page.js has them in a menu
   const bar = sec.parentElement.querySelector('.PlayBar, .GameStatsSection');
   const row = bar && sec.parentElement.querySelector('.GameStatsSection'), ends = bar && sec.parentElement.querySelector('.RightControls');
   const links = [...sec.querySelectorAll('.LinkInner')].map((e) => e.getBoundingClientRect()).filter((r) => r.width);
@@ -32,7 +33,10 @@ export function linksUp() {
   if (linksAgain && linksUp.last !== at) { linksUp.last = at; setTimeout(linksAgain, 500); }
 }
 
-const linkTexts = () => [...document.querySelectorAll('.MainPanel .LinksSection .LinkInner .Text')];
+export function linkTexts() {
+  const sec = document.querySelector('.MainPanel .LinksSection');
+  return sec ? [...sec.querySelectorAll('.LinkInner .Text')] : [];
+}
 // the bar that sticks to the top while the page scrolls has no links of its own:
 // copies after the game's name, each pressing the real one
 export function stuckLinks() {
@@ -57,7 +61,9 @@ export function stuckLinks() {
   }
   const cell = name.parentElement;
   if (linksAgain && !linksWatched.has(cell)) { linksWatched.add(cell); new ResizeObserver(linksAgain).observe(cell); }
-  const from = cell.getBoundingClientRect().right;
-  nav.style.setProperty('--dr-links-x', (from - bar.getBoundingClientRect().left).toFixed(2) + 'px');
-  nav.style.visibility = ends.getBoundingClientRect().left - from < nav.offsetWidth + 12 ? 'hidden' : '';
+  // measured first, and written only when it changed: each writing makes the browser lay out again
+  const from = cell.getBoundingClientRect().right, x = (from - bar.getBoundingClientRect().left).toFixed(2) + 'px';
+  const see = ends.getBoundingClientRect().left - from < nav.offsetWidth + 12 ? 'hidden' : '';
+  if (nav.style.getPropertyValue('--dr-links-x') !== x) nav.style.setProperty('--dr-links-x', x);
+  if (nav.style.visibility !== see) nav.style.visibility = see;
 }

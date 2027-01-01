@@ -6,7 +6,7 @@ import { el } from '../common.js';
 // missing, ask the plugin's own backend for the times and draw the same strip.
 const HLTB = 'hltb-for-millennium';
 let hltbApp = '', hltbWait = 0, hltbSet = null;
-async function hltbCall(method, args) {
+export async function hltbCall(method, args) {
   const api = window.opener && window.opener.Millennium;
   if (!api || !api.callServerMethod) throw new Error('hltb: no plugin api');
   let r = await api.callServerMethod(HLTB, method, args);
@@ -54,7 +54,8 @@ function hltbDraw(cap, app, d) {
   cap.append(box);
 }
 export async function hltbStrip() {
-  if (!document.documentElement.classList.contains(HLTB)) return;
+  // the theme's own game page has the hours in it
+  if (!document.documentElement.classList.contains(HLTB) || document.documentElement.classList.contains('dr-game-on')) return;
   const cap = document.querySelector('.Header .TopCapsule');
   const nameEl = document.querySelector('.PlayBarGameName');
   if (!cap || !nameEl) { hltbApp = ''; return; }

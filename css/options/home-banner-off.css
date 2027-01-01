@@ -1,2 +1,2 @@
-/* switch «Home banner → no»: Steam's own library home. js/main/home.js reads this */
+/* switch «Library home → Steam»: Steam's own library home. js/main/home.js reads this */
 :root { --dr-home-banner: off; }

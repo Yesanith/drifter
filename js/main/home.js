@@ -1,90 +1,82 @@
-// Drifter - the library home: the game played last, its numbers, the recent games.
-import { shared, el, CDN, playGame, fmtHours } from '../common.js';
-import { recentGames, achText, whenOf, setImg, heroUrls, openGame, hoursOf, portraitUrls } from './games.js';
+// Drifter - the library home: the game to go on with, the ones before it, and three lists
+// (js/main/home-lists.js). Steam's own shelves follow below.
+import { shared, el, btn, playGame, fmtHours, quiet } from '../common.js';
+import { recentGames, achText, whenOf, setImg, heroUrls, wideUrls, openGame, hoursOf } from './games.js';
+import { classicHome } from './home-classic.js';
+import { homeLists } from './home-lists.js';
+import { svgOf } from './icons.js';
+import { homeHost } from './news.js';
 import { isOff } from './switches.js';
 import { L } from './words.js';
 
-// banner, title, play, stats strip, recent grid
+let drawnAt = 0, later = 0;
 export function homeHeader() {
-  const lh = document.querySelector('.LibraryHome');
-  const o = shared();
-  if (!lh || !o) return;
-  const host = lh.parentElement;
-  // the switch's file can arrive after the first drawing: what is there goes again
-  const games = isOff('--dr-home-banner') ? [] : recentGames(o, 17);
-  if (!games.length) {
-    const old = host.querySelector(':scope > #dr-home');
-    if (old) old.remove();
-    document.documentElement.classList.remove('dr-home-on');
+  const host = homeHost(), o = shared();
+  if (!host || !o) return;
+  // scrolling the shelves below changes the page all the time: once a second is enough
+  if (host.querySelector(':scope > :is(#dr-home, #dr-home-old)') && performance.now() - drawnAt < 1000) {
+    if (!later) later = setTimeout(() => { later = 0; if (!document.hidden) quiet('home', homeHeader); }, 1000);
     return;
   }
-  const app = games[0];
-  const key = [app.display_name, app.installed ? 1 : 0, achText(o, app.appid), whenOf(app.rt_last_time_played)].concat(games.map((g) => g.appid + ':' + (g.minutes_playtime_forever || 0) + (g.installed ? '' : '-'))).join(',');
+  drawnAt = performance.now();
+  // the switch's file can arrive after the first drawing: what is there goes again
+  const old = isOff('--dr-home-new'), games = isOff('--dr-home-banner') ? [] : recentGames(o, old ? 17 : 7), html = document.documentElement;
+  html.classList.toggle('dr-home-on', !!games.length && !old);
+  html.classList.toggle('dr-home-classic', !!games.length && old);
   let box = host.querySelector(':scope > #dr-home');
-  if (box && box.dataset.key === key) return;
-  if (!box) { box = el('section'); box.id = 'dr-home'; host.insertBefore(box, host.firstChild); }
-  box.dataset.key = key;
-  box.textContent = '';
-  document.documentElement.classList.add('dr-home-on');
-
-  const hero = el('div', 'dr-hero');
-  if (!app.installed) hero.dataset.drAway = '';
-  const himg = el('img');
-  setImg(himg, heroUrls(app));
-  hero.append(himg);
-  // wide windows: the double-size picture takes over once it is here, if the game has one
-  if (window.innerWidth * (window.devicePixelRatio || 1) > 1920) {
-    const big = new Image();
-    big.onload = () => { himg.onerror = null; himg.src = big.src; himg.style.visibility = ''; };
-    big.src = CDN(app.appid) + '/library_hero_2x.jpg';
+  const other = host.querySelector(':scope > #dr-home-old');
+  if (box && (old || !games.length)) { box.remove(); box = null; }
+  if (other && (!old || !games.length)) other.remove();
+  if (!games.length) return;
+  if (old) { classicHome(o, host, games); return; }
+  if (!box) {
+    box = el('section', null, el('div', 'dr-go'), el('div', 'dr-lists'));
+    box.id = 'dr-home';
+    host.insertBefore(box, host.firstChild);
   }
-
-  const head = el('div', 'dr-head');
-  const left = el('div', 'dr-head-left');
-  const kick = el('button', 'dr-kicker', '// ' + L.last + ' · ' + L.open);
-  kick.onclick = () => openGame(o, app.appid);
-  const h1 = el('h1', 'dr-title', app.display_name);
-  left.append(kick, h1);
-  const actions = el('div', 'dr-actions');
-  const play = el('button', 'dr-play', '▶ ' + (app.installed ? L.play : L.install));
-  play.onclick = () => playGame(o, app);
-  const more = el('button', 'dr-more', '≡');
-  more.setAttribute('aria-label', L.open);
-  more.onclick = () => openGame(o, app.appid);
-  actions.append(play, more);
-  head.append(left, actions);
-
-  const stats = el('div', 'dr-stats');
-  const cells = [
-    [L.playtime, hoursOf(app)],
-    [L.lastPlayed, whenOf(app.rt_last_time_played)],
-    [L.ach, achText(o, app.appid)],
-    [L.two, app.minutes_playtime_last_two_weeks ? fmtHours(app.minutes_playtime_last_two_weeks) + L.h : '-']
-  ];
-  for (const [k, v] of cells) {
-    const c = el('div', 'dr-stat');
-    c.append(el('span', 'dr-stat-k', k), el('span', 'dr-stat-v', v));
-    stats.append(c);
+  const go = box.firstChild;
+  const key = achText(o, games[0].appid) + games.map((g) => [g.appid, g.display_name, g.minutes_playtime_forever, g.minutes_playtime_last_two_weeks, whenOf(g.rt_last_time_played), !!g.installed, wideUrls(g)[0]]).join() + heroUrls(games[0])[0];
+  if (go.dataset.key !== key) {
+    go.dataset.key = key;
+    go.replaceChildren(el('h2', null, L.goOn), lastGame(o, games[0]), el('div', 'dr-next', ...games.slice(1).map((g) => nextGame(o, g))));
   }
+  homeLists(o, box.lastChild);
+}
 
-  const recent = el('div', 'dr-recent');
-  const rh = el('div', 'dr-recent-head');
-  rh.append(el('h2', null, L.recent));
-  recent.append(rh);
-  const grid = el('div', 'dr-grid');
-  for (const g of games.slice(1)) {
-    const card = el('button', 'dr-card');
-    if (!g.installed) card.dataset.drAway = '';
-    if (grid.childElementCount > 5) card.tabIndex = -1; // may be past the end of the row
-    const cimg = el('img');
-    setImg(cimg, portraitUrls(o, g));
-    const meta = el('div', 'dr-card-meta');
-    meta.append(el('span', 'dr-card-name', g.display_name), el('span', 'dr-card-hrs', hoursOf(g)));
-    card.append(cimg, meta);
-    card.onclick = () => openGame(o, g.appid);
-    grid.append(card);
-  }
-  recent.append(grid);
+// the game played last: its art, name, and a bar like the one on a game's page
+function lastGame(o, app) {
+  const page = () => openGame(o, app.appid);
+  const pic = el('img');
+  pic.alt = '';
+  setImg(pic, heroUrls(app));
+  const art = btn('dr-hero', null, page);
+  art.append(pic, el('span', 'k a', L.lastOn(whenOf(app.rt_last_time_played))), el('span', 'nm', app.display_name));
+  const play = btn('dr-play', null, () => playGame(o, app));
+  play.append(svgOf(app.installed ? 'go' : 'down'), app.installed ? L.play : L.install);
+  const two = app.minutes_playtime_last_two_weeks, ach = achText(o, app.appid);
+  const cell = ([k, v]) => el('div', 'dr-stat', el('span', 'k', k), el('b', null, v));
+  const icon = (name, label, fn) => { const b = btn('dr-ic', null, fn); b.title = label; b.setAttribute('aria-label', label); b.append(svgOf(name)); return b; };
+  const card = el('div', 'dr-last', art, el('div', 'dr-bar-row', play,
+    ...[[L.playtime, hoursOf(app)], two && [L.two, fmtHours(two) + L.h], ach !== '-' && [L.ach, ach]].filter(Boolean).map(cell),
+    el('span', 'sp'),
+    icon('sliders', L.props, () => o.SteamClient.URL.ExecuteSteamURL('steam://gameproperties/' + app.appid)),
+    icon('info', L.open, page)));
+  if (!app.installed) card.dataset.drAway = '';
+  return card;
+}
 
-  box.append(hero, head, stats, recent);
+// the ones before it: the row opens the game's page, the triangle starts it
+function nextGame(o, app) {
+  const pic = el('img');
+  pic.alt = '';
+  setImg(pic, wideUrls(app));
+  const open = btn('dr-open', null, () => openGame(o, app.appid));
+  open.append(pic, el('span', 'tx', el('b', null, app.display_name), el('span', 'k', [whenOf(app.rt_last_time_played), app.minutes_playtime_forever && hoursOf(app)].filter(Boolean).join(' · '))));
+  const start = btn('dr-start', null, () => playGame(o, app));
+  start.title = app.installed ? L.play : L.install;
+  start.setAttribute('aria-label', start.title + ': ' + app.display_name);
+  start.append(svgOf(app.installed ? 'go' : 'down'));
+  const row = el('div', 'dr-row', open, start);
+  if (!app.installed) row.dataset.drAway = '';
+  return row;
 }

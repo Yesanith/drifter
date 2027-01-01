@@ -1,0 +1,157 @@
+/* Drifter - Big Picture: its ground and its pages. */
+
+body.GamepadUIPopupWindowBody,
+html.dr-bpm-view body {
+  background: var(--dr-bg) !important;
+
+  & :not(img) { border-radius: 0 !important; }
+
+  /* grounds */
+  & .BasicUI.GamepadMode,
+  & .BasicHome.OpaqueBackground,
+  & .GamepadLibrary,
+  & .GamepadPage.DialogBackground,
+  & .PagedSettingsDialog {
+    background: var(--dr-bg) !important;
+    background-image: none !important;
+  }
+  & .BasicFooter {
+    background: var(--dr-bg) !important;
+    border-top: 1px solid var(--dr-line);
+  }
+
+  /* the game page: Steam's navy and the blurred copy of the picture behind it */
+  & .ScrollContainer.Glassy { background: var(--dr-bg) !important; }
+  & .Header .TopCapsule .HeaderBackgroundImage canvas,
+  & .Header .TopCapsule .ImgBlurBackdrop { display: none !important; }
+
+  /* cards and placeholders */
+  & .GreyBackground,
+  & .ControllerSupportIcon,
+  & .GameCapsule.Panel,
+  & .EventInfo,
+  & .RecentlyCompletedItem.Panel,
+  & .BottomSection,
+  & .Avatar.Remainder {
+    background: var(--dr-panel) !important;
+    background-image: none !important;
+  }
+  & .BottomBar { background: var(--dr-panel) !important; border-top: 1px solid var(--dr-line); }
+  & .Darkener { background: color-mix(in srgb, var(--dr-bg) 85%, transparent) !important; }
+  & .TextBoxCarouselContents { background: var(--dr-panel) !important; }
+
+  /* Steam's blue and green tags wear the accent */
+  & .InLibrary,
+  & .StoreSaleNewItem,
+  & .StoreSaleDiscountBox,
+  & .AppPortraitBanner,
+  & .FriendsPlayingNowBadge {
+    background: var(--dr-accent) !important;
+    color: var(--dr-accent-ink) !important;
+  }
+  & .InLibrary svg,
+  & .FriendsPlayingNowBadge svg { fill: var(--dr-accent-ink) !important; }
+
+  /* tabs */
+  & .Tab { background: transparent !important; }
+  & .Tab.Selected {
+    background: var(--dr-accent) !important;
+    color: var(--dr-accent-ink) !important;
+  }
+
+  /* what the controller is on */
+  & .FocusRing {
+    border-color: var(--dr-accent) !important;
+    box-shadow: 0 0 0 2px var(--dr-accent) !important;
+  }
+  & .Panel.gpfocus:is(.BasicGameCarouselItem, .GameCapsule, .LibraryItemBox, .Tab, .RecentlyCompletedItem) {
+    outline: 3px solid var(--dr-accent) !important;
+    outline-offset: 3px;
+  }
+
+  /* buttons */
+  & .DialogButton.Primary {
+    background: var(--dr-accent) !important;
+    color: var(--dr-accent-ink) !important;
+  }
+  & .DialogButton.gpfocus:not(.Primary) {
+    background: var(--dr-text) !important;
+    color: var(--dr-bg) !important;
+  }
+
+  & .Toggle > .ToggleRail.Highlight,
+  & .Toggle > .ToggleRail.Highlight::before { background: var(--dr-accent) !important; }
+
+  /* mono labels, as on the mockup's Big Picture board */
+  & .RecentGamesHeaderLabel,
+  & h2.Reset.Header,
+  & .TabTitle,
+  & .EventTime,
+  & .EventType,
+  & .ActionButtonLabel,
+  & .HeaderItem.Clock,
+  & .DownloadInfo .Bytes {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    letter-spacing: .02em;
+  }
+  & .RecentGamesHeaderLabel,
+  & h2.Reset.Header { color: var(--dr-muted) !important; font-size: 15px !important; }
+  & .Container.Playing > .Content { font-family: var(--dr-label-font) !important; text-transform: var(--dr-label-case); }
+  & .EventType { color: var(--dr-accent) !important; }
+  & .StoreOriginalPrice { color: var(--dr-dim) !important; }
+
+  /* ─── game page ─── */
+  & .Body.ScrollContainer.Glassy,
+  & .AppDetailsRoot,
+  & .MainNavMenuMainSplit .BackgroundGlass {
+    background: transparent !important;
+    background-image: none !important;
+  }
+  & .PlayButtonContainer,
+  & .PlayButtonContainer .PlayButton {
+    background: var(--dr-accent) !important;
+    background-image: none !important;
+    color: var(--dr-accent-ink) !important;
+    box-shadow: none !important;
+  }
+  & .PlayButton .ButtonText {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    font-weight: 700 !important;
+    color: var(--dr-accent-ink) !important;
+  }
+  & .PlayButton svg,
+  & .PlayButton svg path { fill: var(--dr-accent-ink) !important; }
+  & .PlayButtonContainer.gpfocuswithin,
+  & .PlayButton.gpfocus { outline: 3px solid var(--dr-text) !important; outline-offset: 3px; }
+  & .AppButtons .MenuButton {
+    background: transparent !important;
+    box-shadow: inset 0 0 0 1px var(--dr-line-strong) !important;
+  }
+  & .AppButtons .MenuButton.gpfocus { background: var(--dr-text) !important; }
+  & .PlayBarLabel,
+  & .Label .LabelText,
+  & .SubsectionHeader {
+    font-family: var(--dr-label-font) !important;
+    text-transform: var(--dr-label-case);
+    color: var(--dr-muted) !important;
+  }
+  & .PlayBarLabel { font-size: 12px !important; }
+  & .AppDetailsSectionContainer,
+  & .EventHeadline,
+  & .EventBody,
+  & .PostTextEntryArea {
+    background: var(--dr-panel) !important;
+    background-image: none !important;
+    box-shadow: inset 0 0 0 1px var(--dr-line) !important;
+  }
+  & .PartnerEvent,
+  & .PartnerEvent > .Panel { background: var(--dr-panel) !important; background-image: none !important; }
+  & .PostButton { background: transparent !important; box-shadow: inset 0 0 0 1px var(--dr-line-strong) !important; }
+  & .PostButton.gpfocus { background: var(--dr-text) !important; color: var(--dr-bg) !important; }
+  & .LikeButton .BackgroundEffects { background-image: none !important; }
+  & .ScrollToTopButton > div { background: var(--dr-accent) !important; background-image: none !important; color: var(--dr-accent-ink) !important; }
+  & .EndofFeed .EndText { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); }
+  & .Loading { background: var(--dr-panel) !important; }
+}

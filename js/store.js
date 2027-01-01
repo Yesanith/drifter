@@ -1,6 +1,6 @@
 // Drifter - store pages, in full. Steam's store is a React app with generated class
 // names, so its blue buttons and navy panels are found by their colour and marked
-// (data-dr-bg / data-dr-fg …); css/webkit.css paints the marks.
+// (data-dr-bg / data-dr-fg …); css/webkit.css and css/store/ paint the marks.
 // This file imports nothing: Millennium must not translate class names on web pages,
 // and it cannot tell that an imported file is meant for one.
 // Nothing is sent anywhere and nothing is stored.

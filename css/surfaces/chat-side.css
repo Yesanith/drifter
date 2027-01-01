@@ -1,0 +1,45 @@
+/* Drifter - chat: who it is, on the left. */
+
+/* the left side, one person: picture, name, what they play, buttons */
+#dr-chat { position: absolute; left: 0; top: 40px; width: var(--dr-side); box-sizing: border-box; background: var(--dr-bg); color: var(--dr-text); z-index: 2; }
+#dr-chat.one { bottom: 0; display: flex; flex-direction: column; border-right: 1px solid var(--dr-line-strong); overflow: hidden; }
+#dr-chat .por { position: relative; flex: 0 1 205px; min-height: 60px; overflow: hidden; background: var(--dr-panel); }
+#dr-chat .por img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#dr-chat .por.off img { filter: grayscale(1) brightness(.6); }
+#dr-chat .por::before, #dr-chat .por::after {
+  content: ''; position: absolute; width: 22px; height: 22px; box-sizing: border-box; border: 3px solid #fff; mix-blend-mode: difference;
+  pointer-events: none;
+}
+#dr-chat .por::before { left: 8px; top: 8px; border-right: 0; border-bottom: 0; }
+#dr-chat .por::after { right: 8px; bottom: 8px; border-left: 0; border-top: 0; }
+#dr-chat .who { flex: none; padding: 14px 14px 0; }
+#dr-chat h1 {
+  margin: 0; font: 700 19px/24px "Motiva Sans", Arial, sans-serif; letter-spacing: 0; color: var(--dr-text); text-transform: none;
+  overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere;
+}
+#dr-chat .st { margin: 5px 0 0; display: flex; gap: 8px; align-items: flex-start; font: 400 11px/16px var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-dim); }
+#dr-chat .st::before { content: ''; flex: none; width: 8px; height: 8px; margin-top: 4px; background: var(--dr-dim); }
+#dr-chat .st.on { color: var(--dr-accent); }
+#dr-chat .st.on::before { background: var(--dr-accent); }
+#dr-chat .play { flex: none; margin: 14px 14px 0; border: 1px solid var(--dr-line-strong); background: var(--dr-panel); }
+#dr-chat .play img { display: block; width: 100%; aspect-ratio: 460 / 215; object-fit: cover; }
+#dr-chat .play img.dr-noimg { display: none; }
+#dr-chat .play p { margin: 0; padding: 8px 10px 0; font-size: 13px; line-height: 17px; color: var(--dr-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dr-chat .play p + p { padding-top: 1px; font-size: 12px; color: var(--dr-muted); }
+#dr-chat .play p:last-of-type { padding-bottom: 8px; }
+.dr-side button.fill { display: block; width: 100%; height: 32px; background: var(--dr-accent); color: var(--dr-accent-ink); font: 700 11px var(--dr-label-font); white-space: nowrap; }
+.dr-side button.line { display: block; width: 100%; height: 32px; border: 1px solid var(--dr-line-strong); color: var(--dr-text); font: 700 11px var(--dr-label-font); white-space: nowrap; }
+.dr-side .play button { border-width: 1px 0 0; }
+.dr-side button.fill:hover { background: var(--dr-text); }
+.dr-side button.line:hover { background: var(--dr-raise); }
+#dr-chat .acts { flex: none; display: flex; gap: 7px; margin-top: auto; padding: 12px 12px 12px 14px; }
+.dr-side button.ic {
+  position: relative; flex: none; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--dr-line-strong); color: var(--dr-soft); clip-path: var(--dr-cut);
+}
+.dr-side button.ic::after { content: ''; position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; background: var(--dr-notch); }
+.dr-side button.ic:hover { background: var(--dr-raise); border-color: var(--dr-line-hover); color: var(--dr-text); }
+.dr-side button.ic.on { background: var(--dr-accent); border-color: var(--dr-accent); color: var(--dr-accent-ink); }
+html.dr-chat-on:not(.dr-chat-group) .inviteAnotherFriendButton { position: absolute !important; opacity: 0 !important; pointer-events: none !important; }
+html.dr-chat-on .ChatMessageEntryVoice.Inactive { position: absolute !important; opacity: 0 !important; pointer-events: none !important; }
+html.dr-chat-on:not(.dr-chat-group) .chatWindow > .chatHeader { display: none !important; }
