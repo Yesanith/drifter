@@ -79,7 +79,7 @@ if (!onWeb && !window.__drifterLoaded) {
   // Told by the names Steam gives them, before the styles: the timeline covers the whole
   // screen, and with a background of ours nothing else could be seen or clicked
   if (/_uid[1-9]\d*$/.test(window.name)) {
-    document.documentElement.dataset.drOv = /^desktopoverlay_/.test(window.name) ? 'main' : /^OverlayTimeline_/.test(window.name) ? 'line' : /«/.test(window.name) ? 'tool' : /^(friendslist|chat)_/.test(window.name) ? 'people' : 'ask';
+    document.documentElement.dataset.drOv = /^desktopoverlay_/.test(window.name) ? 'main' : /^OverlayTimeline_/.test(window.name) ? 'line' : /^gamepadoverlay_/.test(window.name) ? 'pad' : /«/.test(window.name) ? 'tool' : /^(friendslist|chat)_/.test(window.name) ? 'people' : 'ask';
   }
   // menus and pop-ups open often and need little: css/small.css and two scripts (js/surfaces.js)
   window.__drSmall = /^(contextmenu|notificationtoasts)_/.test(window.name) && !document.documentElement.dataset.drOv;

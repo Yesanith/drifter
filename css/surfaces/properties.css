@@ -15,7 +15,7 @@ html.dr-props-on .PageListColumn { height: auto !important; min-height: 0 !impor
 html.dr-props-on .PageListColumn > :not([role=tablist]) { display: none !important; }
 html.dr-props-on [role=tablist] { display: flex !important; flex-direction: row !important; width: 100% !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; }
 html.dr-props-on [role=tablist] > [role=separator] { display: none !important; }
-html.dr-props-on [role=tablist] > [role=tab] { flex: 1 1 auto !important; min-width: 0 !important; width: auto !important; min-height: 42px !important; height: 42px !important; margin: 0 !important; padding: 0 10px !important; justify-content: center !important; border: 0 !important; border-right: 1px solid var(--dr-line) !important; box-shadow: none !important; background: transparent !important; }
+html.dr-props-on [role=tablist] > [role=tab] { display: flex !important; align-items: center !important; flex: 1 1 auto !important; min-width: 0 !important; width: auto !important; min-height: 42px !important; height: 42px !important; margin: 0 !important; padding: 0 10px !important; justify-content: center !important; border: 0 !important; border-right: 1px solid var(--dr-line) !important; box-shadow: none !important; background: transparent !important; }
 html.dr-props-on [role=tablist] > [role=tab]:last-child { border-right: 0 !important; }
 html.dr-props-on [role=tablist] > [role=tab] > * { font: 11px var(--dr-label-font) !important; text-transform: var(--dr-label-case) !important; color: var(--dr-soft) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
 html.dr-props-on [role=tablist] > [role=tab]:hover { background: var(--dr-raise) !important; }

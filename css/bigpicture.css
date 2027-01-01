@@ -235,3 +235,9 @@ body.GamepadUIPopupWindowBody .PagedSettingsDialog_PageListItem.gpfocus {
   color: var(--dr-text) !important;
 }
 body.GamepadUIPopupWindowBody .PagedSettingsDialog_Title { font-size: 32px !important; font-weight: 700; letter-spacing: -.02em; }
+
+/* The overlay a controller opens over a game is Big Picture's window too: nothing of its own
+   behind the page there, or the game could not be seen. Its menu is a view of its own. */
+html[data-dr-ov=pad] body.GamepadUIPopupWindowBody,
+html[data-dr-ov=pad] body.GamepadUIPopupWindowBody .BasicUI.GamepadMode,
+html.dr-bpm-view body:has(.AppRunningControls) { background: transparent !important; }

@@ -5,6 +5,11 @@ import { S } from './words.js';
 
 export function props() {
   const dlg = document.querySelector('.PagedSettingsDialog.AppProperties') || document.querySelector('html.MillenniumWindow_GameProperties .PagedSettingsDialog');
+  // in Big Picture this is a page of the main window: the layout goes when the page does
+  if (!dlg && root.classList.contains('dr-props-on')) {
+    root.classList.remove('dr-props-on');
+    for (const n of document.querySelectorAll('#dr-s-props, #dr-s-dlc, #dr-s-tab')) n.remove();
+  }
   const tab = dlg && dlg.querySelector('[role=tab][id*="/app/"]');
   const id = tab && (tab.id.match(/\/app\/(\d+)\/properties/) || [])[1];
   const o = shared();
