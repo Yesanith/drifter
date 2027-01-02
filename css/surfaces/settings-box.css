@@ -1,6 +1,6 @@
 /* Drifter - the theme's settings: the box under the top bar's button (js/surfaces/settings-box.js). */
 
-#dr-s-set { display: grid; grid-template: minmax(0, 1fr) / 150px minmax(0, 1fr); background: var(--dr-bg); border: 1px solid var(--dr-line-strong); border-top: 0; color: var(--dr-text); font-size: 13px; line-height: 18px; }
+#dr-s-set { display: grid; grid-template: minmax(0, 1fr) / 150px minmax(0, 1fr); background: var(--dr-bg); border: 1px solid var(--dr-line-strong); border-top: 0; color: var(--dr-text); font-size: 13px; line-height: 18px; outline: 0; }
 #dr-s-set nav { display: flex; flex-direction: column; padding: 16px 0 14px; border-right: 1px solid var(--dr-line); }
 #dr-s-set h1 { padding: 0 16px 12px; font-size: 16px; line-height: 20px; font-weight: 700; }
 #dr-s-set .it { display: flex; justify-content: space-between; padding: 0 14px 0 13px; border-left: 3px solid transparent; font: 11px/36px var(--dr-label-font); text-transform: var(--dr-label-case); color: var(--dr-muted); }

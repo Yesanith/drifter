@@ -147,7 +147,7 @@ export function settingsBox() {
   // the first press asks, the second one does it
   function resetButton() {
     const b = btn('act', TR ? 'Sıfırla' : 'Reset all', () => {
-      if (b.classList.contains('ask')) { b.disabled = true; reset(); return; }
+      if (b.classList.contains('ask')) { host.focus({ preventScroll: true }); b.disabled = true; reset(); return; }
       b.classList.add('ask'); b.textContent = TR ? 'Emin misin?' : 'Are you sure?';
       setTimeout(() => { if (b.isConnected && !b.disabled) { b.classList.remove('ask'); b.textContent = TR ? 'Sıfırla' : 'Reset all'; } }, 4000);
     });
@@ -159,6 +159,7 @@ export function settingsBox() {
     const old = host.querySelector('.pane'), top = old && shown === st.tab ? old.scrollTop : 0;
     const at = host.contains(document.activeElement) ? [...host.querySelectorAll('button')].indexOf(document.activeElement) : -1;
     const moved = shown !== st.tab;
+    if (at >= 0) host.focus({ preventScroll: true }); // see tabIndex below
     shown = st.tab;
     const count = (t) => (t === COLOURS ? colours.length : inTab(t).length + (t === 'Look' ? 1 : 0)) || '';
     const rail = el('nav', null, el('h1', null, theme.data.name),
@@ -171,9 +172,13 @@ export function settingsBox() {
     const pane = el('div', 'pane', ...(st.tab === COLOURS ? colours.map(colourRow) : [st.tab === 'Look' && accentRow(), ...inTab(st.tab).map(option)]));
     host.replaceChildren(rail, pane);
     pane.scrollTop = top;
-    const b = at >= 0 && !moved && host.querySelectorAll('button')[at];
+    // in another section only the buttons on the left are the same ones
+    const b = at >= 0 && (!moved || at < rail.querySelectorAll('button').length) && host.querySelectorAll('button')[at];
     if (b) b.focus({ preventScroll: true });
   }
+  // Steam closes a menu when the focus leaves it, and removing the focused button counts as
+  // leaving: the box itself holds the focus while its contents are replaced
+  host.tabIndex = -1;
   // typing a colour code is not for the menu
   host.addEventListener('keydown', (e) => { if (e.key !== 'Escape' && e.target.tagName === 'INPUT') e.stopPropagation(); });
   draw();
