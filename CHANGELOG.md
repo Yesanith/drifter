@@ -5,6 +5,7 @@ What changed in each version of Drifter, newest first.
 ## Next
 
 - Drifter's texts are in one folder, [`js/lang`](js/lang), with a guide for translating them
+- Fixed: the hours to finish a game stayed away for a day when HLTB for Steam did not answer once
 
 ## 0.11.1 (2 January 2027)
 

@@ -73,3 +73,13 @@ export const throttle = (fn, ms) => {
   let t = 0;
   return () => { if (!t) t = setTimeout(() => { t = 0; fn(); }, ms); };
 };
+
+// changed here and not yet in Steam's own data: shown at once, for six seconds at most
+const wishes = new Map();
+export const wish = (key, value) => wishes.set(key, [value, Date.now() + 6000]);
+export function wished(key, real) {
+  const w = wishes.get(key);
+  if (!w) return real;
+  if (w[0] === real || Date.now() > w[1]) { wishes.delete(key); return real; }
+  return w[0];
+}

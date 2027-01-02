@@ -1,14 +1,15 @@
 // Drifter - a game's page: what Steam knows about the game. Steam's own page is still there
 // behind the new one and has asked for most of it; it is read where Steam keeps it.
 import { fiberOf, quiet, SPOKEN } from '../common.js';
-import { steamService } from '../surfaces/ask-steam.js';
+import { clipsOf } from '../surfaces/ask-steam.js';
 import { hltbCall } from './hltb.js';
 
 let again = () => {}; // draws the page again once an answer is here
 export const whenKnown = (fn) => { again = fn; };
 const kept = new Map(); // answers by game: { at, value }
-// asks once, and again when the answer is older than the given time; meanwhile the old one is shown
-function ask(key, minutes, fn) {
+// asks once, and again when the answer is older than the given time, or sooner when it failed;
+// meanwhile the old one is shown
+function ask(key, minutes, fn, retry = 1) {
   let k = kept.get(key);
   if (!k || Date.now() - k.at > minutes * 60e3) {
     k = { at: Date.now(), value: k && k.value };
@@ -16,7 +17,7 @@ function ask(key, minutes, fn) {
     kept.set(key, k);
     if (kept.size > 80) kept.delete(kept.keys().next().value); // the oldest: a long evening can visit many games
     const keep = (v) => { k.value = v === undefined ? null : v; again(); };
-    Promise.resolve(quiet(key, fn)).then(keep, (e) => { window.__drifterErr = key + ': ' + String(e).slice(0, 200); k.at = Date.now() - minutes * 60e3 + 60e3; if (k.value === undefined) keep(null); });
+    Promise.resolve(quiet(key, fn)).then(keep, (e) => { window.__drifterErr = key + ': ' + String(e).slice(0, 200); k.at = Date.now() - (minutes - retry) * 60e3; if (k.value === undefined) keep(null); });
   }
   return k.value;
 }
@@ -126,11 +127,7 @@ export function media(o, id, app) {
     }
   }
   const shots = Math.max(list.length, Number(there && there.pages && there.pages[0] && there.pages[0].cTotal) || 0);
-  const clips = ask('clips' + game, 5, async () => {
-    const a = await (await steamService(o, 'GetClips')).GetClips({ game_id: game });
-    if (!a.BSuccess()) throw new Error('clips: ' + a.GetEResult());
-    return (a.Body().toObject().clip || []).filter((x) => !x.temporary).map((x) => ({ at: x.date_recorded || x.date_clipped, pic: x.thumbnail_url, ms: Number(x.duration_ms) || 0, clip: true, url: 'clip/' + x.clip_id }));
-  }) || [];
+  const clips = ask('clips' + game, 5, () => clipsOf(o, game)) || [];
   return { game, shots, clips: clips.length, list: [...list, ...clips].sort((a, b) => b.at - a.at) };
 }
 
@@ -166,7 +163,8 @@ export function toBeat(id, name) {
   if (!document.documentElement.classList.contains('hltb-for-millennium')) return null;
   const r = ask('hltb' + id, 24 * 60, async () => {
     const get = (force) => hltbCall('GetHltbData', { app_id: id, fallback_name: name, force_refresh: force }), had = await get(false);
-    return had && had.isStale ? (await get(true).catch(() => null)) || had : had;
-  });
+    if (!had) throw new Error('no answer'); // the plugin could not reach the site: not «no hours»
+    return had.isStale ? (await get(true).catch(() => null)) || had : had;
+  }, 5);
   return r && r.data && r.data.comp_main > 0 ? r.data : null;
 }

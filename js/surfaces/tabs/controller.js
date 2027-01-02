@@ -1,7 +1,7 @@
 // Drifter - game properties, Controller: Steam Input for this game, and what each controller gets.
-import { el, quiet } from '../../common.js';
+import { el, quiet, wish, wished } from '../../common.js';
 import { T } from '../../lang/properties.js';
-import { act, inside, isMenu, propsIn, toggle, wish, wished } from './parts.js';
+import { act, inside, isMenu, propsIn, toggle } from './parts.js';
 
 const BIT = { PlayStation: 1, Xbox: 2, Generic: 4, NintendoSwitch: 8 };
 

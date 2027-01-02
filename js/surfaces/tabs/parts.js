@@ -40,15 +40,6 @@ export function drawn(f, tag) {
 export const isSwitch = (p) => 'checked' in p && 'label' in p && typeof p.onChange === 'function';
 export const isMenu = (p) => Array.isArray(p.rgOptions) && typeof p.onChange === 'function';
 
-// changed here and not yet in Steam's own data: shown at once, for six seconds at most
-const wishes = new Map();
-export const wish = (key, value) => wishes.set(key, [value, Date.now() + 6000]);
-export function wished(key, real) {
-  const w = wishes.get(key);
-  if (!w) return real;
-  if (w[0] === real || Date.now() > w[1]) { wishes.delete(key); return real; }
-  return w[0];
-}
 export const setting = (o, name) => quiet('setting', () => o.settingsStore.m_ClientSettings[name]);
 
 // a button that comes back with the focus after its page is drawn again

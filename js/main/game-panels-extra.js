@@ -1,21 +1,11 @@
 // Drifter - a game's page: the tiles for DLC and the soundtrack, the Workshop, and trading cards.
-import { btn, CDN, el, quiet } from '../common.js';
+import { btn, CDN, el, quiet, wish, wished } from '../common.js';
 import { shortName } from '../surfaces/helpers.js';
 import { dayName } from './dates.js';
 import { openGame, wideUrls } from './games.js';
 import { storeDlc } from './game-data.js';
 import { act, head, img, openUrl, press, toggle, web } from './game-stock.js';
 import { G } from '../lang/game.js';
-
-// switched here and not yet in Steam's own data: shown at once, for six seconds at most
-const wishes = new Map();
-const wish = (key, v) => wishes.set(key, [v, Date.now() + 6000]);
-function wished(key, real) {
-  const w = wishes.get(key);
-  if (!w) return real;
-  if (w[0] === real || Date.now() > w[1]) { wishes.delete(key); return real; }
-  return w[0];
-}
 
 /* DLC and the soundtrack */
 export function dlcState({ id, app, d }) {

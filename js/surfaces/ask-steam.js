@@ -31,7 +31,7 @@ export async function askSteam(o, service, name, question, how) {
 
 // one of Steam's services by a function it has: they answer what the way above may not
 const found = new Map();
-export function steamService(o, fn) {
+function steamService(o, fn) {
   // the search is long: two that ask at once share it
   if (!found.has(fn)) { found.set(fn, findService(o, fn)); found.get(fn).catch(() => found.delete(fn)); }
   return found.get(fn);
@@ -46,4 +46,11 @@ async function findService(o, fn) {
     }
   }
   throw new Error(fn + ': not found in this Steam');
+}
+
+// the clips of one game
+export async function clipsOf(o, game) {
+  const a = await (await steamService(o, 'GetClips')).GetClips({ game_id: game });
+  if (!a.BSuccess()) throw new Error('clips: ' + a.GetEResult());
+  return (a.Body().toObject().clip || []).filter((x) => !x.temporary).map((x) => ({ at: x.date_recorded || x.date_clipped, pic: x.thumbnail_url, ms: Number(x.duration_ms) || 0, clip: true, url: 'clip/' + x.clip_id }));
 }

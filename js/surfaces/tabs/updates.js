@@ -1,8 +1,8 @@
 // Drifter - game properties, Updates: every choice in view.
-import { el, locale } from '../../common.js';
+import { el, locale, wish, wished } from '../../common.js';
 import { day } from '../helpers.js';
 import { T } from '../../lang/properties.js';
-import { kv, radio, setting, wish, wished } from './parts.js';
+import { kv, radio, setting } from './parts.js';
 
 export function updates({ o, id, d, again }) {
   const A = o.SteamClient.Apps, off = !!d.bIsThirdPartyUpdater;

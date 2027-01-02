@@ -1,11 +1,10 @@
 // Drifter - the DLC page of a game's properties: the list, and the one picked beside it.
-import { shared, quiet, el, btn, locale, CDN } from '../common.js';
+import { shared, quiet, el, btn, locale, CDN, wish, wished } from '../common.js';
 import { appName, bytes, byText, capsuleArt, day, fold, openUrl, setImg, shortName, storeItem, walkable } from './helpers.js';
 import { S } from '../lang/windows.js';
 
 const page = { id: 0, sel: 0, q: '', sort: 'added', arm: '', timer: 0 };
 const asked = new Map(); // what the store says about a DLC, by its id
-const wish = new Map(); // switched here, not yet in Steam's own data: id -> [on, until]
 const SORTS = {
   added: (a, b) => b.at - a.at || byText(a.name, b.name),
   name: (a, b) => byText(a.name, b.name),
@@ -33,14 +32,10 @@ export function dlc() {
   if (!body || !id || !o) return;
   const d = quiet('details', () => o.appDetailsStore.GetAppDetails(id));
   if (!d || !Array.isArray(d.vecDLC) || !d.vecDLC.length || !body.querySelector('[role=table]')) return;
-  if (page.id !== id) { Object.assign(page, { id, sel: 0, q: '', arm: '' }); wish.clear(); }
+  if (page.id !== id) Object.assign(page, { id, sel: 0, q: '', arm: '' });
 
-  const game = appName(o, id), now = Date.now();
-  const all = d.vecDLC.map((x) => {
-    const w = wish.get(x.unAppID);
-    if (w && (w[0] === x.bEnabled || now > w[1])) wish.delete(x.unAppID);
-    return { id: x.unAppID, full: x.strName, name: shortName(x.strName, game), on: wish.has(x.unAppID) ? w[0] : x.bEnabled, size: Number(x.lDiskUsageBytes) || 0, state: x.strState, at: x.rtPurchaseDate || 0, store: x.bAvailableOnStore !== false, pic: x.strHeaderFilename, stamp: x.rtStoreAssetModifyTime };
-  }).sort(SORTS[page.sort]);
+  const game = appName(o, id);
+  const all = d.vecDLC.map((x) => ({ id: x.unAppID, full: x.strName, name: shortName(x.strName, game), on: wished('dlc' + x.unAppID, x.bEnabled), size: Number(x.lDiskUsageBytes) || 0, state: x.strState, at: x.rtPurchaseDate || 0, store: x.bAvailableOnStore !== false, pic: x.strHeaderFilename, stamp: x.rtStoreAssetModifyTime })).sort(SORTS[page.sort]);
   const q = fold(page.q.trim()), list = q ? all.filter((x) => fold(x.full).includes(q)) : all;
   const cur = list.find((x) => x.id === page.sel) || list[0];
   page.sel = cur ? cur.id : 0;
@@ -52,7 +47,7 @@ export function dlc() {
 
   const flip = (xs, on) => {
     for (const x of xs) {
-      wish.set(x.id, [on, Date.now() + 6000]);
+      wish('dlc' + x.id, on);
       quiet('switch', () => o.SteamClient.Apps.SetDLCEnabled(id, x.id, on));
     }
     again();

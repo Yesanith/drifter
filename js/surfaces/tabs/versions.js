@@ -1,8 +1,8 @@
 // Drifter - game properties, Game versions & betas: a list, and the one picked beside it.
-import { el, quiet } from '../../common.js';
+import { el, quiet, wish, wished } from '../../common.js';
 import { day, walkable } from '../helpers.js';
 import { T } from '../../lang/properties.js';
-import { act, field, kv, wish, wished } from './parts.js';
+import { act, field, kv } from './parts.js';
 
 const view = { id: 0, sel: '', code: '', say: '' };
 

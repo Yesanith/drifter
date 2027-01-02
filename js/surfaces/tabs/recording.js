@@ -1,10 +1,10 @@
 // Drifter - game properties, Game recording: the settings, and the latest from this game.
-import { el, quiet } from '../../common.js';
-import { steamService } from '../ask-steam.js';
+import { el, quiet, wish, wished } from '../../common.js';
+import { clipsOf } from '../ask-steam.js';
 import { day, openUrl, setImg } from '../helpers.js';
 import { S, many } from '../../lang/windows.js';
 import { T } from '../../lang/properties.js';
-import { act, drawn, inside, isMenu, propsIn, setting, toggle, wish, wished } from './parts.js';
+import { act, drawn, inside, isMenu, propsIn, setting, toggle } from './parts.js';
 
 const kept = new Map(); // a game's clips and screenshots: { at, list, clips, shots }
 const view = { arm: '', timer: 0 };
@@ -24,14 +24,9 @@ function media(o, game, done) {
     now.all = n;
     return now.pics = out.filter((x) => String(x.strGameID) === game).map((x) => ({ at: x.nCreated, pic: /^\w+:/.test(x.strUrl) ? x.strUrl : '/' + x.strUrl, url: 'screenshots/' + game + '/' + (x.bUploaded && x.ugcHandle ? x.ugcHandle : game + '_' + x.hHandle) }));
   };
-  const clips = async () => {
-    const a = await (await steamService(o, 'GetClips')).GetClips({ game_id: game });
-    if (!a.BSuccess()) throw new Error('clips: ' + a.GetEResult());
-    return (a.Body().toObject().clip || []).filter((x) => !x.temporary).map((x) => ({ at: x.date_recorded || x.date_clipped, pic: x.thumbnail_url, ms: Number(x.duration_ms) || 0, clip: true, url: 'clip/' + x.clip_id }));
-  };
   // one of them may fail; the other is still shown
   const safe = (p) => p.catch((e) => { window.__drifterErr = 'media: ' + String(e).slice(0, 200); return []; });
-  Promise.all([safe(pics()), safe(clips())]).then(([p, c]) => {
+  Promise.all([safe(pics()), safe(clipsOf(o, game))]).then(([p, c]) => {
     Object.assign(now, { list: [...p, ...c].sort((a, b) => b.at - a.at).slice(0, 4), shots: p.length, clips: c.length, ready: true });
     done();
   });
