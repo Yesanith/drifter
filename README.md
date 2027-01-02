@@ -26,7 +26,9 @@
 
 Questions or ideas? Discuss Drifter in the **theme-support** topic on the official [Millennium Discord server](https://steambrew.app/discord).
 
-Found a bug that isn't listed below? [Open an issue](https://github.com/Yesanith/drifter/issues) and add a screenshot if you can.
+Found a bug that isn't listed below? [Open an issue](https://github.com/Yesanith/drifter/issues/new/choose) and add a screenshot if you can.
+
+What changed in each version is in the [changelog](CHANGELOG.md).
 
 ## Known issues
 

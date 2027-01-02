@@ -1,0 +1,34 @@
+name: Something looks wrong
+description: A part of Steam that is broken, unreadable or in the wrong place
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong?
+      description: Where in Steam is it, and what did you do before it happened?
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: Screenshot
+      description: Drop a picture here. Cover names and messages you don't want to share.
+  - type: input
+    id: drifter
+    attributes:
+      label: Drifter version
+      description: At the bottom left of Drifter's settings (the sliders button in the top bar).
+      placeholder: 0.11.1
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Steam and Millennium versions
+      description: Steam's is under Help > About Steam, Millennium's in its settings.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Other plugins, your screen's scaling, Steam's language, or options you changed.

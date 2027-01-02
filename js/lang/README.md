@@ -24,6 +24,8 @@ Rather not? [Open an issue](https://github.com/Yesanith/drifter/issues) with the
 
 You don't have to finish everything. **Delete a line you haven't translated** and Drifter shows the English text there. Keep all six files, even if one has nothing in it but `export default {};`.
 
+GitHub looks over your pull request by itself and tells you if a name was changed by accident or a quote is missing.
+
 | File | What's in it |
 | :--- | :--- |
 | `main.js` | Library home, top bar, downloads, collections, news |

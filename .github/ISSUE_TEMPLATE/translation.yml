@@ -1,0 +1,20 @@
+name: Translation
+description: A text that is wrong, or a new language
+labels: [translation]
+body:
+  - type: markdown
+    attributes:
+      value: You can also change the texts yourself. [How to translate Drifter](https://github.com/Yesanith/drifter/blob/main/js/lang/README.md) explains it, and you don't need to know how to code.
+  - type: input
+    id: language
+    attributes:
+      label: Language
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Which text, and what should it say?
+      description: The text as it is now, the better one, and where in Steam you saw it. For a new language, say which parts you would like to translate.
+    validations:
+      required: true
