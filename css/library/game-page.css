@@ -25,6 +25,8 @@
 /* one picture, edge to edge: Steam stops it at 1660 px and fills the sides with blurred copies */
 .Header .TopCapsule .HeaderBackgroundImage canvas,
 .Header .TopCapsule .ImgBlurBackdrop { display: none !important; }
+/* and the small blurred one behind the picture: narrower than the header it lit up only the left side */
+.MainPanel .Header .TopCapsule .HeaderBackgroundImage .ImgBlur { display: none !important; }
 /* the whole picture, a little smaller than the page is wide (js/main/game-art.js knows its
    shape), over a dark blurred copy of itself */
 .MainPanel .Header .TopCapsule { height: auto !important; aspect-ratio: var(--dr-art, 3.871); max-height: none !important; }

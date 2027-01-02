@@ -9,7 +9,7 @@
 @import url("surfaces/recordings.css"); /* Recordings: stage and days */
 @import url("surfaces/servers.css"); /* Game Servers: seats */
 @import url("surfaces/small-mode.css"); /* Small Mode: launcher */
-@import url("surfaces/themes-page.css"); /* Millennium's themes page */
+@import url("surfaces/themes-page.css"); /* Millennium's themes page and its side panel */
 @import url("surfaces/chat.css"); /* chat */
 @import url("surfaces/chat-side.css"); /* chat: who it is */
 @import url("surfaces/chat-messages.css"); /* chat: the messages */

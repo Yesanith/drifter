@@ -82,22 +82,21 @@ The top bar, recordings, the server browser, settings and menus are redesigned t
 
 ## Make it yours
 
-<img src="images/options.jpg" alt="Drifter's options" width="300" align="right">
+Press the sliders button in the top bar to open Drifter's settings. They open over any page, the store too:
 
-Pick an accent colour, or use your own. There are 19 more options beside the theme list in Millennium's settings:
+![Drifter's settings](images/options.jpg)
 
-- **Look:** monospace labels, round avatars, less motion, top bar buttons
-- **Library:** new or classic home and game pages, list size and icons, news, games that aren't installed
+- **Look:** accent colour, monospace labels, round avatars, less motion, top bar buttons
+- **Library:** new or classic home and game pages, header picture, list size and icons, news, games that aren't installed
 - **Store:** broadcasts, footer, blurring mature images
 - **Privacy:** show, blur or hide your wallet balance
+- **Colours:** every colour of the theme
 
-Press **Reload to apply** when you're done.
+Colours change at once. For the other options, press **Reload** when you're done.
 
 **Languages:** English and Turkish, following Steam's language.
 
 **Matching plugins:** HLTB for Steam, Size on Disk and Easy SteamGrid.
-
-<br clear="right">
 
 ## What's missing
 

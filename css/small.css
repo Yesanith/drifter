@@ -2,3 +2,4 @@
 @import url("surfaces/shared.css"); /* for all windows with a layout of their own */
 @import url("surfaces/bell.css"); /* the bell menu: lanes */
 @import url("surfaces/popups.css"); /* pop-ups: posters */
+@import url("surfaces/settings-box.css"); /* the theme's settings */

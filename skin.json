@@ -2,7 +2,7 @@
   "name": "Drifter",
   "description": "Black ground, thin lines, square corners, monospace labels and one lime accent. New layouts for the library, game pages, chat, notifications and more.",
   "author": "Yesanith",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "tags": [
     "Dark",
     "Minimal",
@@ -114,30 +114,6 @@
         }
       }
     },
-    "Density": {
-      "description": "Text size of the game list (Steam sets the row height itself).",
-      "tab": "Library",
-      "default": "Default",
-      "values": {
-        "Compact": {
-          "TargetCss": {
-            "affects": [
-              "^Steam$"
-            ],
-            "src": "css/options/density-compact.css"
-          }
-        },
-        "Default": {},
-        "Roomy": {
-          "TargetCss": {
-            "affects": [
-              "^Steam$"
-            ],
-            "src": "css/options/density-roomy.css"
-          }
-        }
-      }
-    },
     "Game list icons": {
       "description": "Show each game's icon in the game list. Off: names only.",
       "tab": "Library",
@@ -194,6 +170,22 @@
         }
       }
     },
+    "Header picture": {
+      "description": "The picture at the top of a game's page. Whole: all of it, with blurred sides. Edge to edge: as wide as the page, with a little of the top and bottom cut off.",
+      "tab": "Library",
+      "default": "Whole",
+      "values": {
+        "Whole": {},
+        "Edge to edge": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/header-edge.css"
+          }
+        }
+      }
+    },
     "Text game titles": {
       "description": "The game's name in large text on its page. Off: the logo, the game's own or the one you chose.",
       "tab": "Library",
@@ -230,6 +222,30 @@
               "^Steam$"
             ],
             "src": "css/options/news-hidden.css"
+          }
+        }
+      }
+    },
+    "Density": {
+      "description": "Text size of the game list (Steam sets the row height itself).",
+      "tab": "Library",
+      "default": "Default",
+      "values": {
+        "Compact": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/density-compact.css"
+          }
+        },
+        "Default": {},
+        "Roomy": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/options/density-roomy.css"
           }
         }
       }

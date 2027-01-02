@@ -1,0 +1,7 @@
+/* switch «Header picture → Edge to edge»: the picture fills the header of a game's page, top and bottom cut a little.
+   The header keeps its height, so js/main/game-art.js and game-page.js need not know */
+html .MainPanel .Header .TopCapsule .HeaderBackgroundImage::before { display: none; }
+html .MainPanel .Header .TopCapsule .HeaderBackgroundImage img.ImgSrc {
+  width: 100% !important; max-width: none !important; object-fit: cover !important; object-position: center 30% !important;
+  -webkit-mask-image: none !important; /* the header itself fades at the bottom */
+}

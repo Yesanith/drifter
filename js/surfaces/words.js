@@ -12,7 +12,7 @@ export const S = calm(TR ? {
   playedToday: 'BUGÜN OYNANDI', friendsOn: (n) => n + ' arkadaş çevrimiçi', idle: 'BOŞTA', play: 'OYNA', install: 'YÜKLE',
   launch: 'başlatmak için yaz_', findGame: 'Oyun ara', byRecent: 'SON', byAll: 'HEPSİ', byInstalled: 'YÜKLÜ', save: 'KAYDET',
   dlcFind: 'DLC ara_', dlcOf: (t) => '/ ' + t + ' açık', dlcAllOn: 'HEPSİNİ AÇ', dlcAllOff: 'HEPSİNİ KAPAT', dlcSure: (on, n) => n + (on ? ' TANESİ AÇILSIN MI?' : ' TANESİ KAPATILSIN MI?'), dlcSort: { added: 'EKLENME ↓', name: 'AD ↑', size: 'BOYUT ↓' }, dlcStore: 'MAĞAZA →', dlcPage: 'MAĞAZA SAYFASI →', dlcOn: 'AÇIK', dlcOff: 'KAPALI', dlcAdded: 'EKLENDİ', dlcStatus: 'DURUM', dlcState: { downloading: 'İNDİRİLİYOR', preloading: 'ÖN YÜKLENİYOR', preloaded: 'ÖN YÜKLENDİ' }, dlcNone: 'Bu aramayla DLC bulunamadı',
-  by: 'Yapan:', h: ' SA'
+  h: ' SA'
 } : {
   sale: 'On sale', people: 'People', steam: 'Steam', readAll: 'VIEW ALL →', wishlist: 'WISHLIST →', none: 'Nothing here',
   waiting: 'WAITING FOR YOU', open: 'OPEN', friendAsk: 'wants to be friends', gift: 'sent you a gift', comment: 'left a comment', playing: 'PLAYING', online: 'ONLINE', message: 'MESSAGE', ready: 'READY', ach: 'ACHIEVEMENT', invite: 'INVITE',
@@ -22,7 +22,7 @@ export const S = calm(TR ? {
   playedToday: 'PLAYED TODAY', friendsOn: (n) => n + (n === 1 ? ' friend online' : ' friends online'), idle: 'IDLE', play: 'PLAY', install: 'INSTALL',
   launch: 'type to launch_', findGame: 'Find a game', byRecent: 'RECENT', byAll: 'ALL', byInstalled: 'INSTALLED', save: 'SAVE',
   dlcFind: 'find DLC_', dlcOf: (t) => 'of ' + t + ' on', dlcAllOn: 'ALL ON', dlcAllOff: 'ALL OFF', dlcSure: (on, n) => (on ? 'TURN ON ' : 'TURN OFF ') + n + '?', dlcSort: { added: 'ADDED ↓', name: 'NAME ↑', size: 'SIZE ↓' }, dlcStore: 'STORE →', dlcPage: 'STORE PAGE →', dlcOn: 'ON', dlcOff: 'OFF', dlcAdded: 'ADDED', dlcStatus: 'STATUS', dlcState: { downloading: 'DOWNLOADING', preloading: 'PRELOADING', preloaded: 'PRELOADED' }, dlcNone: 'No DLC matches this search',
-  by: 'by', h: ' H'
+  h: ' H'
 });
 // chat
 export const C = calm(TR ? { join: 'OYUNA KATIL', invite: 'OYUNA DAVET ET', call: 'Sesli sohbet', add: 'Grup sohbeti oluştur', more: 'Diğer seçenekler', fresh: 'Arkadaş listesini aç', write: 'Bir mesaj yaz', you: 'sen', send: 'GÖNDER', voice: 'SESLİ SOHBET BAŞLAT', leave: 'AYRIL', channels: 'Kanallar', room: 'Sesli', unread: 'okunmamış' }

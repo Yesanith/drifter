@@ -1,4 +1,4 @@
-// Drifter - the top bar's own cells: add a game, downloads, friends.
+// Drifter - the top bar's own cells: add a game, downloads, friends, this theme's settings.
 import { el, shared } from '../common.js';
 import { svgOf, svgText, clamp, say, show } from './icons.js';
 import { L } from './words.js';
@@ -6,7 +6,7 @@ import { L } from './words.js';
 /* Steam keeps these in a bar at the bottom. That bar is hidden once the cells are
    drawn (html.dr-bar), but it stays in the page: a cell presses the button Steam
    drew, so its menu and its parental lock still work. */
-export const cells = { box: null, tip: null, tick: 0, online: 0, fit: '', timer: 0, paused: false };
+export const cells = { box: null, tip: null, set: null, tick: 0, online: 0, fit: '', timer: 0, paused: false };
 function pressBottom(sel, cell) {
   const b = document.querySelector(sel);
   if (!b) return;
@@ -15,17 +15,37 @@ function pressBottom(sel, cell) {
   for (const [k, v] of [['position', 'fixed'], ['left', r.left + 'px'], ['top', r.top + 'px'], ['width', r.width + 'px'], ['height', r.height + 'px'], ['margin', '0'], ['padding', '0'], ['box-sizing', 'border-box']]) b.style.setProperty(k, v, 'important');
   b.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: r.left + 4, clientY: r.bottom - 4, screenX: window.screenX + r.left + 4, screenY: window.screenY + r.bottom - 4 }));
 }
+// The box is one of Steam's own menus: a window of its own, closed when it loses the focus.
+// Without Millennium's way to open one, its page of themes opens instead
+function settingsButton(b) {
+  let menu = null, shutAt = -1e9, skip = false;
+  const shut = () => { menu = null; shutAt = performance.now(); b.classList.remove('open'); };
+  // the press that closes the box must not open it again
+  b.addEventListener('mousedown', () => { skip = !!menu || performance.now() - shutAt < 200; });
+  b.addEventListener('click', () => {
+    hideTip(0);
+    if (skip) { skip = false; if (menu) menu.Hide(); return; }
+    const o = shared();
+    try {
+      const box = o.SP_REACT.createElement('div', { id: 'dr-s-set', style: { width: 660, height: Math.min(470, (screen.availHeight || 900) - 120) } });
+      menu = o.MILLENNIUM_API.showContextMenu(box, b, { bOverlapHorizontal: true, bPreferPopLeft: true, bForcePopup: true });
+      menu.SetOnHideCallback(shut);
+      b.classList.add('open');
+    } catch (e) { window.__drifterErr = 'settings: ' + String(e).slice(0, 200); o.SteamClient.URL.ExecuteSteamURL('steam://millennium/settings/themes'); }
+  });
+}
+const drop = () => { for (const n of [cells.box, cells.tip, cells.set]) n.remove(); };
 export function topCells() {
   const host = document.querySelector('.TopBar .TitleBarControls');
   const from = document.querySelector('.BottomBarContainer .BottomBar');
   if (!host || !from) { // Small Mode has neither
-    if (cells.box) { cells.box.remove(); cells.tip.remove(); cells.box = cells.tip = null; }
+    if (cells.box) { drop(); cells.box = cells.tip = cells.set = null; }
     document.documentElement.classList.remove('dr-bar');
     return;
   }
   for (const c of host.children) c.toggleAttribute('data-dr-account', !!c.querySelector('.AccountMenu'));
   if (cells.box && cells.box.parentElement === host) return;
-  if (cells.box) { cells.box.remove(); cells.tip.remove(); }
+  if (cells.box) drop();
   const cell = (id, sel, icon, ...kids) => {
     const b = el('button', 'dr-cell');
     b.id = id;
@@ -43,6 +63,13 @@ export function topCells() {
     cell('dr-c-pals', '.BottomBar .FriendsButton', 'people', el('span', 'cnt', ''), el('b', null, '')));
   for (const [k, icon] of [['news', 'news'], ['bell', 'bell'], ['screen', 'screen']]) host.style.setProperty('--dr-i-' + k, 'url("data:image/svg+xml,' + encodeURIComponent(svgText(icon, '#000')) + '")');
   host.prepend(box);
+  // the theme's settings (js/surfaces/settings-box.js). Last, beside the account
+  const set = el('div'), sb = el('button', 'dr-cell'); // in a box: Steam takes the padding of what stands here
+  set.id = 'dr-set'; sb.title = L.themeSet; sb.setAttribute('aria-label', L.themeSet);
+  sb.append(svgOf('sliders'));
+  set.append(sb);
+  settingsButton(sb);
+  host.append(set);
 
   // resting on the download cell: the game, how far, how long, and pause
   const tip = el('div'); tip.id = 'dr-dl-tip'; tip.hidden = true;
@@ -59,7 +86,7 @@ export function topCells() {
     n.addEventListener('mouseenter', () => { clearTimeout(cells.timer); cells.timer = setTimeout(showTip, tip.hidden ? 150 : 0); });
     n.addEventListener('mouseleave', () => hideTip(250));
   }
-  Object.assign(cells, { box, tip, fit: '', tick: 0 });
+  Object.assign(cells, { box, tip, set, fit: '', tick: 0 });
   document.documentElement.classList.add('dr-bar');
   refreshCells();
 }
