@@ -5,7 +5,7 @@ import { dayName } from './dates.js';
 import { openGame, wideUrls } from './games.js';
 import { storeDlc } from './game-data.js';
 import { act, head, img, openUrl, press, toggle, web } from './game-stock.js';
-import { G } from './game-words.js';
+import { G } from '../lang/game.js';
 
 // switched here and not yet in Steam's own data: shown at once, for six seconds at most
 const wishes = new Map();

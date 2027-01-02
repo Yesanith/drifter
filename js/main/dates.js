@@ -1,6 +1,6 @@
 // Drifter - days in words, for the news.
 import { PLAIN, locale, daysSince } from '../common.js';
-import { L } from './words.js';
+import { L } from '../lang/main.js';
 
 const caps = (t) => (PLAIN ? t : t.toLocaleUpperCase(locale));
 const makers = new Map(); // making one is slow, using it is not

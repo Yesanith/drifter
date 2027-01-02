@@ -3,7 +3,7 @@ import { btn, shared, quiet, el } from '../common.js';
 import { mark, callTime, stack } from './chat-parts.js';
 import { propsUp, root, openUrl, appName, appOf, storeItem, setImg, wideArt, askStore } from './helpers.js';
 import { run } from './run.js';
-import { S, C } from './words.js';
+import { S, C } from '../lang/windows.js';
 
 const icon = (d) => { const t = document.createElement('template'); t.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' + d + '</svg>'; return t.content.firstChild; };
 const IC = {

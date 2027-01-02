@@ -2,7 +2,7 @@
 import { el, PLAIN } from '../common.js';
 import { hltbAppId } from './hltb.js';
 import { isOff } from './switches.js';
-import { L } from './words.js';
+import { L } from '../lang/main.js';
 
 // the game page: the name as text over the art, with a path above it
 export function gameTitle() {

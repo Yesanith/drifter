@@ -1,6 +1,6 @@
 // Drifter - what the windows share: Steam's React data, game art, friends, times.
 import { quiet, CDN, PLAIN, locale, fiberOf, fmtHours, daysSince, textsIn } from '../common.js';
-import { S } from './words.js';
+import { S } from '../lang/windows.js';
 
 export const root = document.documentElement;
 export const openUrl = (o, url) => o.SteamClient.URL.ExecuteSteamURL(url);

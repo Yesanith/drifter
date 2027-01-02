@@ -1,6 +1,6 @@
 // Drifter - Steam's list of games: finding one, its numbers, its pictures, opening it.
 import { PLAIN, CDN, shared, quiet, mayShow, fmtHours, daysSince, locale } from '../common.js';
-import { L } from './words.js';
+import { L } from '../lang/main.js';
 
 function appList() {
   const sources = [window, window.opener, window.top, window.parent];

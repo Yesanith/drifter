@@ -4,7 +4,7 @@ import { dayName } from './dates.js';
 import { heroUrls } from './games.js';
 import { toBeat } from './game-data.js';
 import { act, face, faces, head, img, openUrl, press, time, web } from './game-stock.js';
-import { G } from './game-words.js';
+import { G } from '../lang/game.js';
 import { isOff } from './switches.js';
 
 export const overview = (c) => [newsPart(c), !c.shortcut && friendsPart(c), hoursPart(c)].filter(Boolean);

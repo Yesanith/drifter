@@ -1,7 +1,7 @@
 // Drifter - game properties, Privacy: hidden, private, and which DLC is.
 import { el, quiet } from '../../common.js';
 import { appName, shortName } from '../helpers.js';
-import { T } from './words.js';
+import { T } from '../../lang/properties.js';
 import { act, drawn, inside, isSwitch, propsIn, toggle, wish, wished } from './parts.js';
 
 let opened = null; // the page whose DLC list was asked for

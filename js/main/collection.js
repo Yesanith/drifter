@@ -3,7 +3,7 @@ import { shared, throttle, el, fiberOf, playGame, firstLetter } from '../common.
 import { collectionCore } from './collection-core.js';
 import { hoursIndex, byId, gameOf, hoursOf } from './games.js';
 import { say } from './icons.js';
-import { L } from './words.js';
+import { L } from '../lang/main.js';
 
 const coll = { page: null, sc: null, core: null, key: '', order: null, marks: null };
 const LETTERS = '#ABCDEFGHIJKLMNOPQRSTUVWXYZ';

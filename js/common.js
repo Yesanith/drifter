@@ -1,27 +1,28 @@
 // Drifter - small tools shared by every script of a Steam window: the language, labels,
 // elements and the way to Steam's own data.
 
+// the languages of js/lang, by Steam's name for them, and how each writes dates and capitals
+const LOCALES = { english: 'en-GB', turkish: 'tr-TR' };
 // the address names the language only until the first page change; after that Steam is asked
 export const LANG = (location.href.match(/LANGUAGE=([a-z_]+)/i) || [])[1] || (() => {
   try {
     const tag = window.opener.LocalizationManager.m_rgLocalesToUse[0];
-    return /^tr/.test(tag) ? 'turkish' : /^en/.test(tag) ? 'english' : tag; // another language stays itself
+    return Object.keys(LOCALES).find((l) => LOCALES[l].slice(0, 2) === tag.slice(0, 2)) || tag; // another language stays itself
   } catch (e) { return ''; }
 })() || 'english';
-export const TR = LANG === 'turkish';
+export const SPOKEN = LOCALES[LANG] ? LANG : 'english'; // the language of Drifter's own words
+export const locale = LOCALES[SPOKEN];
 // «Mono labels → no»: the words below lose their capitals too. Millennium puts the
 // switch's file into the page before the theme's scripts, so it is known at once
-const TONGUE = TR ? 'tr' : 'en';
 export const PLAIN = !!document.querySelector('link[href*="/options/labels-plain.css"]');
 export const calm = (v) => {
   if (!PLAIN) return v;
-  if (typeof v === 'function') return (...a) => calm(v(...a).toLocaleUpperCase(TONGUE));
+  if (typeof v === 'function') return (...a) => calm(v(...a).toLocaleUpperCase(locale));
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, calm(x)]));
-  if (typeof v !== 'string' || v !== v.toLocaleUpperCase(TONGUE)) return v;
-  const t = v.replace(/_/g, ' ').toLocaleLowerCase(TONGUE);
-  return t.charAt(0).toLocaleUpperCase(TONGUE) + t.slice(1);
+  if (typeof v !== 'string' || v !== v.toLocaleUpperCase(locale)) return v;
+  const t = v.replace(/_/g, ' ').toLocaleLowerCase(locale);
+  return t.charAt(0).toLocaleUpperCase(locale) + t.slice(1);
 };
-export const locale = TR ? 'tr-TR' : 'en-GB'; // dates in the language of the labels
 
 // Steam's stores live in the context that opened this window
 export function shared() {

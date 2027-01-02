@@ -5,7 +5,7 @@ import { bytes } from '../surfaces/helpers.js';
 import { dayName } from './dates.js';
 import { posts } from './game-data.js';
 import { act, head, img, press, pressText, stockButton, time, web } from './game-stock.js';
-import { G } from './game-words.js';
+import { G } from '../lang/game.js';
 
 /* notes and the review */
 const noMarks = (t) => String(t || '').replace(/\[\/?(?:\*|[biup]|h[1-6]|url|img|list|olist|code|quote|spoiler|strike|hr|table|t[rdh]|noparse|previewyoutube)(?:[= ][^\]]*)?\]/gi, ' ').replace(/\s+/g, ' ').trim().slice(0, 300);

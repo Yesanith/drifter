@@ -1,51 +1,13 @@
 // Drifter - this theme's settings: the box under the top bar's button (js/main/top-bar.js
 // opens it as one of Steam's own menus, in a window of its own, so it also shows over web pages).
-import { TR, shared, el, quiet, btn } from '../common.js';
+import { locale, shared, el, quiet, btn } from '../common.js';
+import { W } from '../lang/settings.js';
 
-// the texts of skin.json are English; these are their Turkish versions. The names stay
-// the keys: Millennium saves a switch under its English name
-const COND_TR = {
-  'Mono labels': ['Eş aralıklı etiketler', 'Sekmeler, başlıklar ve küçük etiketler eş aralıklı yazı tipiyle ve büyük harfle yazılır.'],
-  'Round avatars': ['Yuvarlak avatarlar', 'Temanın kare avatarları yerine yuvarlak avatarlar.'],
-  'Reduce motion': ['Daha az hareket', 'Üzerine gelme ve panel animasyonlarını kapatır.'],
-  'News button': ['Haberler düğmesi', 'Üst çubuktaki megafon.'],
-  'Big Picture button': ['Big Picture düğmesi', 'Üst çubuktaki Big Picture düğmesi. Big Picture, Görünüm menüsünden yine açılır.'],
-  'Address bar': ['Adres çubuğu', 'Mağazanın ve diğer web sayfalarının üstündeki adres satırı. Kapalıyken geri ve ileri düğmeleri sekmelerin yanına geçer.'],
-  'Density': ['Yoğunluk', 'Oyun listesinin yazı boyutu (satır yüksekliğini Steam belirler).'],
-  'Game list icons': ['Oyun listesi simgeleri', 'Oyun listesinde her oyunun simgesini gösterir. Kapalıyken yalnızca adlar görünür.'],
-  'Library home': ['Kütüphane ana sayfası', 'Yeni: son oyunlar, oynayan arkadaşlar ve haberler. Klasik: Drifter 0.9\'un geniş afişi. Steam: Steam\'in kendi ana sayfası.'],
-  'Game page': ['Oyun sayfası', 'Yeni: haberler, arkadaşlar ve saatlerin; gerisi açılan kutularda. Klasik: Drifter 0.9\'un sayfası, Steam\'in kendi bölümleriyle.'],
-  'Header picture': ['Başlık görseli', 'Oyun sayfasının üstündeki görsel. Tamamı: kesilmeden, yanları bulanık. Kenardan kenara: sayfa genişliğinde, üstünden ve altından biraz kesilir.'],
-  'Text game titles': ['Yazıyla oyun başlıkları', 'Oyunun adı, sayfasında büyük yazıyla gösterilir. Kapalıyken logo görünür: oyunun kendisininki ya da senin seçtiğin.'],
-  "What's New": ['Yenilikler', 'Kütüphane ana sayfasındaki ve oyun sayfalarındaki haberler. Sıkışık, yalnızca Steam\'in kendi satırını değiştirir (ana sayfa Klasik ya da Steam iken): resimsiz kartlar.'],
-  'Add shelf button': ['Raf ekle düğmesi', 'Kütüphane ana sayfasındaki "Raf ekle" satırı.'],
-  'Monochrome artwork': ['Soluk oyun görselleri', 'Yüklü olmayan oyunların görselleri ve kapakları, üzerlerine gelene kadar soluk renkte görünür. Kütüphanede ve Big Picture\'da geçerlidir.'],
-  'Dim games not installed': ['Yüklü olmayanları karart', 'Yüklü olmayan oyunların kapakları, üzerlerine gelene kadar daha koyu görünür.'],
-  'Store broadcasts': ['Mağaza yayınları', 'Mağaza sayfalarındaki canlı yayın kutusu.'],
-  'Store footer': ['Mağaza alt bilgisi', 'Mağaza sayfalarının en altındaki bağlantılar.'],
-  'Blur mature images': ['Yetişkin görsellerini bulanıklaştır', 'Yetişkin olarak etiketlenmiş oyunların sayfalarındaki resimler ve videolar, üzerlerine gelene kadar bulanık görünür.'],
-  'Wallet balance': ['Cüzdan bakiyesi', 'Adının yanındaki ve hesap menüsündeki Steam Cüzdanı bakiyen. Bulanık: üzerine gelince okunur.']
-};
-const COLOUR_TR = {
-  '--dr-accent': ['Vurgu', 'Oyna düğmeleri, açık sekme, odak, ilerleme çubukları ve anahtarlar.'],
-  '--dr-accent-ink': ['Vurgu üstündeki yazı', 'Vurgu renginin üzerindeki yazılar ve simgeler.'],
-  '--dr-bg': ['Arka plan', 'Her pencerenin zemini.'],
-  '--dr-panel': ['Panel', 'Kartlar, menüler, iletişim kutuları ve alanlar.'],
-  '--dr-raise': ['Öne çıkan', 'Seçili satırlar ve üzerine gelinen şeyler.'],
-  '--dr-line': ['Çizgiler', 'İnce kenarlıklar ve ayırıcılar.'],
-  '--dr-text': ['Yazı', 'Ana yazı.'],
-  '--dr-muted': ['İkincil yazı', 'Etiketler, alt yazılar, tarihler.'],
-  '--dr-line-strong': ['Güçlü çizgiler', 'Düğme ve alan kenarlıkları.'],
-  '--dr-line-hover': ['Üzerine gelme çizgileri', 'Üzerine gelinen şeylerin kenarlıkları.'],
-  '--dr-row': ['Satır çizgileri', 'Liste satırları arasındaki soluk ayırıcılar.'],
-  '--dr-soft': ['Yumuşak yazı', 'Açıklamalar ve uzun yazılar.'],
-  '--dr-dim': ['Kısık yazı', 'Küçük etiketler, tarihler, sayılar.'],
-  '--dr-faint': ['Soluk yazı', 'En sessiz etiketler: bölüm sayıları, sütun başlıkları.']
-};
-const WORD_TR = { Look: 'Görünüm', Library: 'Kütüphane', Store: 'Mağaza', Privacy: 'Gizlilik', Show: 'Göster', Hide: 'Gizle', Blur: 'Bulanık', Compact: 'Sıkışık', Default: 'Varsayılan', Roomy: 'Geniş', New: 'Yeni', Classic: 'Klasik', Whole: 'Tamamı', 'Edge to edge': 'Kenardan kenara', Colours: 'Renkler' };
-const condName = (c) => (TR && COND_TR[c] ? COND_TR[c][0] : c);
-const condText = (c, cond) => (TR && COND_TR[c] ? COND_TR[c][1] : cond.description || '');
-const word = (w) => (TR && WORD_TR[w]) || w;
+const condName = (c) => (W.options[c] || [c])[0];
+const condText = (c, cond) => (W.options[c] || [c, cond.description || ''])[1];
+const word = (w) => W.words[w] || w;
+// the colours in the order of css/colors.css
+const ORDER = ['accent', 'accent-ink', 'bg', 'panel', 'raise', 'line', 'text', 'muted', 'line-strong', 'line-hover', 'row', 'soft', 'dim', 'faint'];
 const ACCENT = '--dr-accent', COLOURS = 'Colours';
 const ACCENTS = ['#C6F432', '#FF5C39', '#4DD7FA', '#F2F2F2', '#FFB627', '#FF7AC6']; // the first is the theme's own
 const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
@@ -59,7 +21,7 @@ export function settingsBox() {
   const o = shared(), core = o && o.PLUGIN_LIST && o.PLUGIN_LIST.core, theme = core && core.activeTheme;
   if (!o || !o.Millennium || !theme || !theme.data || theme.data.name !== 'Drifter' || !theme.data.Conditions) return;
   drawnIn = host;
-  if (TR) host.lang = 'tr'; // capitals: GİZLİLİK
+  host.lang = locale.slice(0, 2); // capitals: GİZLİLİK
   const st = o.__drSettings || (o.__drSettings = { tab: 'Look', changed: false });
   const name = theme.native, conds = theme.data.Conditions;
   const call = (m, a) => Promise.resolve(o.Millennium.callServerMethod('core', m, a)).then((x) => (typeof x === 'string' ? JSON.parse(x) : x));
@@ -98,14 +60,14 @@ export function settingsBox() {
     b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', String(on)); b.setAttribute('aria-label', condName(c));
     return row(condName(c), text, b, on ? ' on' : ' off');
   }
-  const colourName = (c) => (TR && COLOUR_TR[c.color] ? COLOUR_TR[c.color] : [c.name, c.description]);
+  const colourName = (c) => W.colours[c.color] || [c.name, c.description];
 
   // a colour is picked here: the browser's own picker is a window too, and Steam closes a menu that loses the focus
   function picker(c) {
     const [h, s, l] = toHsl(c.hex), code = el('input', 'code');
-    code.value = c.hex.toUpperCase(); code.maxLength = 7; code.spellcheck = false; code.setAttribute('aria-label', TR ? 'Renk kodu' : 'Colour code');
-    const bars = [[h, 360], [s, 100], [l, 100]].map(([v, max], i) => { const r = el('input', 'hsl' + i); r.type = 'range'; r.max = max; r.value = v; r.setAttribute('aria-label', (TR ? ['Ton', 'Doygunluk', 'Parlaklık'] : ['Hue', 'Saturation', 'Lightness'])[i]); return r; });
-    const box = el('div', 'pick', ...bars, el('div', 'end', code, btn('', TR ? 'Varsayılan' : 'Default', () => setColour(c.color, c.defaultColor).then(draw))));
+    code.value = c.hex.toUpperCase(); code.maxLength = 7; code.spellcheck = false; code.setAttribute('aria-label', W.code);
+    const bars = [[h, 360], [s, 100], [l, 100]].map(([v, max], i) => { const r = el('input', 'hsl' + i); r.type = 'range'; r.max = max; r.value = v; r.setAttribute('aria-label', W.bars[i]); return r; });
+    const box = el('div', 'pick', ...bars, el('div', 'end', code, btn('', W.preset, () => setColour(c.color, c.defaultColor).then(draw))));
     const show = (hex) => { box.style.setProperty('--h', bars[0].value); box.style.setProperty('--s', bars[1].value + '%'); const i = box.parentElement && box.parentElement.querySelector('.dot'); if (i) i.style.background = hex; };
     for (const r of bars) {
       r.addEventListener('input', () => { const hex = toHex(...bars.map((b) => Number(b.value))); code.value = hex; paint(c.color, hex); show(hex); });
@@ -132,9 +94,9 @@ export function settingsBox() {
     const now = (colour(ACCENT) || { hex: ACCENTS[0] }).hex;
     const acc = el('div', 'acc', ...ACCENTS.map((c) => { const b = btn(same(c, now) ? 'on' : '', null, () => setColour(ACCENT, c).then(draw)); b.style.background = c; b.setAttribute('aria-label', c); return b; }));
     const own = btn('own' + (ACCENTS.some((c) => same(c, now)) ? '' : ' on'), null, () => { st.tab = COLOURS; openColour = ACCENT; draw(); });
-    own.title = TR ? 'Başka renk' : 'Another colour'; own.setAttribute('aria-label', own.title);
+    own.title = W.another; own.setAttribute('aria-label', own.title);
     acc.append(own);
-    return row(TR ? 'Vurgu rengi' : 'Accent colour', colour(ACCENT) ? colourName(colour(ACCENT))[1] : '', acc);
+    return row(W.accent, colour(ACCENT) ? colourName(colour(ACCENT))[1] : '', acc);
   }
 
   async function reset() {
@@ -146,10 +108,10 @@ export function settingsBox() {
 
   // the first press asks, the second one does it
   function resetButton() {
-    const b = btn('act', TR ? 'Sıfırla' : 'Reset all', () => {
+    const b = btn('act', W.reset, () => {
       if (b.classList.contains('ask')) { host.focus({ preventScroll: true }); b.disabled = true; reset(); return; }
-      b.classList.add('ask'); b.textContent = TR ? 'Emin misin?' : 'Are you sure?';
-      setTimeout(() => { if (b.isConnected && !b.disabled) { b.classList.remove('ask'); b.textContent = TR ? 'Sıfırla' : 'Reset all'; } }, 4000);
+      b.classList.add('ask'); b.textContent = W.sure;
+      setTimeout(() => { if (b.isConnected && !b.disabled) { b.classList.remove('ask'); b.textContent = W.reset; } }, 4000);
     });
     return b;
   }
@@ -165,10 +127,10 @@ export function settingsBox() {
     const rail = el('nav', null, el('h1', null, theme.data.name),
       ...tabs.map((t) => { const b = btn(t === st.tab ? 'it on' : 'it', null, () => { st.tab = t; openColour = ''; draw(); }); b.append(el('span', null, word(t)), el('i', null, String(count(t)))); if (t === st.tab) b.setAttribute('aria-current', 'page'); return b; }),
       el('em'), resetButton(),
-      btn('act go' + (st.changed ? '' : ' idle'), TR ? 'Yenile' : 'Reload', () => { st.changed = false; quiet('reload', () => o.SteamClient.Browser.RestartJSContext()); }),
+      btn('act go' + (st.changed ? '' : ' idle'), W.reload, () => { st.changed = false; quiet('reload', () => o.SteamClient.Browser.RestartJSContext()); }),
       el('small', null, 'v' + theme.data.version));
     const reload = rail.querySelector('.go');
-    reload.title = TR ? 'Değişiklikleri uygulamak için Steam\'i yeniler' : 'Reloads Steam to apply your changes';
+    reload.title = W.reloadWhy;
     const pane = el('div', 'pane', ...(st.tab === COLOURS ? colours.map(colourRow) : [st.tab === 'Look' && accentRow(), ...inTab(st.tab).map(option)]));
     host.replaceChildren(rail, pane);
     pane.scrollTop = top;
@@ -182,7 +144,7 @@ export function settingsBox() {
   // typing a colour code is not for the menu
   host.addEventListener('keydown', (e) => { if (e.key !== 'Escape' && e.target.tagName === 'INPUT') e.stopPropagation(); });
   draw();
-  call('Core_GetThemeColorOptions', { theme_name: name }).then((c) => { const order = Object.keys(COLOUR_TR); colours = (c || []).sort((a, b) => order.indexOf(a.color) - order.indexOf(b.color)); if (host.isConnected) draw(); }).catch(wrong('colours'));
+  call('Core_GetThemeColorOptions', { theme_name: name }).then((c) => { const order = ORDER.map((n) => '--dr-' + n); colours = (c || []).sort((a, b) => order.indexOf(a.color) - order.indexOf(b.color)); if (host.isConnected) draw(); }).catch(wrong('colours'));
 }
 
 function toHsl(hex) {

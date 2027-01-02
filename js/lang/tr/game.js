@@ -1,0 +1,203 @@
+// Drifter, Turkish - a game's page.
+// How to translate: js/lang/README.md
+
+export default {
+  // the bar, and words used all over the page
+  goTo: 'SAYFALAR',
+  viewAll: 'Tümünü gör',
+  viewN: (n) => 'Tümünü gör: ' + n,
+  close: 'Kapat',
+  back: 'GENEL BAKIŞA DÖN',
+  of: (n) => '/ ' + n,
+
+  // news
+  news: 'Haberler',
+  about: 'Bu oyun hakkında',
+  friends: 'Arkadaşlar',
+  noFriends: 'Arkadaşlarından hiçbirinde bu oyun yok.',
+  waiting: 'Yükleniyor…',
+
+  // friends, and how long they played; «min» and «hour» are used for every time on the page
+  playing: 'Şu an oynuyor',
+  lately: (t) => 'İki haftada ' + t,
+  total: (t) => 'Toplam ' + t,
+  chat: 'SOHBET',
+  min: (n) => n + ' dk',
+  hour: (n) => n + ' sa',
+
+  // hours to finish the game (How Long To Beat)
+  story: 'Ana hikâye',
+  beat: 'Bitirme süresi',
+  about2: (t) => '/ yaklaşık ' + t,
+  extras: 'Ana hikâye + ekstralar',
+  all: 'Her şey',
+
+  // your own hours
+  time: 'Süren',
+  two: 'Son iki hafta',
+  last: 'Son oynama',
+  never: 'Hiç',
+  bought: 'Kütüphanene eklendi',
+
+  // achievements
+  ach: 'Başarımlar',
+  next: (t) => 'Sıradaki: ' + t,
+  done: 'Hepsi tamam',
+  latest: 'Son açılanlar',
+  goodNext: 'Sırada bunlar var',
+  every: 'Hepsi',
+  none: 'Henüz yok.',
+  allAch: 'TÜM BAŞARIMLAR',
+  havePct: (p) => 'Oyuncuların %' + p + ' kadarında var',
+  hidden: 'Gizli başarım',
+
+  // screenshots and clips
+  shots: 'Görüntü, klip',
+  shotsLong: 'Ekran görüntüleri ve klipler',
+  shotsN: (n) => n + ' ekran görüntüsü',
+  clipsN: (n) => n + ' klip',
+  since: (n) => 'Son oynamandan beri ' + n + ' yeni',
+  noShots: 'Henüz yok',
+  newest: (t) => 'En yenisi: ' + t,
+  shotsHow: 'Henüz bir şey yok. Oyunda ekran görüntüsü alınca burada görünür.',
+  folder: 'KLASÖRÜ AÇ',
+  viewCaps: (n) => 'TÜMÜNÜ GÖR: ' + n,
+  newTag: 'YENİ',
+  clip: 'KLİP',
+
+  // friends' activity
+  act: 'Arkadaş etkinliği',
+  isNew: 'yeni',
+  lastMonth: 'son günlerde',
+  quiet: 'Yeni bir şey yok',
+  allAct: 'TÜM ETKİNLİK',
+  say: 'Arkadaşlarına bu oyun hakkında bir şey yaz',
+  post: 'PAYLAŞ',
+  posted: 'Paylaşıldı.',
+  before: 'Daha önce oynadı',
+  wish: 'İstek listesinde',
+  own: 'Var ama oynamadı',
+
+  // what a friend did: these follow the friend's name
+  did: {
+    ach: (n) => n + ' başarım kazandı',
+    shot: (n) => n + ' ekran görüntüsü paylaştı',
+    video: 'bir video paylaştı',
+    got: 'bu oyunu aldı',
+    wish: 'istek listesine ekledi',
+    rec: 'inceleme yazdı',
+    first: 'ilk kez oynadı',
+    cards: 'takas kartı kazandı',
+    some: 'bu oyunda bir şey yaptı'
+  },
+
+  // DLC and the soundtrack
+  dlc: 'DLC, oyun müzikleri',
+  dlcOnly: 'DLC',
+  dlcLong: 'DLC ve oyun müzikleri',
+  yours: 'Senin olanlar',
+  notYours: 'Sende olmayanlar',
+  track: 'Oyun müzikleri',
+  manage: 'DLC YÖNET',
+  store: 'MAĞAZA',
+  installed: 'Yüklü',
+  notInstalled: 'Yüklü değil',
+  off: 'Kapalı',
+  allHere: 'Hepsi yüklü',
+  offN: (n) => n + ' tanesi kapalı',
+  offerN: (n) => n + ' tane alınabilir',
+  openAlbum: 'ALBÜMÜ AÇ',
+  free: 'ÜCRETSİZ',
+  view: 'GÖR',
+  switchIt: (t) => t + ' kullan',
+
+  // the Workshop
+  shop: 'Atölye',
+  on: 'açık',
+  shopCount: (a, b) => a + ' açık' + (b ? ', ' + b + ' kapalı' : ''),
+  yourItems: 'ÖGELERİN',
+  browse: 'ATÖLYEYE GİT',
+  noItems: 'Oyuncuların yaptıkları',
+  shopNone: 'Bu oyun için henüz atölye ögen yok.',
+  updated: (t) => 'Güncellendi: ' + t,
+  moreN: (n) => n + ' TANE DAHA',
+
+  // trading cards
+  cards: 'Takas kartları',
+  level: (n, t) => 'Rozet seviyesi ' + n + (t ? ', ' + t : ''),
+  noBadge: 'Henüz rozet yok',
+  moreCards: (n) => 'Rozet için ' + n + ' kart daha',
+  ready: 'Rozet yapılabilir.',
+  maxed: 'Rozet en yüksek seviyede.',
+  badge: 'ROZET SAYFASI',
+  market: 'PAZAR',
+
+  // notes and the review
+  notes: 'Notlar, inceleme',
+  notesOnly: 'Notlar',
+  notesLong: 'Notlar ve inceleme',
+  note: 'not',
+  notesW: 'not',
+  yourNotes: 'Notların',
+  yourReview: 'İncelemen',
+  noReview: 'İnceleme yok',
+  recommended: 'Öneriyorsun',
+  notRecommended: 'Önermiyorsun',
+  newNote: 'YENİ NOT',
+  allNotes: 'TÜM NOTLAR',
+  untitled: 'Adsız not',
+  noNotes: 'Henüz not yok. Notlar oyun içinde de arayüzde durur.',
+  ask: 'Bu oyunu önerir misin?',
+  yes: 'EVET',
+  no: 'HAYIR',
+  askHow: 'Gerisini yazman için Steam kendi penceresini açar.',
+  noAsk: 'Oyunu biraz oynayınca buradan inceleyebilirsin.',
+  write: 'İNCELEME YAZ',
+  writeHow: 'İncelemelerin yazıldığı mağaza sayfasını açar.',
+  editReview: 'İNCELEMEYİ DÜZENLE',
+  allReviews: 'TÜM İNCELEMELERİM',
+  wroteAt: (t) => 'Yazarken ' + t + ' oynanmıştı',
+  edited: (t) => 'Düzenlendi: ' + t,
+  found: (n) => n + ' kişi faydalı buldu',
+
+  // community and info
+  info: 'Topluluk, bilgi',
+  infoOnly: 'Bilgi',
+  infoLong: 'Topluluk ve bilgi',
+  onDrive: (d) => d + ' sürücüsünde',
+  hub: 'TOPLULUK MERKEZİ',
+  details: 'TÜM AYRINTILAR',
+  popular: 'Şu an popüler',
+  noPosts: 'Şu an gösterilecek bir şey yok.',
+  game: 'Oyun',
+  copy: 'Sendeki',
+  likes: (n) => n + ' beğeni',
+
+  // the kinds of community posts; the numbers are Steam's
+  kinds: { 3: 'Çizim', 4: 'Video', 5: 'Ekran görüntüsü', 9: 'Rehber', 2: 'Atölye' },
+
+  // facts about the game, and about your copy
+  dev: 'Geliştirici',
+  pub: 'Yayıncı',
+  series: 'Seri',
+  released: 'Çıkış',
+  reviews: 'İncelemeler',
+  positive: (n) => '%' + n + ' olumlu',
+  critics: 'Metacritic',
+  controller: 'Oyun kolu',
+  full: 'Tam destek',
+  partial: 'Kısmi destek',
+  size: 'Boyut',
+  version: 'Sürüm',
+  publicV: 'Herkese açık, beta yok',
+  cloud: 'Bulut kayıtları',
+  cloudOk: 'Güncel',
+  cloudOn: 'Açık',
+  cloudOff: 'Kapalı',
+  owner: 'Sahibi',
+  family: 'Steam Ailesi',
+  collections: 'Koleksiyonlar',
+  update: 'Son güncelleme',
+  manual: 'Kılavuz',
+  open: 'Aç'
+};

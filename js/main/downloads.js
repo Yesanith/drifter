@@ -2,7 +2,7 @@
 import { shared, el, textsIn } from '../common.js';
 import { hoursIndex, byId } from './games.js';
 import { downloadNow } from './top-bar.js';
-import { L } from './words.js';
+import { L } from '../lang/main.js';
 
 // downloads: the board's title row (with free disk space) and the current
 // download's name, status and progress beside its cover

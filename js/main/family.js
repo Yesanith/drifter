@@ -1,6 +1,6 @@
 // Drifter - the game page: whose copy a Steam Family game is, as a cell of the play bar.
 import { el } from '../common.js';
-import { L } from './words.js';
+import { L } from '../lang/main.js';
 
 // Steam Families: whose copy this is. Steam writes it as a line under the play bar;
 // here it is a cell with the numbers. The line is recognised by Steam's own texts,

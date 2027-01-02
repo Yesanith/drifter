@@ -2,7 +2,7 @@
 // wide banner of the game played last, its numbers, and one row of recent games.
 import { el, CDN, playGame, fmtHours } from '../common.js';
 import { achText, whenOf, setImg, heroUrls, openGame, hoursOf } from './games.js';
-import { L } from './words.js';
+import { L } from '../lang/main.js';
 
 function portraitUrls(o, app) {
   const out = [];

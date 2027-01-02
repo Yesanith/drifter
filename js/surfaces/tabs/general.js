@@ -1,7 +1,7 @@
 // Drifter - game properties, General: launch options, switches, cloud saves.
 import { el, quiet } from '../../common.js';
 import { openUrl } from '../helpers.js';
-import { T } from './words.js';
+import { T } from '../../lang/properties.js';
 import { act, big, field, isMenu, meter, propsIn, radio, setting, toggle, wish, wished } from './parts.js';
 
 const view = { open: '' }; // the row whose choices are shown

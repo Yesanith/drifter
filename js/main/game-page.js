@@ -7,7 +7,7 @@ import { facts, TILES } from './game-facts.js';
 import { goTo, shut } from './game-goto.js';
 import { overview } from './game-overview.js';
 import { stockArea } from './game-stock.js';
-import { G } from './game-words.js';
+import { G } from '../lang/game.js';
 import { artRatio, gameArt } from './game-art.js';
 import { hltbAppId } from './hltb.js';
 import { dayName } from './dates.js';

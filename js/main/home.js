@@ -7,7 +7,7 @@ import { homeLists } from './home-lists.js';
 import { svgOf } from './icons.js';
 import { homeHost } from './news.js';
 import { isOff } from './switches.js';
-import { L } from './words.js';
+import { L } from '../lang/main.js';
 
 let drawnAt = 0, later = 0;
 export function homeHeader() {

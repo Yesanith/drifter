@@ -1,7 +1,7 @@
 // Drifter - the DLC page of a game's properties: the list, and the one picked beside it.
 import { shared, quiet, el, btn, locale, CDN } from '../common.js';
 import { appName, bytes, byText, capsuleArt, day, fold, openUrl, setImg, shortName, storeItem, walkable } from './helpers.js';
-import { S } from './words.js';
+import { S } from '../lang/windows.js';
 
 const page = { id: 0, sel: 0, q: '', sort: 'added', arm: '', timer: 0 };
 const asked = new Map(); // what the store says about a DLC, by its id

@@ -1,6 +1,6 @@
 // Drifter - the back and forward buttons.
 import { el } from '../common.js';
-import { L } from './words.js';
+import { L } from '../lang/main.js';
 
 // back / forward: they press Steam's own arrows, which the single top row has no
 // room for. At the start of the link bar on web pages, and of the game list's

@@ -1,7 +1,7 @@
 // Drifter - game properties: a header sheet with tabs across the top.
 import { shared, quiet, locale, el } from '../common.js';
 import { appOf, bytes, hrs, root, setImg, wideArt, appName } from './helpers.js';
-import { S } from './words.js';
+import { S } from '../lang/windows.js';
 
 export function props() {
   const dlg = document.querySelector('.PagedSettingsDialog.AppProperties') || document.querySelector('html.MillenniumWindow_GameProperties .PagedSettingsDialog');

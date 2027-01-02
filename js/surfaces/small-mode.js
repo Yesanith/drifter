@@ -1,7 +1,7 @@
 // Drifter - Small Mode: a launcher.
 import { shared, quiet, mayShow, el, btn, PLAIN, playGame, firstLetter } from '../common.js';
 import { root, fold, byText, friendPic, dayKey, openUrl, ago, hrs, setImg, wideArt } from './helpers.js';
-import { S } from './words.js';
+import { S } from '../lang/windows.js';
 
 const mini = { mode: 'recent', q: '', sel: 0, steam: false };
 // every game by name: put in order again every half minute, or when one comes or goes

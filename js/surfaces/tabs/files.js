@@ -1,7 +1,7 @@
 // Drifter - game properties, Installed files: what the game takes of its drive.
 import { el, quiet } from '../../common.js';
 import { bytes } from '../helpers.js';
-import { T } from './words.js';
+import { T } from '../../lang/properties.js';
 import { act, big, drawn, inside, meter } from './parts.js';
 
 const disks = { at: -1e9, list: null };

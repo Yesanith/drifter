@@ -1,7 +1,7 @@
 // Drifter - game properties, Customization: every picture of the game at once, and its sort name.
 import { el, quiet } from '../../common.js';
 import { setImg } from '../helpers.js';
-import { T } from './words.js';
+import { T } from '../../lang/properties.js';
 import { act, drawn, field, inside, propsIn } from './parts.js';
 
 const KIND = { 0: 'cover', 1: 'hero', 2: 'logo', 3: 'wide', 7: 'album' };

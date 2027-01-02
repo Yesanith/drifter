@@ -1,6 +1,6 @@
 // Drifter - a game's page: what Steam knows about the game. Steam's own page is still there
 // behind the new one and has asked for most of it; it is read where Steam keeps it.
-import { fiberOf, quiet, TR } from '../common.js';
+import { fiberOf, quiet, SPOKEN } from '../common.js';
 import { steamService } from '../surfaces/ask-steam.js';
 import { hltbCall } from './hltb.js';
 
@@ -151,7 +151,7 @@ export const review = (o, id) => quiet('review', () => o.appReviewStore.GetStore
 
 // popular posts from the game's community, as Steam's page asks for them
 export function posts(id) {
-  const lang = TR ? 'turkish' : 'english';
+  const lang = SPOKEN;
   return ask('posts' + id, 20, async () => {
     const q = new URLSearchParams({ origin: 'https://steamloopback.host', p: 1, filterLanguage: lang, languageTag: lang, nMaxInappropriateScore: 1 });
     for (const s of [2, 4, 3, 9]) q.append('rgSections[]', s);

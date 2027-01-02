@@ -5,7 +5,7 @@ import { stories, openStory, storyMenu } from './news.js';
 import { showNews } from './news-page.js';
 import { dayName } from './dates.js';
 import { isOff } from './switches.js';
-import { L } from './words.js';
+import { L } from '../lang/main.js';
 
 const ROWS = 4;
 // a heading with something on its right; drawn again only when its content changed

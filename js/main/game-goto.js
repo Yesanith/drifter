@@ -1,6 +1,6 @@
 // Drifter - a game's page: the menu at the end of the bar.
 import { btn, el } from '../common.js';
-import { G } from './game-words.js';
+import { G } from '../lang/game.js';
 import { linkTexts } from './links.js';
 
 // the page links in a menu at the end of the bar: store page, DLC, guides …. Each presses Steam's

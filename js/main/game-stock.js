@@ -2,7 +2,7 @@
 // behind the new one, and the buttons here press theirs.
 import { btn, el, locale, quiet } from '../common.js';
 import { setImg } from './games.js';
-import { G } from './game-words.js';
+import { G } from '../lang/game.js';
 
 export const stockArea = () => document.querySelector('[data-dr-stock]');
 // Steam's words for a button, as a pattern: «Manage My %1$s DLC»

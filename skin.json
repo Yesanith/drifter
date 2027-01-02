@@ -387,6 +387,13 @@
     {
       "MatchRegexString": "^Steam$",
       "TargetJs": [
+        "js/lang/pick.js",
+        "js/lang/main.js",
+        "js/lang/game.js",
+        "js/lang/en/main.js",
+        "js/lang/en/game.js",
+        "js/lang/tr/main.js",
+        "js/lang/tr/game.js",
         "js/main/big-picture.js",
         "js/main/collection-core.js",
         "js/main/collection.js",
@@ -406,7 +413,6 @@
         "js/main/game-panels.js",
         "js/main/game-stock.js",
         "js/main/game-title.js",
-        "js/main/game-words.js",
         "js/main/games.js",
         "js/main/hltb.js",
         "js/main/home-classic.js",
@@ -421,7 +427,6 @@
         "js/main/switches.js",
         "js/main/top-bar.js",
         "js/main/watch.js",
-        "js/main/words.js",
         "js/library.js"
       ]
     },
@@ -436,13 +441,16 @@
       "MatchRegexString": "^(?!https?:)",
       "TargetJs": [
         "js/common.js",
+        "js/lang/pick.js",
+        "js/lang/windows.js",
+        "js/lang/en/windows.js",
+        "js/lang/tr/windows.js",
         "js/surfaces/ask-steam.js",
         "js/surfaces/bell.js",
         "js/surfaces/helpers.js",
         "js/surfaces/popups.js",
         "js/surfaces/run.js",
         "js/surfaces/wishlist.js",
-        "js/surfaces/words.js",
         "js/surfaces.js"
       ]
     },

@@ -1,7 +1,7 @@
 // Drifter - the bell menu: three lanes.
 import { shared, quiet, el, btn } from '../common.js';
 import { propsUp, texts, storeItem, friendName, playerOf, dayKey, root, openUrl, askStore, appName, setImg, capsuleArt, friendOf, friendPic, ago } from './helpers.js';
-import { S } from './words.js';
+import { S } from '../lang/windows.js';
 import { wishSales } from './wishlist.js';
 
 const SALES = new Set([6, 7, 8]);

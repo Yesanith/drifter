@@ -2,8 +2,8 @@
 import { el, quiet } from '../../common.js';
 import { steamService } from '../ask-steam.js';
 import { day, openUrl, setImg } from '../helpers.js';
-import { S, many } from '../words.js';
-import { T } from './words.js';
+import { S, many } from '../../lang/windows.js';
+import { T } from '../../lang/properties.js';
 import { act, drawn, inside, isMenu, propsIn, setting, toggle, wish, wished } from './parts.js';
 
 const kept = new Map(); // a game's clips and screenshots: { at, list, clips, shots }

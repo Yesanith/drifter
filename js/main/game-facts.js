@@ -6,7 +6,7 @@ import { achPanel, friendsPanel, isNew, sayOf, shotsPanel } from './game-panels.
 import { cardsPanel, dlcPanel, dlcState, shopPanel, shopState } from './game-panels-extra.js';
 import { driveOf, infoPanel, notesPanel } from './game-panels-about.js';
 import { stockArea, stockButton } from './game-stock.js';
-import { G } from './game-words.js';
+import { G } from '../lang/game.js';
 import { dayName } from './dates.js';
 
 // the tiles in order: what each shows closed, what it depends on, and its panel

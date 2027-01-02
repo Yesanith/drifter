@@ -7,7 +7,7 @@
 [![Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fsteambrew.app%2Fapi%2Fv2%2Fdetails%2FVx5KYOYKfRftK8Upxsfr&query=%24.data.download&label=downloads&style=flat-square&labelColor=0A0A0A&color=C6F432)](https://steambrew.app/theme?id=Vx5KYOYKfRftK8Upxsfr)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FYesanith%2Fdrifter%2Fmain%2Fskin.json&query=%24.version&label=version&style=flat-square&labelColor=0A0A0A&color=C6F432)](https://github.com/Yesanith/drifter/commits/main)
 
-[Install](#install) · [Help](#help-and-feedback) · [Known issues](#known-issues) · [Screenshots](#whats-different) · [Options](#make-it-yours)
+[Install](#install) · [Help](#help-and-feedback) · [Known issues](#known-issues) · [Screenshots](#whats-different) · [Options](#make-it-yours) · [Translate](js/lang/README.md)
 
 </div>
 
@@ -94,7 +94,7 @@ Press the sliders button in the top bar to open Drifter's settings. They open ov
 
 Colours change at once. For the other options, press **Reload** when you're done.
 
-**Languages:** English and Turkish, following Steam's language.
+**Languages:** English and Turkish, following Steam's language. Want yours? [Help translate Drifter](js/lang/README.md).
 
 **Matching plugins:** HLTB for Steam, Size on Disk and Easy SteamGrid.
 
@@ -110,7 +110,7 @@ Also on the list:
 
 - **Store:** new designs for game pages and search
 - **Sign-in window:** it still looks like Steam's own
-- **Languages:** Drifter's own text is only in English and Turkish
+- **Languages:** Drifter's own text is only in English and Turkish ([you can help](js/lang/README.md))
 
 ## License
 

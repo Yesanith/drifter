@@ -1,7 +1,7 @@
 // Drifter - Game Servers: seats, not a table.
 import { shared, quiet, el, btn, locale } from '../common.js';
 import { propsUp, root, byText, openUrl, setImg, wideArt } from './helpers.js';
-import { S } from './words.js';
+import { S } from '../lang/windows.js';
 
 const srv = { sort: 'ping', show: 80, asked: new Set() }; // asked: lists searched since the window opened
 const plain = (s) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, '').trim();

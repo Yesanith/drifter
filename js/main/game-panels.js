@@ -5,7 +5,7 @@ import { dayName } from './dates.js';
 import { act, face, faces, head, img, openUrl, press } from './game-stock.js';
 import { poster } from './game-data.js';
 import { svgOf } from './icons.js';
-import { G } from './game-words.js';
+import { G } from '../lang/game.js';
 
 /* achievements */
 const MANY = 500; // a few games have thousands

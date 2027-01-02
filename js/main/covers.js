@@ -2,7 +2,7 @@
 import { el } from '../common.js';
 import { hoursIndex, gameOf, byId } from './games.js';
 import { hltbAppId } from './hltb.js';
-import { L } from './words.js';
+import { L } from '../lang/main.js';
 
 // Covers get an INSTALLED tag, as on the Collections board (the desktop window only), and
 // art of games that are not installed a mark for two switches: «Monochrome artwork» and

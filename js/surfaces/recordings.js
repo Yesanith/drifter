@@ -1,7 +1,7 @@
 // Drifter - Recordings: a stage and one track per day.
 import { shared, el, quiet, btn, locale, daysSince } from '../common.js';
 import { propsUp, root, dayKey, appName, bytes, setImg } from './helpers.js';
-import { S, many } from './words.js';
+import { S, many } from '../lang/windows.js';
 
 const rec = { sel: null, game: '', grid: false, asked: 0 };
 export function recordings() {

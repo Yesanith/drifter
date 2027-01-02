@@ -1,7 +1,7 @@
 // Drifter - the top bar's own cells: add a game, downloads, friends, this theme's settings.
 import { el, shared } from '../common.js';
 import { svgOf, svgText, clamp, say, show } from './icons.js';
-import { L } from './words.js';
+import { L } from '../lang/main.js';
 
 /* Steam keeps these in a bar at the bottom. That bar is hidden once the cells are
    drawn (html.dr-bar), but it stays in the page: a cell presses the button Steam

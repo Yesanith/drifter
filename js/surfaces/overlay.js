@@ -1,43 +1,31 @@
 // Drifter - the in-game overlay. Steam's own clock, buttons and windows stay and do the
 // work; this names the tools, opens the recording timeline from its tile and keeps new
 // windows off the console on the left.
-import { LANG, TR, calm, quiet, fiberOf } from '../common.js';
+import { LANG, SPOKEN, quiet, fiberOf } from '../common.js';
+import { NAMES } from '../lang/overlay.js';
 import { root, propsUp } from './helpers.js';
 
 const KIND = root.dataset.drOv;
 const OWN = /^(?!OverlayTimeline)[^«]*«|^(friendslist|chat)_/; // windows that lie on the overlay
 const UID = (window.name.match(/_uid\d+$/) || [''])[0];
 
-// tool: Steam's word for it, ours, and a shorter one for small screens
-const NAMES = {
-  GameOverview: ['AppSpotlight', 'OVERVIEW', '', 'BAKIŞ'],
-  Achievements: ['Achievements', 'ACHIEVEMENTS', 'ACHIEV.', 'BAŞARIMLAR', 'BAŞARIM'],
-  Notes: ['Notes', 'NOTES', '', 'NOTLAR'],
-  Timer: ['Timer', 'CLOCK', '', 'SAAT'],
-  Guides: ['Guides', 'GUIDES', '', 'REHBERLER', 'REHBER'],
-  Discussions: ['Discussions', 'DISCUSSIONS', 'FORUM', 'TARTIŞMALAR', 'FORUM'],
-  DLC: ['DLC', 'DLC', '', 'DLC'],
-  Workshop: ['Workshop', 'WORKSHOP', '', 'ATÖLYE'],
-  Screenshots: ['#MediaManager_Dialog_Header', 'SCREENSHOTS', 'SHOTS', 'GÖRÜNTÜLER', 'GÖRÜNTÜ'],
-  FriendsList: ['Friends', 'FRIENDS', '', 'ARKADAŞLAR', 'ARKADAŞ'],
-  RemotePlayTogether: ['RemotePlayTogether', 'REMOTE PLAY', 'REMOTE', 'REMOTE PLAY', 'REMOTE'],
-  Browser: ['Browser', 'BROWSER', '', 'TARAYICI'],
-  Controller: ['Controller', 'CONTROLLER', 'PAD', 'KONTROLCÜ', 'KUMANDA'],
-  SoundtrackPlayer: ['SoundtrackPlayer', 'SOUNDTRACK', 'MUSIC', 'MÜZİK'],
-  AIContentReport: ['AIContentReport', 'REPORT AI', '', 'AI BİLDİR'],
-  MultiplayerSessionLinkShare: ['MultiplayerSessionLinkShare', 'INVITE LINK', 'INVITE', 'DAVET LİNKİ', 'DAVET'],
-  GameServers: ['GameServerBrowser', 'SERVERS', '', 'SUNUCULAR', 'SUNUCU'],
-  Timeline: ['#OverlayButtonHeader_Timeline', 'TIMELINE', '', 'KAYIT'],
-  Settings: ['Settings', 'SETTINGS', '', 'AYARLAR'],
-  minimize: ['MinimizeWindows', 'HIDE ALL', '', 'TÜMÜNÜ GİZLE'],
-  restore: ['RestoreMinimizeWindows', 'BRING BACK', '', 'GERİ GETİR']
+// each tool, and Steam's word for it; ours are in js/lang/en/overlay.js
+const STEAM = {
+  GameOverview: 'AppSpotlight', Achievements: 'Achievements', Notes: 'Notes', Timer: 'Timer',
+  Guides: 'Guides', Discussions: 'Discussions', DLC: 'DLC', Workshop: 'Workshop',
+  Screenshots: '#MediaManager_Dialog_Header', FriendsList: 'Friends',
+  RemotePlayTogether: 'RemotePlayTogether', Browser: 'Browser', Controller: 'Controller',
+  SoundtrackPlayer: 'SoundtrackPlayer', AIContentReport: 'AIContentReport',
+  MultiplayerSessionLinkShare: 'MultiplayerSessionLinkShare', GameServers: 'GameServerBrowser',
+  Timeline: '#OverlayButtonHeader_Timeline', Settings: 'Settings', minimize: 'MinimizeWindows',
+  restore: 'RestoreMinimizeWindows'
 };
 // [name, short name]; other languages get Steam's own words
 function nameOf(o, type) {
-  const n = NAMES[type];
+  const n = NAMES[type], steam = STEAM[type];
   if (!n) return [type || '', type || ''];
-  if (TR || LANG === 'english') { const long = TR ? n[3] : n[1]; return [calm(long), calm((TR ? n[4] : n[2]) || long)]; }
-  const say = quiet('word', () => o.LocalizationManager.LocalizeString(n[0][0] === '#' ? n[0] : '#AppOverlay_Toolbar_' + n[0])) || type;
+  if (LANG === SPOKEN) return [n[0], n[1] || n[0]];
+  const say = quiet('word', () => o.LocalizationManager.LocalizeString(steam[0] === '#' ? steam : '#AppOverlay_Toolbar_' + steam)) || type;
   return [say, say];
 }
 

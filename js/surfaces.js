@@ -15,7 +15,8 @@ const REST = {
   properties: 'props', dlc: 'dlc', 'properties-pages': 'pages', recordings: 'recordings', servers: 'servers',
   'small-mode': 'smallMode', chat: 'chat', overlay: 'overlay',
   'chat-parts': '', 'tabs/artwork': '', 'tabs/controller': '', 'tabs/files': '', 'tabs/general': '', 'tabs/parts': '',
-  'tabs/privacy': '', 'tabs/recording': '', 'tabs/updates': '', 'tabs/versions': '', 'tabs/words': ''
+  'tabs/privacy': '', 'tabs/recording': '', 'tabs/updates': '', 'tabs/versions': '', '../lang/properties': '',
+  '../lang/en/properties': '', '../lang/tr/properties': '', '../lang/en/overlay': '', '../lang/tr/overlay': ''
 };
 const part = (file) => import('./surfaces/' + file + '.js').catch((e) => { window.__drifterErr = file + ': ' + String(e).slice(0, 200); return {}; });
 

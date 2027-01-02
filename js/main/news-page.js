@@ -5,7 +5,7 @@ import { dayName, dayTitle, dayDate, clockOf } from './dates.js';
 import { setImg } from './games.js';
 import { svgOf } from './icons.js';
 import { homeHost, stories, openStory, storyMenu, askAgain, newsOptions } from './news.js';
-import { L } from './words.js';
+import { L } from '../lang/main.js';
 
 const AT = '?news', KINDS = ['all', 'news', 'update', 'event', 'sale', 'site'];
 let kind = 'all', homeScroll = 0, heard = null;
