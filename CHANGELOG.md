@@ -2,9 +2,17 @@
 
 What changed in each version of Drifter, newest first.
 
-## Next
+## 0.11.2 (2 January 2027)
 
+- Scrolling the library is lighter, and the main window loads fewer files
+- The label font comes with the theme: nothing is asked from Google, and labels look right offline
 - Drifter's texts are in one folder, [`js/lang`](js/lang), with a guide for translating them
+- Should the settings box not open or save, Millennium's own options open instead
+- Fixed: hard edges beside the header picture with Easy SteamGrid
+- Fixed: the download time left was rounded to whole days
+- Fixed: a point instead of a comma in Turkish numbers
+- Fixed: the settings button could miss a key press
+- Fixed: an old "Last played" date while a game is running
 - Fixed: the hours to finish a game stayed away for a day when HLTB for Steam did not answer once
 
 ## 0.11.1 (2 January 2027)

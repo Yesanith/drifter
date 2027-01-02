@@ -10,7 +10,8 @@ import { start } from './surfaces/run.js';
 
 // Steam makes a dozen menus as it starts and a window for every pop-up. They need the two
 // above and no more; a whole window gets the rest, asked for all at once (files that only
-// others import are named too, or they would load level by level)
+// others import are named too, or they would load level by level). Steam's main window draws
+// only Small Mode itself: everything else here opens in a window of its own
 const REST = {
   properties: 'props', dlc: 'dlc', 'properties-pages': 'pages', recordings: 'recordings', servers: 'servers',
   'small-mode': 'smallMode', chat: 'chat', overlay: 'overlay',
@@ -31,6 +32,7 @@ function settings() {
 if (!window.__drSurfaces && (!location.hostname || location.hostname === 'steamloopback.host')) {
   window.__drSurfaces = true;
   if (window.__drSmall) start(toast, lanes, settings);
+  else if (/^SP Desktop_/.test(window.name)) part('small-mode').then((m) => start(...[m.smallMode].filter(Boolean)));
   else {
     const files = Object.keys(REST);
     Promise.all(files.map(part)).then((got) => start(toast, lanes, ...files.map((f, i) => got[i][REST[f]]).filter(Boolean)));

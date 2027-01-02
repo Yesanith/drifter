@@ -33,9 +33,6 @@ body.DesktopUI,
   background-image: none !important;
 }
 
-/* the box around the library home has a class name Millennium does not know: found by its place */
-.AppDetailsTransitionGroup > * > :has(> .InnerContainer > .LibraryHome) { background: transparent !important; }
-
 /* the library's pages scroll without a visible bar */
 .MainPanel ::-webkit-scrollbar { display: none !important; }
 

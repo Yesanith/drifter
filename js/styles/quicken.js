@@ -114,7 +114,9 @@ export function sheetStore(base) {
     }
     return out + css.slice(from);
   };
-  const read = (file) => fetch(base + file + '?t=' + stamp).then((res) => { if (!res.ok) throw new Error(file + ' ' + res.status); return res.text(); });
+  const read = (file) => fetch(base + file + '?t=' + stamp).then((res) => { if (!res.ok) throw new Error(file + ' ' + res.status); return res.text(); })
+    // the text leaves its file: what it names beside itself (the fonts) needs the full address
+    .then((t) => t.replace(/url\("(\.\.?\/[^"]+)"\)/g, (m, to) => 'url("' + new URL(to, base + file).href + '")'));
   // css/library.css and the like only list their parts (@import url("…")), in order
   const whole = (t) => {
     const parts = [...t.matchAll(/@import url\("([^"]+)"\);/g)].map((m) => m[1]);

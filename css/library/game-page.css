@@ -148,12 +148,6 @@ html.dr-title-on .AppDetailsMain .Header .TopCapsule svg text { display: none !i
 #dr-title .dr-path { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: 12px; color: var(--dr-accent); }
 #dr-title h1 { margin: 0; font-size: 64px; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--dr-text); text-shadow: 0 2px 24px rgba(0, 0, 0, .6); }
 
-/* Easy SteamGrid marks the game page header it listens on (double click opens
-   EasyGrid). Its "expand hero" option drops the fade: keep ours over it. */
-.Header .TopCapsule.easygrid-header .HeaderBackgroundImage img.ImgSrc {
-  -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent 100%) !important;
-}
-
 /* Easy SteamGrid: SGDB button in the game page header (js/main/game-title.js),
    top right over the hero art, outlined like the theme's other buttons */
 #dr-sgdb {

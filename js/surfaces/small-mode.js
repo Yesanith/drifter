@@ -20,7 +20,7 @@ export function smallMode() {
   const on = !!(quiet('small', () => o.settingsStore.GetClientSetting('small_mode')) || [])[0];
   let box = document.querySelector('#dr-s-mini');
   const grid = on && document.querySelector('.ReactVirtualized__List');
-  if (!on || !grid) { if (box) box.remove(); root.classList.remove('dr-mini-on'); return; }
+  if (!on || !grid) { if (box) box.remove(); return; }
   // the whole area under the title bar
   let area = grid;
   while (area.parentElement && area.parentElement !== document.body && area.parentElement.getBoundingClientRect().top > 20) area = area.parentElement;
@@ -56,7 +56,6 @@ export function smallMode() {
     });
     box.append(el('div', 'hero'), el('div', 'find', input, el('nav')), el('div', 'mid', el('div', 'list'), el('div', 'az')), el('footer'));
     document.body.append(box);
-    root.classList.add('dr-mini-on');
   }
   box.dataset.key = key;
   box.drList = list;

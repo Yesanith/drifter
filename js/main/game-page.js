@@ -136,7 +136,7 @@ function draw(box, c) {
     if (had) { const t = dock.querySelector('[data-tile=' + had + ']'); if (t) t.focus({ preventScroll: true }); }
   }
   const beat = toBeat(c.id, c.app.display_name), news = c.acts.news[0];
-  const midKey = JSON.stringify([c.id, view.stock, c.rows, c.more, new Date().toDateString(), cur ? [cur.k, cur.big, cur.sub, cur.key] : [isOff('--dr-home-news'), news && [c.acts.news.slice(0, 1 + c.more).map((x) => x.id), dayName(news.at)], c.pals, c.friends.known, c.app.minutes_playtime_forever, !!beat, !!c.d, !!quiet('about', () => c.o.appDetailsStore.GetAppData(c.id).descriptionsData)]]);
+  const midKey = JSON.stringify([c.id, view.stock, c.rows, c.more, new Date().toDateString(), cur ? [cur.k, cur.big, cur.sub, cur.key] : [isOff('--dr-home-news'), news && [c.acts.news.slice(0, 1 + c.more).map((x) => x.id), dayName(news.at)], c.pals, c.friends.known, c.app.minutes_playtime_forever, c.app.minutes_playtime_last_two_weeks, c.app.rt_last_time_played, !!beat, !!c.d, c.d && c.d.rtPurchased, !!quiet('about', () => c.o.appDetailsStore.GetAppData(c.id).descriptionsData)]]);
   if (mid.dataset.key === midKey) return;
   mid.dataset.key = midKey;
   if (view.stock) {

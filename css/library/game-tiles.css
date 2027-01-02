@@ -22,12 +22,13 @@ html.dr-game-on #dr-title h1 { font-size: 52px; letter-spacing: -.03em; line-hei
 /* the plugin's strip: its hours are in the page */
 html.dr-game-on .Header .TopCapsule > #hltb-for-millennium { display: none !important; }
 
-/* the bar: achievements and the size are tiles now, the links a menu */
+/* the bar: achievements and the size are tiles now, the links a menu. Each is a cell itself: asking
+   with :has() what is inside one made every row the game list adds three times as slow, on any page */
 html.dr-game-on .MainPanel .PlayBar { --dr-bar: var(--dr-bar-h); }
 html.dr-game-on .AppDetailsMain > .PlayBar.Container,
 html.dr-game-on .AppDetailsMain > .PlayBar.Container .PlayBar { --dr-bar: 48px; }
 html.dr-game-on .MainPanel .PlayBar .PlayButtonContainer { min-width: 220px; }
-html.dr-game-on .MainPanel .PlayBar .GameStatsSection > :is([data-size-on-disk], :has(.MiniAchievements), .MiniAchievements) { display: none !important; }
+html.dr-game-on .MainPanel .PlayBar .GameStatsSection > :is([data-size-on-disk], .MiniAchievements) { display: none !important; }
 html.dr-game-on .MainPanel .PlayBar .AppButtonsContainer .MenuButton { width: 60px !important; }
 html.dr-game-on .MainPanel .LinksSection { display: none !important; }
 

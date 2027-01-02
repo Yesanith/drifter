@@ -116,4 +116,4 @@ Also on the list:
 
 ## License
 
-[MIT](LICENSE). Drifter is a fan project and isn't affiliated with Valve or Millennium. Game art in the screenshots belongs to its owners. Names and messages in the chat and notification pictures are made up.
+[MIT](LICENSE). The JetBrains Mono font in `fonts/` has its own [Open Font License](fonts/OFL.txt). Drifter is a fan project and isn't affiliated with Valve or Millennium. Game art in the screenshots belongs to its owners. Names and messages in the chat and notification pictures are made up.

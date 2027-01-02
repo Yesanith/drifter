@@ -60,7 +60,16 @@ export const mayShow = (o, id) => { try { return o.collectionStore.BIsVisible(id
 export const playGame = (o, app) => quiet('play', () => (app.installed
   ? o.SteamClient.Apps.RunGame(String(app.gameid || app.m_gameid || app.appid), '', -1, 100)
   : o.SteamClient.URL.ExecuteSteamURL('steam://install/' + app.appid)));
-export const fmtHours = (mins) => (mins ? (mins >= 5997 ? Math.round(mins / 60) + '' : Math.max(mins / 60, 0.1).toFixed(1)) : '');
+// 1.5, in Turkish 1,5 (toLocaleString is slow for a whole game list, so it is asked for the sign only)
+const POINT = (1.5).toLocaleString(locale, { minimumFractionDigits: 1 }).replace(/\d/g, '') || '.';
+export const dec = (v) => v.toFixed(1).replace('.', POINT);
+export const fmtHours = (mins) => (mins ? (mins >= 5997 ? Math.round(mins / 60) + '' : dec(Math.max(mins / 60, 0.1))) : '');
+// Millennium's own page of this theme's options, for when the theme's box cannot do its work
+export const plainSettings = (o) => {
+  const core = o.PLUGIN_LIST && o.PLUGIN_LIST.core, theme = core && core.activeTheme;
+  const old = () => o.SteamClient.URL.ExecuteSteamURL('steam://millennium/settings/themes');
+  if (theme && theme.data && o.Millennium && o.Millennium.openQuickAccess) Promise.resolve(quiet('options', () => o.Millennium.openQuickAccess({ theme: theme.data.name }))).catch(old); else old();
+};
 // calendar days: last night is yesterday, not today
 export function daysSince(date) {
   const day = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());

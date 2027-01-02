@@ -1,5 +1,5 @@
 // Drifter - the downloads page.
-import { shared, el, textsIn } from '../common.js';
+import { shared, dec, el, textsIn } from '../common.js';
 import { hoursIndex, byId } from './games.js';
 import { downloadNow } from './top-bar.js';
 import { L } from '../lang/main.js';
@@ -20,7 +20,7 @@ function refreshDisk(o) {
       if (!f) return;
       const gb = (n) => (Number(n) / 1073741824);
       const free = gb(f.nFreeSpace), cap = gb(f.nCapacity);
-      const fmt = (v) => (v >= 1000 ? (v / 1024).toFixed(1) + ' TB' : v.toFixed(0) + ' GB');
+      const fmt = (v) => (v >= 1000 ? dec(v / 1024) + ' TB' : v.toFixed(0) + ' GB');
       const drive = (f.strDriveName || f.strFolderPath || '').slice(0, 3);
       if (isFinite(free) && isFinite(cap) && cap > 0) diskText = (drive ? drive + ' · ' : '') + fmt(free) + ' / ' + fmt(cap) + L.free;
     }).catch(() => {});

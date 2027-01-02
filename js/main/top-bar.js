@@ -1,5 +1,5 @@
 // Drifter - the top bar's own cells: add a game, downloads, friends, this theme's settings.
-import { el, shared } from '../common.js';
+import { dec, el, plainSettings, shared } from '../common.js';
 import { svgOf, svgText, clamp, say, show } from './icons.js';
 import { L } from '../lang/main.js';
 
@@ -16,22 +16,25 @@ function pressBottom(sel, cell) {
   b.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: r.left + 4, clientY: r.bottom - 4, screenX: window.screenX + r.left + 4, screenY: window.screenY + r.bottom - 4 }));
 }
 // The box is one of Steam's own menus: a window of its own, closed when it loses the focus.
-// Without Millennium's way to open one, its page of themes opens instead
+// Without Millennium's way to open one or to save, Millennium's own options open instead
 function settingsButton(b) {
   let menu = null, shutAt = -1e9, skip = false;
   const shut = () => { menu = null; shutAt = performance.now(); b.classList.remove('open'); };
   // the press that closes the box must not open it again
   b.addEventListener('mousedown', () => { skip = !!menu || performance.now() - shutAt < 200; });
+  b.addEventListener('keydown', () => { skip = false; }); // a press let go of elsewhere never became a click
   b.addEventListener('click', () => {
     hideTip(0);
     if (skip) { skip = false; if (menu) menu.Hide(); return; }
     const o = shared();
     try {
+      const core = o.PLUGIN_LIST && o.PLUGIN_LIST.core;
+      if (!core || !core.activeTheme || !o.Millennium || !o.Millennium.callServerMethod) throw new Error('not the Millennium this box knows');
       const box = o.SP_REACT.createElement('div', { id: 'dr-s-set', style: { width: 660, height: Math.min(470, (screen.availHeight || 900) - 120) } });
       menu = o.MILLENNIUM_API.showContextMenu(box, b, { bOverlapHorizontal: true, bPreferPopLeft: true, bForcePopup: true });
       menu.SetOnHideCallback(shut);
       b.classList.add('open');
-    } catch (e) { window.__drifterErr = 'settings: ' + String(e).slice(0, 200); o.SteamClient.URL.ExecuteSteamURL('steam://millennium/settings/themes'); }
+    } catch (e) { window.__drifterErr = 'settings: ' + String(e).slice(0, 200); plainSettings(o); }
   });
 }
 const drop = () => { for (const n of [cells.box, cells.tip, cells.set]) n.remove(); };
@@ -109,19 +112,19 @@ function showTip() {
   tip.hidden = false;
 }
 
-const sizeOf = (n) => (n >= 1073741824 ? (n / 1073741824).toFixed(1) + ' GB' : Math.round(n / 1048576) + ' MB');
+const sizeOf = (n) => (n >= 1073741824 ? dec(n / 1073741824) + ' GB' : Math.round(n / 1048576) + ' MB');
 function speedOf(o, n) {
   let bits = false; // the «show speed in bits» setting
   try { bits = !!o.settingsStore.m_ClientSettings.download_rate_bits_per_s; } catch (e) { /* bytes */ }
   const v = bits ? n * 8 : n, u = bits ? 'bps' : 'B/s';
-  return v >= 1e9 ? (v / 1e9).toFixed(1) + ' G' + u : v >= 1e6 ? (v / 1e6).toFixed(1) + ' M' + u : Math.round(v / 1e3) + ' K' + u;
+  return v >= 1e9 ? dec(v / 1e9) + ' G' + u : v >= 1e6 ? dec(v / 1e6) + ' M' + u : Math.round(v / 1e3) + ' K' + u;
 }
 function timeLeft(s) {
   if (!(s > 0)) return '';
   const m = Math.ceil(s / 60), h = Math.floor(m / 60);
   if (s < 60) return L.left('<1 ' + L.min);
-  const days = Math.round(h / 24);
-  return L.left(h >= 24 ? days + ' ' + L.dayShort(days) : h ? h + ' ' + L.hr + (m % 60 ? ' ' + (m % 60) + ' ' + L.min : '') : m + ' ' + L.min);
+  const days = Math.floor(h / 24);
+  return L.left(days ? days + ' ' + L.dayShort(days) + (h % 24 ? ' ' + (h % 24) + ' ' + L.hr : '') : h ? h + ' ' + L.hr + (m % 60 ? ' ' + (m % 60) + ' ' + L.min : '') : m + ' ' + L.min);
 }
 
 // What this computer downloads. Steam keeps one state for each device it can manage;

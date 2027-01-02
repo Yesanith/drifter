@@ -1,6 +1,6 @@
 // Drifter - this theme's settings: the box under the top bar's button (js/main/top-bar.js
 // opens it as one of Steam's own menus, in a window of its own, so it also shows over web pages).
-import { locale, shared, el, quiet, btn } from '../common.js';
+import { locale, shared, el, quiet, btn, plainSettings } from '../common.js';
 import { W } from '../lang/settings.js';
 
 const condName = (c) => (W.options[c] || [c])[0];
@@ -34,8 +34,10 @@ export function settingsBox() {
   let colours = [], openColour = '';
   const colour = (id) => colours.find((c) => c.color === id);
 
+  let helped = false;
   const setCond = (c, v) => call('Core_ChangeCondition', { theme: name, newData: v, condition: c })
-    .then((r) => { if (r && r.success) { saved[c] = v; st.changed = true; core.ConditionConfigHasChanged = true; } }).catch(wrong('cond'));
+    .then((r) => { if (!r || !r.success) throw new Error('not saved'); saved[c] = v; st.changed = true; core.ConditionConfigHasChanged = true; })
+    .catch((e) => { wrong('cond')(e); if (!helped) { helped = true; plainSettings(o); } }); // once: «Reset all» saves many
   // every open window has the colours in its own style tag
   const paint = (id, hex) => {
     const line = new RegExp(id + ':[^;]*;', 'g');
