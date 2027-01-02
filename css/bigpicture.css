@@ -3,5 +3,7 @@
    on its own did not load. Steam shows controller focus by animating backgrounds,
    so focus here is a ring, never a fill. */
 @import url("bigpicture/pages.css"); /* the ground and the pages */
+@import url("bigpicture/home.css"); /* the home, friends, downloads and the store */
 @import url("bigpicture/menus.css"); /* the Steam menu and Quick Access */
 @import url("bigpicture/game-page.css"); /* a game's page, the settings' menu, the overlay */
+@import url("bigpicture/around.css"); /* the library, a game's page and the menus at their new size */

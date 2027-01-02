@@ -3,7 +3,9 @@
 /* The Steam menu and Quick Access are views of their own that
    Millennium loads nothing into. They are found through Steam's navigation trees
    and given copies of the theme's stylesheets and colours. */
+import { menuClock } from './big-around.js';
 const ROOT = new URL('../../', import.meta.url).href; // the theme's folder, whatever it is called
+const on = () => document.documentElement.classList.contains('dr-bp');
 export function bpmViews() {
   let ui = null;
   for (const w of [window, window.opener]) {
@@ -19,7 +21,10 @@ export function bpmViews() {
       if (!w || w === window) continue;
       let doc;
       try { doc = w.document; } catch (e) { continue; }
-      if (!doc || !doc.head || doc.documentElement.classList.contains('dr-bpm-view')) continue;
+      if (!doc || !doc.head) continue;
+      doc.documentElement.classList.toggle('dr-bp', on());
+      if (on()) menuClock(doc);
+      if (doc.documentElement.classList.contains('dr-bpm-view')) continue;
       doc.documentElement.classList.add('dr-bpm-view');
       own = own || [...document.querySelectorAll('[data-dr-css], link[rel=stylesheet], style#RootColors')].filter((n) => n.localName === 'style' || n.dataset.drCss || n.href.startsWith(ROOT));
       for (const n of own) doc.head.appendChild(n.cloneNode(true));

@@ -1,0 +1,143 @@
+/* Drifter - Big Picture: the home, and the friends, downloads and store screens beside it
+   (js/main/big-home.js, js/main/big-screen.js). Without the script, or with the switch
+   «Big Picture screens → Steam», none of this applies and Steam's own home is there. */
+
+/* Steam's row is not seen but stays in place: the controller moves in it */
+html.dr-bph body.GamepadUIPopupWindowBody {
+  & .RecentGamesContainer {
+    --u: calc(100vh / 1080); /* one pixel of the drawing, which is 1920 by 1080 */
+    --dr-head: var(--basicui-header-height, 40px);
+    position: relative !important;
+    box-sizing: border-box !important;
+    height: var(--dr-bph-high, calc(100vh - 50px)) !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+  }
+  & .RecentGamesContainer .RecentGamesInnerContainer { opacity: 0 !important; pointer-events: none !important; }
+  & .RecentGamesContainer .RecentGamesBackgroundContainer,
+  & .TabbedContent { display: none !important; }
+}
+html.dr-bph-row body.GamepadUIPopupWindowBody .FocusRing { opacity: 0 !important; }
+
+#dr-bph {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column;
+  color: var(--dr-text);
+  & button { margin: 0; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-transform: inherit; text-align: left; cursor: pointer; }
+  & .k { font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: calc(22 * var(--u)); color: var(--dr-muted); }
+  & .k.a { color: var(--dr-accent); }
+
+  /* the pages, in Steam's own bar at the top: its clock and icons are on the right */
+  & > nav {
+    position: relative; z-index: 2; flex: none;
+    box-sizing: border-box; height: var(--dr-head);
+    display: flex;
+    border-bottom: 1px solid var(--dr-line);
+    background: var(--dr-bg);
+    font-family: var(--dr-label-font); text-transform: var(--dr-label-case);
+    font-size: clamp(15px, 24 * var(--u), 30px);
+  }
+  & > nav > .pad { align-self: center; margin: 0 calc(24 * var(--u)); }
+  & .tab { display: flex; align-items: center; padding: 0 calc(34 * var(--u)); border: solid var(--dr-line); border-width: 0 1px 0 0; }
+  & .pad + .tab { border-left-width: 1px; }
+  & .tab.on { background: var(--dr-accent); color: var(--dr-accent-ink); font-weight: 700; }
+  & .tab:not(.on):hover { background: var(--dr-raise); }
+  & .pad {
+    display: inline-grid; place-items: center;
+    box-sizing: border-box; min-width: calc(36 * var(--u)); height: calc(36 * var(--u)); padding: 0 calc(8 * var(--u));
+    border: 2px solid currentColor;
+    font: 700 calc(18 * var(--u)) / 1 var(--dr-label-font); font-style: normal;
+  }
+
+  /* the picture, edge to edge, and the name on it */
+  & .pic { position: absolute; inset: var(--dr-head) 0 calc(352 * var(--u)); overflow: hidden; background: var(--dr-panel); }
+  & .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; opacity: 0; transition: opacity .3s; }
+  & .pic img.in { opacity: 1; }
+  & .pic::after {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(0deg, var(--dr-bg), color-mix(in srgb, var(--dr-bg) 50%, transparent) 34%, transparent 70%);
+  }
+  & .name {
+    position: relative; z-index: 1; flex: 1; min-height: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 calc(64 * var(--u)) calc(34 * var(--u));
+    & .k { font-size: calc(28 * var(--u)); font-weight: 700; }
+    & h1 {
+      margin: calc(16 * var(--u)) 0 0 calc(-6 * var(--u));
+      font-size: calc(148 * var(--u)); line-height: 1.12; font-weight: 700; letter-spacing: -.035em;
+      color: var(--dr-text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+  }
+
+  & .name .pct { position: absolute; right: calc(64 * var(--u)); bottom: calc(44 * var(--u)); font-size: calc(140 * var(--u)); line-height: 1; letter-spacing: -.03em; color: var(--dr-accent); }
+  & .name:has(.pct) { padding-right: calc(470 * var(--u)); }
+  /* how far a download is, on the edge of the picture */
+  & .pic::before { content: ''; position: absolute; left: 0; bottom: 0; z-index: 2; width: var(--pct, 0); height: calc(10 * var(--u)); background: var(--dr-accent); }
+
+  /* the bar: start, the numbers, the game's page */
+  & .bar {
+    position: relative; z-index: 1; flex: none;
+    box-sizing: border-box; height: calc(112 * var(--u));
+    display: flex;
+    border: solid var(--dr-line); border-width: 1px 0;
+    background: var(--dr-panel);
+    & .do, & .side { flex: none; display: flex; }
+    & .nums { flex: 1; min-width: 0; display: flex; overflow: hidden; }
+    & .graph { align-self: end; flex: none; margin-left: auto; width: calc(420 * var(--u)); height: calc(84 * var(--u)); }
+    & .graph polygon { fill: color-mix(in srgb, var(--dr-accent) 22%, transparent); }
+    & .graph polyline { fill: none; stroke: var(--dr-accent); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+    & .play {
+      flex: none; min-width: calc(400 * var(--u));
+      display: flex; align-items: center; justify-content: center; gap: calc(24 * var(--u));
+      padding: 0 calc(40 * var(--u));
+      background: var(--dr-accent); color: var(--dr-accent-ink);
+      font-family: var(--dr-label-font); text-transform: var(--dr-label-case);
+      font-size: calc(38 * var(--u)); font-weight: 700;
+    }
+    & .play svg { width: calc(40 * var(--u)); height: calc(40 * var(--u)); }
+    & .stat {
+      display: flex; flex-direction: column; justify-content: center; gap: calc(8 * var(--u));
+      padding: 0 calc(38 * var(--u));
+      border-right: 1px solid var(--dr-line);
+      white-space: nowrap;
+    }
+    & .stat b { font-size: calc(34 * var(--u)); line-height: 1; font-weight: 600; }
+    & .page {
+      display: flex; align-items: center; gap: calc(18 * var(--u));
+      padding: 0 calc(40 * var(--u));
+      border-left: 1px solid var(--dr-line);
+      font-family: var(--dr-label-font); text-transform: var(--dr-label-case); font-size: calc(24 * var(--u));
+      white-space: nowrap;
+    }
+    & .page:hover { background: var(--dr-raise); }
+  }
+
+  /* six games */
+  & .row { position: relative; z-index: 1; flex: none; display: flex; height: calc(240 * var(--u)); background: var(--dr-bg); }
+  & .game {
+    flex: none; box-sizing: border-box; width: calc(100% / 6); min-width: 0;
+    display: flex; flex-direction: column;
+    border-right: 1px solid var(--dr-line);
+    & .shot { flex: none; height: calc(149 * var(--u)); overflow: hidden; display: grid; place-items: center; background: var(--dr-panel); color: var(--dr-muted); }
+    & .shot img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.68); }
+    /* a friend: the picture of the person, square */
+    & .shot.face { place-items: center start; background: none; }
+    & .shot.face img { margin: calc(22 * var(--u)) 0 0 calc(22 * var(--u)); width: auto; height: calc(112 * var(--u)); aspect-ratio: 1; }
+    & .shot svg { width: calc(56 * var(--u)); height: calc(56 * var(--u)); }
+    & b { display: block; margin: calc(15 * var(--u)) calc(22 * var(--u)) 0; font-size: calc(27 * var(--u)); line-height: 1.2; font-weight: 600; }
+    & .k { display: block; margin: calc(5 * var(--u)) calc(22 * var(--u)) 0; }
+    & b, & .k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+  & .game:hover { background: var(--dr-panel); }
+  /* the one the controller is on; a thin frame while the focus is elsewhere */
+  & .game.on { background: var(--dr-raise); outline: 2px solid var(--dr-line-hover); outline-offset: -2px; }
+  & .game.on .shot img,
+  & .game .shot.face img { filter: none; }
+  & .game.on b { color: var(--dr-accent); }
+}
+html.dr-bph-row #dr-bph .game.on { outline: calc(5 * var(--u)) solid var(--dr-accent); outline-offset: calc(-5 * var(--u)); }
+body.GamepadUIPopupWindowBody #dr-bph .pad { border-radius: 99px !important; }

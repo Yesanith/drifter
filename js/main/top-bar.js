@@ -109,14 +109,14 @@ function showTip() {
   tip.hidden = false;
 }
 
-const sizeOf = (n) => (n >= 1073741824 ? (n / 1073741824).toFixed(1) + ' GB' : Math.round(n / 1048576) + ' MB');
-function speedOf(o, n) {
+export const sizeOf = (n) => (n >= 1073741824 ? (n / 1073741824).toFixed(1) + ' GB' : Math.round(n / 1048576) + ' MB');
+export function speedOf(o, n) {
   let bits = false; // the «show speed in bits» setting
   try { bits = !!o.settingsStore.m_ClientSettings.download_rate_bits_per_s; } catch (e) { /* bytes */ }
   const v = bits ? n * 8 : n, u = bits ? 'bps' : 'B/s';
   return v >= 1e9 ? (v / 1e9).toFixed(1) + ' G' + u : v >= 1e6 ? (v / 1e6).toFixed(1) + ' M' + u : Math.round(v / 1e3) + ' K' + u;
 }
-function timeLeft(s) {
+export function timeLeft(s) {
   if (!(s > 0)) return '';
   const m = Math.ceil(s / 60), h = Math.floor(m / 60);
   if (s < 60) return L.left('<1 ' + L.min);

@@ -82,7 +82,7 @@ export function homeLists(o, box) {
 }
 
 // friends in a game now, by name: the list must not jump around
-function playing(o) {
+export function playing(o) {
   const out = [];
   for (const f of (o.friendStore && o.friendStore.allFriends) || []) {
     const p = f.persona, app = p && p.m_unGamePlayedAppID, other = p && p.m_strGameExtraInfo;

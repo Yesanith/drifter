@@ -46,6 +46,10 @@ export default {
       'Kütüphane ana sayfası',
       "Yeni: son oyunlar, oynayan arkadaşlar ve haberler. Klasik: Drifter 0.9'un geniş afişi. Steam: Steam'in kendi ana sayfası."
     ],
+    'Big Picture screens': [
+      'Big Picture ekranları',
+      "Yeni: tek büyük görselli ana ekran; arkadaşlar, indirmeler ve indirimler için ekranlar; kütüphanede ve oyun sayfasında daha çok bilgi. Steam: Steam'in kendi düzeni."
+    ],
     'Game page': [
       'Oyun sayfası',
       "Yeni: haberler, arkadaşlar ve saatlerin; gerisi açılan kutularda. Klasik: Drifter 0.9'un sayfası, Steam'in kendi bölümleriyle."

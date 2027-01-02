@@ -4,6 +4,7 @@ What changed in each version of Drifter, newest first.
 
 ## Next
 
+- New Big Picture: a home with one large picture and a row of games, screens for friends, downloads and sales, a bar in the library, numbers on game pages and a large clock in the Steam menu. The **Big Picture screens** option goes back to Steam's own
 - Drifter's texts are in one folder, [`js/lang`](js/lang), with a guide for translating them
 - Fixed: the hours to finish a game stayed away for a day when HLTB for Steam did not answer once
 

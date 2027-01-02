@@ -154,6 +154,22 @@
         }
       }
     },
+    "Big Picture screens": {
+      "description": "New: a home with one large picture, screens for friends, downloads and sales, and more on the library and game pages. Steam: Steam's own layout.",
+      "tab": "Library",
+      "default": "New",
+      "values": {
+        "New": {},
+        "Steam": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "css/options/big-picture-steam.css"
+          }
+        }
+      }
+    },
     "Game page": {
       "description": "New: news, friends and your hours, with everything else as tiles that open. Classic: the page of Drifter 0.9, with Steam's own sections.",
       "tab": "Library",
@@ -394,7 +410,11 @@
         "js/lang/en/game.js",
         "js/lang/tr/main.js",
         "js/lang/tr/game.js",
+        "js/main/big-around.js",
+        "js/main/big-home.js",
+        "js/main/big-pages.js",
         "js/main/big-picture.js",
+        "js/main/big-screen.js",
         "js/main/collection-core.js",
         "js/main/collection.js",
         "js/main/covers.js",

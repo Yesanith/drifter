@@ -1,6 +1,8 @@
 // Drifter - the main window and Big Picture: draws every part, and again when Steam
 // changes the page.
 import { throttle } from '../common.js';
+import { bigAround } from './big-around.js';
+import { bigHome } from './big-home.js';
 import { collectionPage } from './collection.js';
 import { coverMarks } from './covers.js';
 import { downloadsLayout } from './downloads.js';
@@ -29,6 +31,8 @@ function layout() {
   if (document.body.matches('.GamepadUIPopupWindowBody')) {
     part('bpm title', gameTitle);
     part('bpm covers', () => coverMarks(false));
+    part('bpm home', bigHome);
+    part('bpm around', bigAround);
     return;
   }
   if (!document.body.matches('.DesktopUI')) return;
@@ -84,6 +88,8 @@ export function watch() {
   document.fonts.ready.then(() => { cells.fit = ''; fitBar(); });
   // friends start and stop playing without a change on the page
   setInterval(seenOnly(() => { if (document.body.matches('.DesktopUI')) { part('home', homeHeader); part('game page', gamePage); part('collection', collectionPage); } }), 10000);
+  // Big Picture: hours, friends and what is running change without a change on the page
+  setInterval(seenOnly(() => { if (document.body.matches('.GamepadUIPopupWindowBody')) layout(); }), 5000);
   // moves that no observer reports (animations) would leave the links out of line
   setInterval(() => { if (!document.hidden) try { linksUp(); } catch (e) { /* layout() reports it */ } }, 1000);
   // the downloads page changes only text while it runs: refresh it on a clock
